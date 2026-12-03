@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#8fd3e0">
 <title>חיים בלב</title>
-<link rel="preload" href="fonts/tamlil-bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin>
 <style>
-@font-face{font-family:Tamlil;src:url(fonts/tamlil-bold.otf) format("opentype");font-weight:700;font-display:block}
+@font-face{font-family:Oliver;src:url(fonts/skf-oliver.otf) format("opentype");font-weight:400;font-display:block}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:linear-gradient(180deg,#86cfdd 0%,#9fdbe6 45%,#c6ebf1 100%);color:#1d4a52;font-family:Tamlil,Arial,sans-serif;font-weight:700}
+body{background:linear-gradient(180deg,#86cfdd 0%,#9fdbe6 45%,#c6ebf1 100%);color:#1d4a52;font-family:Oliver,Arial,sans-serif;font-weight:400}
 
 /* שמיים בצבעי מים */
 .sky{position:fixed;inset:0;pointer-events:none}
@@ -26,7 +26,7 @@ body{background:linear-gradient(180deg,#86cfdd 0%,#9fdbe6 45%,#c6ebf1 100%);colo
 
 /* כיתוב */
 main{position:relative;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}
-h1{margin:0;font-weight:700;line-height:1.05}
+h1{margin:0;font-weight:400;line-height:1.05}
 .l1{display:block;font-size:clamp(44px,10vw,130px)}
 .l2{display:block;font-size:clamp(64px,15vw,190px);color:#e2357b;margin-top:.1em}
 /* כניסה: כל מילה עולה מתוך ערפל */
@@ -44,10 +44,21 @@ h1{margin:0;font-weight:700;line-height:1.05}
 .c{display:inline-block;text-shadow:0 4px 0 #fff;opacity:0;animation:pop .8s cubic-bezier(.3,1.6,.5,1) forwards,wave 2.4s ease-in-out infinite;animation-delay:calc(1.5s + var(--i)*.09s),calc(2.6s + var(--i)*.12s)}
 @keyframes pop{0%{opacity:0;transform:translateY(.6em) scale(.3) rotate(-12deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes wave{0%,55%,100%{opacity:1;transform:none}15%{opacity:1;transform:translateY(-.2em) scale(1.08) rotate(-5deg)}30%{opacity:1;transform:translateY(.03em) scale(.97,1.04) rotate(2deg)}}
-.bh{position:fixed;top:12px;right:16px;font-size:16px;z-index:2}
+.bh{position:fixed;top:12px;right:16px;font-size:16px;z-index:4}
+
+/* הגחלילית */
+main{z-index:2}
+.sky{z-index:0}
+#ff{position:fixed;left:0;top:0;width:clamp(30px,3.4vw,46px);pointer-events:none;will-change:transform;z-index:3;opacity:0;transition:opacity 1.2s ease}
+#ff.on{opacity:1}
+#ff img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 3px rgba(255,225,120,.7))}
+#ff .glow{position:absolute;left:30%;top:45%;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,160,.75),rgba(255,236,150,0) 65%);animation:glow 2.3s ease-in-out infinite;pointer-events:none}
+@keyframes glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.spark{position:fixed;left:0;top:0;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#fff6c2;box-shadow:0 0 5px 2px rgba(255,226,110,.75);pointer-events:none;z-index:3;animation:spark 1.5s ease-out forwards}
+@keyframes spark{from{opacity:.9}to{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}}
 
 @media (prefers-reduced-motion:reduce){
-  .clouds,.clouds2,.sky,.w,.h,.d,.s,.c{animation:none!important;opacity:1;transform:none;filter:none}
+  .clouds,.clouds2,.sky,.w,.h,.d,.s,.c,#ff .glow{animation:none!important;opacity:1;transform:none;filter:none}
 }
 </style>
 <script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
@@ -92,5 +103,51 @@ h1{margin:0;font-weight:700;line-height:1.05}
 <main>
 <h1 aria-label="האתר טרם נפתח... סבלנות"><span class="l1" aria-hidden="true"><span class="w" style="--i:0"><span class="h" style="--i:0">האתר</span></span> <span class="w" style="--i:1"><span class="h" style="--i:1">טרם</span></span> <span class="w" style="--i:2"><span class="h" style="--i:2">נפתח<span class="d" style="--j:0">.</span><span class="d" style="--j:1">.</span><span class="d" style="--j:2">.</span></span></span></span><span class="l2" aria-hidden="true"><span class="s"><span class="c" style="--i:0">ס</span><span class="c" style="--i:1">ב</span><span class="c" style="--i:2">ל</span><span class="c" style="--i:3">נ</span><span class="c" style="--i:4">ו</span><span class="c" style="--i:5">ת</span></span></span></h1>
 </main>
+<div id="ff" aria-hidden="true"><div class="glow"></div><img src="img/firefly.png" alt="" width="170" height="180"></div>
+<script>
+(function(){
+  var ff=document.getElementById('ff'), h=document.querySelector('h1');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t0=null, px=null, py=null, flip=1, tilt=0, lastSpark=0;
+  function place(x,y,sx,rot,sc,front){
+    var w=ff.offsetWidth, hh=ff.offsetHeight;
+    ff.style.transform='translate('+(x-w/2)+'px,'+(y-hh/2)+'px) rotate('+rot+'deg) scale('+(sx*sc)+','+sc+')';
+    ff.style.zIndex=front?3:1;
+  }
+  function spark(x,y){
+    var s=document.createElement('i'); s.className='spark';
+    s.style.left=x+'px'; s.style.top=y+'px';
+    s.style.setProperty('--sx',(Math.random()*16-8)+'px'); s.style.setProperty('--sy',(8+Math.random()*16)+'px');
+    document.body.appendChild(s); setTimeout(function(){s.remove()},1600);
+  }
+  function frame(now){
+    if(t0===null) t0=now;
+    var t=(now-t0)/1000, r=h.getBoundingClientRect(), W=innerWidth, H=innerHeight, fw=ff.offsetWidth;
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var u=Math.max(fw,30)*1.3; var rx=Math.min(r.width/2+u, W/2-fw), ry=Math.min(r.height/2+u*.8, H/2-fw);
+    // מסלול סביב המילים, עם מהירות משתנה וסטיות קטנות כמו מעוף אמיתי
+    var a=t*.38+.45*Math.sin(t*.47)+.2*Math.sin(t*.91);
+    var x=cx+rx*Math.cos(a)+u*(.22*Math.sin(t*1.6)+.1*Math.sin(t*2.7));
+    var y=cy+ry*Math.sin(a)+u*(.16*Math.sin(t*2.2)+.07*Math.sin(t*4.9));
+    if(px!==null){
+      var vx=x-px, vy=y-py;
+      if(vx>.35) flip=-1; else if(vx<-.35) flip=1;     // הציור פונה שמאלה; בתנועה ימינה הופכים (בלי מעיכה)
+      var want=Math.max(-14,Math.min(14,vy*4));
+      tilt+=(want-tilt)*.08;
+    }
+    px=x; py=y;
+    var depth=Math.sin(a);                                // למעלה = מאחורי המילים, למטה = לפניהן
+    place(x,y,flip,tilt+3*Math.sin(t*3.1),.9+.1*depth,depth>0);
+    if(now-lastSpark>150 && !document.hidden){ lastSpark=now; spark(x+fw*.15*flip, y+fw*.3); }
+    requestAnimationFrame(frame);
+  }
+  function start(){
+    ff.classList.add('on');
+    if(reduce){ var r=h.getBoundingClientRect(); place(r.left-ff.offsetWidth*.2, r.top, 1, 0, 1, true); return; }
+    requestAnimationFrame(frame);
+  }
+  setTimeout(start, 2000);
+})();
+</script>
 </body>
 </html>
