@@ -20,7 +20,7 @@ City.start({
   mine:'לִפְתֹּחַ אֶת הַסִּיר – וּלְשַׁתֵּף.',
   intro:'אַתֶּם עוֹזְרֵי הַטַּבָּח! מֵהַמִּטְבָּח רוֹאִים מִשְׁפָּחָה שֶׁחוֹגֶגֶת לְסַבָּא יוֹם הוּלֶדֶת. סִיר סָגוּר צָרִיךְ לִפְתֹּחַ, אַחֶרֶת הַתַּבְשִׁיל נִשְׂרָף. כָּךְ גַּם רֶגֶשׁ שֶׁשּׁוֹמְרִים בַּבֶּטֶן.',
   why:['לָמָּה מִסְעָדָה?','כְּשֶׁמְּבַשְּׁלִים תַּבְשִׁיל בְּסִיר סָגוּר, צָרִיךְ לִפְתֹּחַ אֶת הַמִּכְסֶה וּלְעַרְבֵּב, אַחֶרֶת הוּא נִשְׂרָף. כָּךְ גַּם רֶגֶשׁ שֶׁשּׁוֹמְרִים בַּבֶּטֶן: הוּא מַכְבִּיד. כְּשֶׁמְּשַׁתְּפִים מִישֶׁהוּ, נַעֲשֶׂה קַל יוֹתֵר.'],
-  quote:['דְּאָגָה בְלֶב אִישׁ יַשְׁחֶנָּה, וְדָבָר טוֹב יְשַׂמְּחֶנָּה','סֵפֶר מִשְׁלֵי · וַחֲזַ"ל: "יְשִׂיחֶנָּה לַאֲחֵרִים"'],
+  quote:['דְּאָגָה בְלֶב אִישׁ יַשְׁחֶנָּה, וְדָבָר טוֹב יְשַׂמְּחֶנָּה','סֵפֶר מִשְׁלֵי · וַחֲזַ"ל (יוֹמָא): "יְשִׂיחֶנָּה לַאֲחֵרִים"'],
   ours:'כְּשֶׁיֵּשׁ דְּאָגָה בַּלֵּב, כְּדַאי לְסַפֵּר עָלֶיהָ לְמִישֶׁהוּ, וּמִלָּה טוֹבָה תְּשַׂמֵּחַ אוֹתָנוּ.',
   english:[['I feel worried.','אֲנִי מַרְגִּישׁ/ה דְּאָגָה.'],['Tell someone.','סַפְּרוּ לְמִישֶׁהוּ.']],
   declaration:'כְּשֶׁיִּהְיֶה לִי קָשֶׁה בַּלֵּב, לֹא אֶשְׁמֹר בַּבֶּטֶן – אֲסַפֵּר לְמִישֶׁהוּ.',
@@ -60,8 +60,8 @@ function pot(g){return new Promise(function(done){
   var v=g.scroll('<h2>הַסִּיר שֶׁלִּי</h2><div class="body"><p>עַרְבְּבוּ בִּתְנוּעָה סִבּוּבִית עַל הַסִּיר כְּדֵי לְשַׁחְרֵר אֶת הָאֵדִים:</p>'+
     '<div class="pt" style="position:relative;height:200px;touch-action:none;display:grid;place-items:center"><img src="'+g.A('album/hand08b.webp')+'" style="height:190px;pointer-events:none;transition:transform .1s">'+
     '<div class="stm" style="position:absolute;top:0;left:0;right:0;text-align:center;font-size:2em;opacity:0;transition:opacity .4s">'+g.ic('steam')+g.ic('steam')+g.ic('steam')+'</div></div>'+
-    '<div class="wr" style="display:none"><p>לְמִי אֲנִי יָכוֹל/ה לְסַפֵּר כְּשֶׁקָּשֶׁה לִי? כִּתְבוּ עַל הָאֵדִים:</p>'+
-    [1,2,3].map(function(i){return '<input maxlength="30" style="display:block;width:'+(100-i*12)+'%;margin:.3em auto;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45);font:inherit;text-align:center;border-radius:20px">'}).join('')+
+    '<div class="wr" style="display:none"><p>לְמִי אֲנִי יָכוֹל/ה לְסַפֵּר כְּשֶׁקָּשֶׁה לִי? בַּחֲרוּ (אֶפְשָׁר כַּמָּה):</p><div class="chips" style="display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;margin:.4em 0">'+
+    ['אִמָּא','אַבָּא','סַבָּא','סַבְתָּא','הַמּוֹרָה','חָבֵר/ה','אָח/אָחוֹת'].map(function(n){return '<button class="stk chip" aria-pressed="false" style="min-height:48px">'+n+'</button>'}).join('')+'</div>'+
     '<div class="btns"><button class="go" data-ok>אֲשַׁתֵּף!</button></div></div></div>',{noclose:true});
   var pt=v.querySelector('.pt'),img=pt.querySelector('img'),ang=0,last=null,turn=0;
   pt.onpointerdown=function(e){pt.setPointerCapture(e.pointerId);last=null};
@@ -70,7 +70,8 @@ function pot(g){return new Promise(function(done){
       v.querySelector('.stm').style.opacity=Math.min(1,turn/12);if(Math.random()<.08)g.sfx.tick();
       if(turn>12&&!pt.dataset.ok){pt.dataset.ok=1;g.sfx.chime();v.querySelector('.wr').style.display='block'}}last=a};
   pt.onpointerup=function(){last=null};
-  v.querySelector('[data-ok]').onclick=function(){var vals=[].map.call(v.querySelectorAll('input'),function(i){return i.value.trim()}).filter(Boolean);
-    if(!vals.length){g.toast('כִּתְבוּ לְפָחוֹת שֵׁם אֶחָד');return}g.store.set(function(s){s.share=vals});g.sfx.sticker();g.toast('כָּל הַכָּבוֹד – אֲשַׁתֵּף! ✓');v.close();done()};
+  [].forEach.call(v.querySelectorAll('.chip'),function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.style.background=on?'#2e7d5b':'';b.style.color=on?'#fff':'';g.sfx.tick()}});
+  v.querySelector('[data-ok]').onclick=function(){var vals=[].filter.call(v.querySelectorAll('.chip'),function(b){return b.getAttribute('aria-pressed')==='true'});
+    if(!vals.length){g.toast('בַּחֲרוּ לְפָחוֹת אֶחָד');return}g.store.set(function(s){s.share=1});g.sfx.sticker();g.toast('כָּל הַכָּבוֹד – אֲשַׁתֵּף!');v.close();done()};
 })}
 })();

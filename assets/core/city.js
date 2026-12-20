@@ -30,7 +30,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 /* ---------- צלילים (מסונתזים, רכים) ---------- */
 var ac=null;
 var MUTE=false;try{MUTE=localStorage.getItem('chaimbalev.mute')==='1'}catch(e){}
-function ctx(){if(MUTE)return null;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function ctx(){if(MUTE)return null;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state!=='running'&&ac.state!=='closed'){try{ac.resume()}catch(e){}}return ac}
 function tone(f,d,type,vol,when,slide){var a=ctx();if(!a)return;var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
   o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -58,8 +58,13 @@ function sparks(x,y,n){for(var i=0;i<(n||14);i++){var s=el('i','spark');s.style.
   var a=Math.random()*6.28,r=40+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');
   document.body.appendChild(s);setTimeout(s.remove.bind(s),1400)}}
 function ic(n){var f=n.indexOf('feel:')==0?'feel/'+n.slice(5):'ic/'+n;return '<img class="ic" src="'+A(f+'.webp')+'" alt="">'}
+/* שמירת תמונה (תעודה): הורדה רגילה, ובדפדפנים פנימיים (וואטסאפ/אינסטגרם) – תצוגה ללחיצה ארוכה */
+function saveImage(url,name){var inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\//.test(navigator.userAgent);var a=document.createElement('a');
+  if(!inapp&&'download' in a){a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();return}
+  var o=el('div','cb-save','<div class="in"><img alt="תְּעוּדָה" src="'+url+'"><p>לְחִיצָה אֲרֻכָּה עַל הַתְּעוּדָה – וּבוֹחֲרִים "שְׁמִירַת תְּמוּנָה"</p><button class="go">סְגִירָה</button></div>');
+  o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
 function toast(t){var e=el('div','cb-toast',t);document.body.appendChild(e);setTimeout(e.remove.bind(e),1700)}
-function speak(text,lang){if(MUTE)return;try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(text,lang){if(MUTE)return;try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';var vs=speechSynthesis.getVoices(),L=(u.lang||'').slice(0,2),v=vs.filter(function(x){return x.lang&&x.lang.replace('_','-').indexOf(u.lang)===0})[0]||vs.filter(function(x){return x.lang&&x.lang.indexOf(L)===0})[0];if(v)u.voice=v;else if(!vs.length){}u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* פילטרים של מכחול/כתם צבעי מים */
 function filters(){
@@ -170,7 +175,7 @@ function start(cfg){
   var hc=null;hImg.addEventListener('load',function(){try{hc=document.createElement('canvas');hc.width=hImg.naturalWidth;hc.height=hImg.naturalHeight;hc.getContext('2d').drawImage(hImg,0,0)}catch(e){hc=null}});
   function onHand(x,y){var b=hImg.getBoundingClientRect();if(x<b.left||x>b.right||y<b.top||y>b.bottom)return false;if(!hc)return true;
     try{return hc.getContext('2d').getImageData((x-b.left)/b.width*hc.width|0,(y-b.top)/b.height*hc.height|0,1,1).data[3]>40}catch(e){return true}}
-  addEventListener('click',function(e){if(document.querySelector('.cb-veil,.cb-intro'))return;var t=e.target;if(t.closest&&t.closest('.cb-tray,.cb-guide,.cb-title,.cb-why,.cb-eng,.cb-home,.tool-layer,.cb-ribbon'))return;if(onHand(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();useHand()}},true);hImg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();useHand()}});
+  addEventListener('click',function(e){if(document.querySelector('.cb-veil,.cb-intro')||document.body.classList.contains('hand-lock'))return;var t=e.target;if(t.closest&&t.closest('.cb-tray,.cb-guide,.cb-title,.cb-why,.cb-eng,.cb-home,.tool-layer,.cb-ribbon'))return;if(onHand(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();useHand()}},true);hImg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();useHand()}});
   setTimeout(function(){hand.classList.add('nudge')},6000);
   var ribbon=el('div','cb-ribbon','זֶה בַּיָּדַיִם שֶׁלִּי: <b>'+cfg.mine+'</b>');document.body.appendChild(ribbon);
   /* ניצוצי המדריכה */
@@ -246,12 +251,7 @@ function start(cfg){
         var sm=document.createElement('canvas'),sw=Math.min(240,cv.width);sm.width=sw;sm.height=Math.max(1,Math.round(cv.height*sw/cv.width));sm.getContext('2d').drawImage(cv,0,0,sm.width,sm.height);var sig=sm.toDataURL('image/png');
         Store.set(function(s){s.done=s.done||{};s.done[n]={sig:sig,t:Date.now()}});
         Sfx.stamp();var stp=el('div','stamp','נִכְבַּשׁ!<br>'+ic('seal'));v.querySelector('.scroll').appendChild(stp);
-        /* מדבקות האלבום של המקום + מסגרת "סיימתי שבוע" */
-        var got=STK[n-1].concat([70+n]);Store.set(function(s){s.stk=s.stk||{};got.forEach(function(k){s.stk[k]=1})});
-        var earn=el('div','earn','<p>הִרְוַחְתֶּם מַדְבֵּקוֹת לָאַלְבּוֹם! ('+got.length+')</p><div class="row"></div>');
-        v.querySelector('.body').appendChild(earn);
-        got.forEach(function(k,i){setTimeout(function(){var im=el('img','peel');im.src=BASE+'assets/stickers/s'+String(k).padStart(2,'0')+'.webp';im.alt='מַדְבֵּקָה '+k;
-          earn.querySelector('.row').appendChild(im);Sfx.sticker();if(i===got.length-1)earn.scrollIntoView({behavior:'smooth',block:'nearest'})},500+i*260)});
+
         var b=v.querySelector('.btns');b.innerHTML='';
         var next=n<12?'<a class="go" href="'+BASE+'p'+String(n+1).padStart(2,'0')+'.html">אֶל '+PLACES[n]+' ←</a>':'';
         b.innerHTML='<a class="go pink" href="'+BASE+'index.html">לְעִיר הַלֵּב</a>'+next;
@@ -262,8 +262,11 @@ function start(cfg){
 
   /* פתיחה */
   var intro=el('div','cb-intro','<div class="card"><div class="n">'+n+'</div><br><div class="big">'+cfg.place+'</div>'+
+    (function(){var st=Store.get(),dn=Object.keys(st.done).length;
+      return '<p class="where">מָקוֹם '+n+' מִתּוֹךְ 12 בְּעִיר הַלֵּב'+(dn?' · כְּבַשְׁתֶּם '+dn:'')+'</p>'+
+        (dn?'':'<p class="newbie">עִיר הַלֵּב הִיא הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם. בְּכָל אֶחָד מִ-12 הַמְּקוֹמוֹת מְחַכָּה מְשִׂימָה – וְכָל מְשִׂימָה כּוֹבֶשֶׁת מָקוֹם!</p>')})()+
     '<p class="intro-p">'+cfg.intro+'</p>'+
-    '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button></div>');
+    '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button><br><a class="tocity" href="'+BASE+'index.html">'+ic('tower')+' לְכָל עִיר הַלֵּב</a></div>');
   document.body.appendChild(intro);
   intro.querySelector('button').onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
     setTimeout(function(){intro.remove();
@@ -278,5 +281,5 @@ function start(cfg){
     if(MUTE){try{speechSynthesis.cancel()}catch(x){}if(ac&&ac.state==='running')ac.suspend()}else{var c=ctx();if(c)c.resume();Sfx.ok()}upd()};
   upd();document.body.appendChild(b)}
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
-window.City={ic:ic,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
+window.City={ic:ic,saveImage:saveImage,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
 })();

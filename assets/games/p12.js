@@ -29,8 +29,8 @@ City.start({
     g.hush();
     var st=g.store.get();
     await new Promise(function(r){var v=g.scroll('<h2>לִפְנֵי הַתְּעוּדָה</h2><div class="body">'+
-      '<p>שֵׁם הַמְּפַקֵּד/ת:</p><input class="nm" maxlength="24" value="'+(st.name||'').replace(/"/g,'')+'" style="width:100%;font:inherit;font-size:1.2em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
-      '<p>כִּתָּה:</p><input class="cl" maxlength="8" value="'+(st.cls||'').replace(/"/g,'')+'" style="width:40%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
+      '<p>שֵׁם הַמְּפַקֵּד/ת:</p><input class="nm" maxlength="24" value="'+(st.name||'').replace(/[&"<>]/g,function(c){return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]})+'" style="width:100%;font:inherit;font-size:1.2em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
+      '<p>כִּתָּה:</p><input class="cl" maxlength="8" value="'+(st.cls||'').replace(/[&"<>]/g,function(c){return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]})+'" style="width:40%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
       '<p>הַמָּקוֹם בָּעִיר שֶׁהֲכִי אָהַבְתִּי:</p><select class="pl" style="width:100%;font:inherit">'+City.places.map(function(p){return '<option>'+p+'</option>'}).join('')+'</select>'+
       '<p>הָרֶגֶשׁ שֶׁאֲנִי הֲכִי רוֹצֶה לְהַנְהִיג:</p><input class="fe" maxlength="20" style="width:100%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div>'+
       '<div class="btns"><button class="go" data-ok>לַטֶּקֶס!</button></div>',{noclose:true});
@@ -46,7 +46,7 @@ City.start({
       function chk(){var s=g.store.get();if(s.rank&&s.stamp){v.querySelector('.dl').style.display='';v.querySelector('.nx').style.display=''}}
       v.querySelector('.rk').onclick=function(e){g.store.set(function(s){s.rank=1});g.sfx.sticker();e.currentTarget.classList.add('ok');rd().then(chk)};
       v.querySelector('.sp').onclick=function(e){g.store.set(function(s){s.stamp=1});g.sfx.stamp();e.currentTarget.classList.add('ok');rd().then(chk)};
-      v.querySelector('.dl').onclick=function(){var a=document.createElement('a');a.download='תעודת-מפקד-עיר-הלב.png';a.href=cv.toDataURL('image/png');a.click()};
+      v.querySelector('.dl').onclick=function(){City.saveImage(cv.toDataURL('image/png'),'תעודת-מפקד-עיר-הלב.png')};
       v.querySelector('.nx').onclick=function(){v.close();r()};chk()});
     await g.say('<span class="en">Well done, Soldiers of Light! It\'s in my hands!</span><br>חִתְמוּ עַל הַמְּגִלָּה – וְהַתְּעוּדָה תִּתְעַדְכֵּן גַּם בְּחֶדֶר הַמְּפַקֵּד.','לַחֲתִימָה');
     g.finish();

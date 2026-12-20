@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#2f7d5c">
 <title>חיים בלב · מגדל התצפית</title>
-<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="assets/core/city.css">
+<link rel="preload" href="fonts/skf-oliver.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/core/city.css">
 <script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
 <style>
 .binoc{position:fixed;inset:0;z-index:14;touch-action:none;cursor:none;background:rgba(18,38,48,.74);
@@ -29,7 +29,7 @@ City.start({
   mine:'לְהִסְתַּכֵּל עַל הַלֵּב שֶׁלִּי וּלְהָבִין מָה קוֹרֶה בּוֹ.',
   intro:'עֲלוּ לְמִגְדַּל הַתַּצְפִּית וְהַבִּיטוּ לְמַטָּה: חוֹמָה, שַׁעַר, שׁוּק, מִסְעָדָה, גֶּשֶׁר וְכִכָּר. זוֹ לֹא סְתָם עִיר – זֶה הַלֵּב שֶׁלָּכֶם! גָּרִים בָּהּ הָרְגָשׁוֹת. מִי יִשְׁלֹט בָּהּ? אַתֶּם!',
   why:['לָמָּה מִגְדַּל תַּצְפִּית?','מִלְּמַעְלָה רוֹאִים אֶת כָּל הָעִיר בְּבַת אַחַת. כָּךְ גַּם עִם הָרְגָשׁוֹת: כְּשֶׁעוֹצְרִים וּמִסְתַּכְּלִים "מִלְּמַעְלָה", מְבִינִים מָה קוֹרֶה בַּלֵּב.'],
-  quote:['כִּי הַגּוּף נִקְרָא עִיר קְטַנָּה... וּכְמוֹ שֶׁשְּׁנֵי מְלָכִים נִלְחָמִים עַל עִיר אַחַת, שֶׁכָּל אֶחָד רוֹצֶה לְכָבְשָׁהּ וְלִמְלֹךְ עָלֶיהָ','סֵפֶר הַתַּנְיָא'],
+  quote:['כִּי הַגּוּף נִקְרָא עִיר קְטַנָּה... וּכְמוֹ שֶׁשְּׁנֵי מְלָכִים נִלְחָמִים עַל עִיר אַחַת, שֶׁכָּל אֶחָד רוֹצֶה לְכָבְשָׁהּ וְלִמְלֹךְ עָלֶיהָ','סֵפֶר הַתַּנְיָא, פֶּרֶק ט'],
   ours:'יֵשׁ בַּלֵּב כֹּחַ טוֹב וְכֹחַ פָּחוֹת טוֹב, כְּמוֹ שְׁנֵי מְלָכִים. וַאֲנַחְנוּ מַחְלִיטִים מִי יִמְלֹךְ בָּעִיר.',
   english:[['Welcome to Heart City!','בְּרוּכִים הַבָּאִים לְעִיר הַלֵּב!'],['This is my heart.','זֶה הַלֵּב שֶׁלִּי.']],
   declaration:'אֲנִי אַכִּיר אֶת הָרְגָשׁוֹת שֶׁלִּי, אַקְשִׁיב לָהֶם וְאוֹבִיל אוֹתָם לְטוֹב.',
@@ -82,8 +82,8 @@ City.start({
     [layer,e1,e2,peek,ring].forEach(function(e){e.remove()});document.body.classList.remove('binoc-on');clearTimeout(hintT);PL.forEach(function(p){if(order.indexOf(p)<0)g.tag(p[1]+'<span class="place-n">'+p[0]+'</span>',p[2],p[3]-5)});
     await g.focus(50,40,1);
     await g.say('מְצָאתֶם 6 מְקוֹמוֹת – וְהִנֵּה כָּל 12 הַמְּקוֹמוֹת שֶׁל הָעִיר! זוֹ הָעִיר שֶׁלָּכֶם – הַלֵּב שֶׁלָּכֶם. בְּכָל מָקוֹם בָּהּ מְחַכָּה לָכֶם מְשִׂימָה. מִי יוֹבִיל אֶת הָעִיר?');
-    var pick=g.choose([{html:'<img src="'+g.A('album/cover.webp')+'" style="width:100%;height:110px;object-fit:cover;object-position:18% 70%"><span>חַיַּל אוֹר</span>',v:'boy'},
-                            {html:'<img src="'+g.A('album/cover.webp')+'" style="width:100%;height:110px;object-fit:cover;object-position:66% 72%"><span>חַיֶּלֶת אוֹר</span>',v:'girl'}]);
+    var pick=g.choose([{html:'<img src="'+g.A('city/soldier-boy.webp')+'" style="width:100%;height:150px;object-fit:cover;object-position:50% 30%"><span>חַיַּל אוֹר</span>',v:'boy'},
+                            {html:'<img src="'+g.A('city/soldier-girl.webp')+'" style="width:100%;height:150px;object-fit:cover;object-position:50% 30%"><span>חַיֶּלֶת אוֹר</span>',v:'girl'}]);
     document.querySelectorAll('.cb-tray .stk').forEach(function(b){b.classList.add('avatar')});var who=await pick;
     g.store.set(function(s){s.avatar=who.v});
     await g.say(who.v==='girl'?'חַיֶּלֶת הָאוֹר – הָעִיר מְחַכָּה לָךְ!':'חַיַּל הָאוֹר – הָעִיר מְחַכָּה לְךָ!','לַחֲתִימָה');

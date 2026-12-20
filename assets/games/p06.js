@@ -53,7 +53,7 @@ City.start({
       '<textarea maxlength="80" style="width:150px;height:110px;background:transparent;border:0;font:inherit;font-size:1.05em;text-align:center;resize:none;color:#3d2f6b" placeholder="לְמָשָׁל: חִכִּיתִי בַּתּוֹר בְּלִי לִדְחֹף"></textarea></div></div></div>'+
       '<div class="btns"><button class="go" data-ok>תָּלִיתִי עַל הָעֵץ!</button></div>',{noclose:true});
       v.querySelector('[data-ok]').onclick=function(){var t=v.querySelector('textarea').value.trim();if(t.length<3){g.toast('כִּתְבוּ כַּמָּה מִלִּים');return}
-        g.store.set(function(s){s.patience=(s.patience||[]).concat([{t:t,ts:Date.now()}])});g.sfx.chime();v.close();r()}});
+        g.store.set(function(s){s.patience=1});g.sfx.chime();v.close();r()}});
     g.say('<span class="en">Be patient. I can wait.</span>','לַחֲתִימָה').then(function(){g.finish()});
   }
 });
