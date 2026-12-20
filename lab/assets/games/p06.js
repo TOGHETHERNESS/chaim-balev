@@ -1,16 +1,13 @@
-/* כפולה 6 · גן הסבלנות – הלל הזקן, והשקיה סבלנית של עץ הסבלנות */
+/* כפולה 6 · גן הסבלנות – סיפור הלל הזקן, משחק זיכרון של סבלנות והשקיית עץ הסבלנות */
 (function(){
-function heart(color,level){var id='h'+Math.random().toString(36).slice(2,7);
-  return '<svg viewBox="0 0 100 92" width="100%" style="overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))"><defs><clipPath id="'+id+'"><rect x="0" y="'+(100-100*level)+'" width="100" height="100"/></clipPath></defs>'+
-  '<path d="M50 88 C10 60 0 38 12 20 C24 3 44 8 50 24 C56 8 76 3 88 20 C100 38 90 60 50 88Z" fill="#fff" stroke="#3d2f6b" stroke-width="5"/>'+
-  '<path d="M50 88 C10 60 0 38 12 20 C24 3 44 8 50 24 C56 8 76 3 88 20 C100 38 90 60 50 88Z" fill="'+color+'" clip-path="url(#'+id+')"/></svg>'}
+function heart(c,l,z){return City.heart(c,l,z)}
 var S=[ // [man x,y, hillel x,y, מקום, דברי האיש, תשובת הלל]
  [73.8,30,79.3,30,'בַּשּׁוּק','"אֲנִי מִתְעָרֵב אִתְּךָ עַל 400 זוּז (הַרְבֵּה כֶּסֶף) שֶׁאֲנִי מַצְלִיחַ לְהַרְגִּיז אֶת הִלֵּל הַזָּקֵן!"',null],
  [42.2,33,48.3,30,'לְיַד הַדֶּלֶת','"מִי פֹּה הִלֵּל?! לָמָּה הָרָאשִׁים שֶׁל הַבַּבְלִים סְגַלְגַּלִּים?" (וְהִלֵּל רוֹחֵץ אֶת הָרֹאשׁ לִכְבוֹד שַׁבָּת!) – הָאִישׁ שׁוֹאֵל שְׁאֵלוֹת מַעֲלִיבוֹת בְּכַוָּנָה, כְּדֵי לְהַרְגִּיז; וְהִלֵּל עַצְמוֹ בָּא מִבָּבֶל!','"שְׁאֵלָה גְּדוֹלָה שָׁאַלְתָּ, בְּנִי! מִפְּנֵי שֶׁאֵין לָהֶם מְיַלְּדוֹת פִּקְּחוֹת."'],
  [19.8,31,27.5,26,'לְיַד הַחַלּוֹן','"מִי פֹּה הִלֵּל?! לָמָּה לַתַּרְמוֹדִים יֵשׁ עֵינַיִם קְטַנּוֹת?"','"מִפְּנֵי שֶׁהֵם גָּרִים בֵּין הַחוֹלוֹת."'],
  [23.4,60,35.6,60,'לְיַד הַשַּׁעַר','"מִי פֹּה הִלֵּל?! לָמָּה הָרַגְלַיִם שֶׁל הָאַפְרִיקָאִים רְחָבוֹת?"','"מִפְּנֵי שֶׁהֵם גָּרִים בֵּין בִּצּוֹת מַיִם."'],
  [69.2,60,80.9,60,'בֶּחָצֵר','"בִּגְלָלְךָ הִפְסַדְתִּי 400 זוּז!"','"עָדִיף שֶׁתַּפְסִיד 400 זוּז, וְעוֹד 400 זוּז – וְהִלֵּל לֹא יִכְעַס."']];
-var FRUIT=[[46.5,63],[55,62],[44,71],[57.5,70],[51,57]];
+var FRUIT=[[46.5,63],[55,62],[44,71],[57.5,70],[51,57],[50.5,68]];
 City.start({
   n:6, place:'גַּן הַסַּבְלָנוּת', title:'מִי לֹא כּוֹעֵס?', pano:'pano06', ratio:2555/1541, start:[50,50,1],
   hand:{img:'hand06-v2',w:'36vw',maxw:'330px',side:'right',off:'1.5vw',move:'pour',fx:'drops',tip:[0.12,0.45],origin:'85% 100%'},
@@ -23,42 +20,52 @@ City.start({
   declaration:'אֶבְחַר בִּנְעִימוּת וּבְסַבְלָנוּת, כִּי דְּבָרִים טוֹבִים צוֹמְחִים לְאַט.',
   nitz:[47.5,37,1.8],
   game: async function(g){
-    await g.say('עִקְבוּ אַחֲרֵי הָאִישׁ מִתַּחֲנָה 1 עַד 5. בְּכָל תַּחֲנָה בַּחֲרוּ מָה הִלֵּל עוֹנֶה – וְאַחַר כָּךְ הַשְׁקוּ אֶת עֵץ הַסַּבְלָנוּת: לְאַט, בְּלִי לְמַהֵר.','לַתַּחֲנָה הָרִאשׁוֹנָה');
-    for(var i=0;i<S.length;i++){var s=S[i];
-      await g.focus((s[0]+s[2])/2,s[1]+4,1.8);
-      var num=g.tag(''+(i+1),s[0]-4,s[1]-10);
-      var mh=g.el('div','w',heart('#e53935',(i+1)/5));mh.style.left=(s[0]+3)+'%';mh.style.top=(s[1]-9)+'%';mh.style.width='2.6%';g.world.appendChild(mh);
-      var b=g.bubble(g.ic('feel:anger').replace('class="ic"','class="ic big"'),s[0],s[1]-12);
-      await g.say('<b>תַּחֲנָה '+(i+1)+' – '+s[4]+':</b> '+s[5],'וּמָה הִלֵּל?');b.remove();
-      if(s[6]){
-        g.say('הָאִישׁ צוֹעֵק וְהַכַּעַס שֶׁלּוֹ הוֹלֵךְ וְגָדֵל. מָה עוֹנֶה הִלֵּל?');
-        await g.choose(g.shuffle([{html:i===4?'"בְּנִי, לָמָּה אַתָּה כּוֹעֵס?"':'"בְּנִי, מָה אַתָּה צָרִיךְ?"'},{html:'"דַּי! תַּפְסִיק לְהַצִּיק לִי!"',ok:false,hint:'זֶה מָה שֶׁהָאִישׁ רוֹצֶה – שֶׁהִלֵּל יִכְעַס! מָה הָיָה עוֹנֶה הִלֵּל הַסַּבְלָנִי?'},
-          {html:'סוֹגֵר אֶת הַדֶּלֶת בִּטְרִיקָה',ok:false,hint:'הִלֵּל לֹא מְאַבֵּד אֶת הַסַּבְלָנוּת. נַסּוּ שׁוּב.'}]));
-        var hb=g.bubble(i===4?'בְּנִי, לָמָּה אַתָּה כּוֹעֵס?':'בְּנִי, מָה אַתָּה צָרִיךְ?',s[2],s[3]-13);g.sfx.chime();
-        await g.say('הִלֵּל: '+s[6],'הַמְשֵׁךְ');hb.remove();
-      } else {var bag=g.el('div','w peel','<div class="zs" style="font-size:calc(34px / var(--z,1))">'+g.ic('moneybag')+'</div>');bag.style.left=(s[0]+5)+'%';bag.style.top=(s[1]+4)+'%';g.world.appendChild(bag);g.sfx.sticker()}
-      /* השקיה סבלנית */
-      await g.focus(50.9,66,1.5);
-      await water(g,i);
-      var f=FRUIT[i],fr=g.el('div','w peel','<svg viewBox="0 0 40 40" width="100%"><circle cx="20" cy="22" r="15" fill="#ffc83d" stroke="#c98a00" stroke-width="2.5"/><path d="M20 7 Q24 2 29 4" stroke="#3f7f2a" stroke-width="3" fill="none"/><circle cx="14" cy="17" r="4" fill="#fff6c8"/></svg>');
-      fr.style.left=f[0]+'%';fr.style.top=f[1]+'%';fr.style.width='3.4%';g.world.appendChild(fr);g.sfx.chime();g.toast('פְּרִי שֶׁל סַבְלָנוּת!');
-      await g.wait(700);
-    }
-    await g.focus(75,55,1.4);
-    g.bubble('סַבְלָנוּת וְרֹגַע שָׁוִים יוֹתֵר מִכָּל הוֹן שֶׁבָּעוֹלָם!',75,45);g.sfx.sticker();
-    await g.say('הָאִישׁ הִפְסִיד – הִלֵּל לֹא כָּעַס אַף פַּעַם! אֲבָל זִכְרוּ: סַבְלָנוּת לֹא אוֹמֶרֶת לְהַסְכִּים שֶׁיִּפְגְּעוּ בָּנוּ. אִם מַמְשִׁיכִים לִפְגֹּעַ – מְסַפְּרִים לִמְבֻגָּר.','לְעֵץ הַסַּבְלָנוּת שֶׁלִּי');
+    /* הסיפור בקצרה – ואז משחק זיכרון: מצב מרגיז ↔ תגובה סבלנית. כל זוג = פרי על עץ הסבלנות */
+    await g.focus(45,33,1.6);
+    var b=g.bubble(g.ic('feel:anger').replace('class="ic"','class="ic big"'),42.2,21);
+    await g.say('אִישׁ אֶחָד הִתְעָרֵב שֶׁיַּצְלִיחַ לְהַרְגִּיז אֶת <b>הִלֵּל הַזָּקֵן</b>. שׁוּב וָשׁוּב דָּפַק בַּדֶּלֶת וְשָׁאַל שְׁאֵלוֹת מְשֻׁנּוֹת – בְּכַוָּנָה!','וּמָה הִלֵּל?');b.remove();
+    var hb=g.bubble('שְׁאַל, בְּנִי, שְׁאַל!',48.3,17);g.sfx.chime();
+    await g.say('הִלֵּל עָנָה לוֹ כָּל פַּעַם בְּנַחַת וּבְסַבְלָנוּת – וְלֹא כָּעַס אַף פַּעַם. הָאִישׁ הִפְסִיד אֶת הַהִתְעָרְבוּת!','נִשְׂחַק');hb.remove();
+    await g.focus(50.9,62,1.3);
+    var tries=await memory(g);
+    await g.say('מְצָאתֶם אֶת כָּל 6 הַזּוּגוֹת ב-'+tries+' נִסְיוֹנוֹת! מִשְׂחַק זִכָּרוֹן דּוֹרֵשׁ סַבְלָנוּת – לְחַכּוֹת, לִזְכֹּר וְלֹא לְמַהֵר. בְּדִיּוּק כְּמוֹ הִלֵּל.','לְהַשְׁקוֹת אֶת הָעֵץ');
+    await water(g);
+    FRUIT.forEach(function(f,k){setTimeout(function(){var fr=g.put('<img src="'+g.A('city/fruit/f'+(k+1)+'.webp')+'" alt="" style="width:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))">',f[0],f[1],3.2);fr.classList.add('peel');g.sfx.note(520+k*70)},k*260)});
+    await g.wait(1800);g.sparks&&g.sparks(50.9,62);g.toast('עֵץ הַסַּבְלָנוּת נָתַן פֵּרוֹת!');
+    await g.say('סַבְלָנוּת לֹא אוֹמֶרֶת לְהַסְכִּים שֶׁיִּפְגְּעוּ בָּנוּ: אִם מַמְשִׁיכִים לִפְגֹּעַ – מְסַפְּרִים לִמְבֻגָּר.','לַפְּרִי שֶׁלִּי');
     g.hush();
-    await new Promise(function(r){var v=g.scroll('<h2>עֵץ הַסַּבְלָנוּת שֶׁלִּי</h2><div class="body"><p>מָתַי הֱיִיתֶם סַבְלָנִיִּים הַשָּׁבוּעַ? כִּתְבוּ בְּתוֹךְ הַפְּרִי:</p>'+
-      '<div style="display:grid;place-items:center;margin:.5em 0"><div style="width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc83d 60%,#e0a100);display:grid;place-items:center;box-shadow:0 6px 0 #c98a00">'+
-      '<textarea maxlength="80" style="width:150px;height:110px;background:transparent;border:0;font:inherit;font-size:1.05em;text-align:center;resize:none;color:#3d2f6b" placeholder="לְמָשָׁל: חִכִּיתִי בַּתּוֹר בְּלִי לִדְחֹף"></textarea></div></div></div>'+
+    await new Promise(function(r){var v=g.scroll('<h2>הַפְּרִי שֶׁלִּי</h2><div class="body"><p>מָתַי הֱיִיתֶם סַבְלָנִיִּים הַשָּׁבוּעַ? כִּתְבוּ בְּתוֹךְ הַפְּרִי:</p>'+
+      '<div style="display:grid;place-items:center;margin:.5em 0"><div style="width:230px;height:230px;background:url('+g.A('city/fruit/f2.webp')+') center/contain no-repeat;display:grid;place-items:center">'+
+      '<textarea maxlength="80" style="width:140px;height:100px;margin-top:30px;background:rgba(255,253,244,.55);border-radius:50%;border:0;font:inherit;font-size:1em;text-align:center;resize:none;color:#3d2f6b;padding:14px 8px" placeholder="לְמָשָׁל: חִכִּיתִי בַּתּוֹר בְּלִי לִדְחֹף"></textarea></div></div></div>'+
       '<div class="btns"><button class="go" data-ok>תָּלִיתִי עַל הָעֵץ!</button></div>',{noclose:true});
       v.querySelector('[data-ok]').onclick=function(){var t=v.querySelector('textarea').value.trim();if(t.length<3){g.toast('כִּתְבוּ כַּמָּה מִלִּים');return}
-        g.store.set(function(s){s.patience=(s.patience||[]).concat([{t:t,ts:Date.now()}])});g.sfx.chime();v.close();r()}});
+        g.store.set(function(s){s.patience=1});g.sfx.chime();v.close();r()}});
     g.say('<span class="en">Be patient. I can wait.</span>','לַחֲתִימָה').then(function(){g.finish()});
   }
 });
+/* משחק הזיכרון */
+var PAIRS=[['אָחִי הָרַס לִי אֶת הַמִּגְדָּל','נוֹשְׁמִים עָמֹק – וּבוֹנִים שׁוּב'],['תּוֹר אָרֹךְ לַמַּגְלֵשָׁה','מְחַכִּים בְּסַבְלָנוּת לַתּוֹר שֶׁלִּי'],
+ ['שׁוֹאֲלִים אוֹתִי שׁוּב וָשׁוּב','עוֹנִים בְּנַחַת – כְּמוֹ הִלֵּל'],['הַתַּרְגִּיל לֹא מַצְלִיחַ לִי','מְנַסִּים שׁוּב, לְאַט לְאַט'],
+ ['חָבֵר צוֹחֵק עָלַי','אוֹמְרִים בְּשֶׁקֶט: "זֶה לֹא נָעִים לִי"'],['אִמָּא עוֹד לֹא מוּכָנָה לָצֵאת','מְחַכִּים – וּמְשַׂחֲקִים בֵּינְתַיִם']];
+function memory(g){return new Promise(function(done){
+  var cards=[];PAIRS.forEach(function(p,k){cards.push({k:k,t:p[0],a:1},{k:k,t:p[1],a:0})});cards=g.shuffle(cards);
+  var v=g.scroll('<h2>זִכָּרוֹן שֶׁל סַבְלָנוּת</h2><div class="body"><p>הָפְכוּ שְׁנֵי קְלָפִים. מְצָאוּ <b style="color:#c2410c">מַצָּב מַרְגִּיז</b> וְאֶת <b style="color:#2e7d4f">הַתְּגוּבָה הַסַּבְלָנִית</b> שֶׁלּוֹ:</p>'+
+    '<div class="fr6" style="display:flex;justify-content:center;gap:6px;margin:.2em 0 .5em"></div><div class="mem"></div></div>',{noclose:true});
+  var box=v.querySelector('.mem'),fr6=v.querySelector('.fr6'),open=[],lock=0,found=0,tries=0;
+  for(var i=0;i<6;i++)fr6.innerHTML+='<img src="'+g.A('city/fruit/f'+(i+1)+'.webp')+'" alt="" style="height:30px;opacity:.18;filter:grayscale(1);transition:all .5s">';
+  cards.forEach(function(c){var b=g.el('button','mc'+(c.a?' bad':' good'),'<span class="in"><span class="bk" style="background-image:url('+g.A('city/memory-back.webp')+')"></span><span class="fc">'+
+      (c.a?g.ic('feel:anger'):'<img class="ic" src="'+g.A('city/fruit/f'+(c.k+1)+'.webp')+'" alt="">')+'<b>'+c.t+'</b></span></span>');
+    b.setAttribute('aria-label','קְלָף');c.b=b;b.dataset.k=c.k;
+    b.onclick=function(){if(lock||c.ok||open.indexOf(c)>=0)return;b.classList.add('on');b.setAttribute('aria-label',c.t);g.sfx.tick();open.push(c);
+      if(open.length<2)return;tries++;var x=open[0],y=open[1];open=[];
+      if(x.k===y.k&&x.a!==y.a){x.ok=y.ok=1;setTimeout(function(){x.b.classList.add('ok');y.b.classList.add('ok');g.sfx.chime();
+          var f=fr6.children[x.k];f.style.opacity=1;f.style.filter='none';f.style.transform='scale(1.25)';setTimeout(function(){f.style.transform=''},400);
+          if(++found===6)setTimeout(function(){v.close();done(tries)},1200)},350)}
+      else{lock=1;setTimeout(function(){x.b.classList.remove('on');y.b.classList.remove('on');lock=0;if(tries%4===0)g.toast('סַבְלָנוּת... נַסּוּ לִזְכֹּר אֵיפֹה הָיָה כָּל קְלָף')},1300)}};
+    box.appendChild(b)});
+})}
 /* השקיה: לוחצים ומחזיקים 3 שניות ברצף. שחרור מוקדם – "סַבְלָנוּת..." */
-function water(g,i){return new Promise(function(done){
+function water(g){return new Promise(function(done){
   g.say('הַשְׁקוּ אֶת הָעֵץ: לַחֲצוּ וְהַחֲזִיקוּ עַל הַמַּזְלֵף עַד שֶׁהַטַּבַּעַת מִתְמַלֵּאת. אִם מְמַהֲרִים – הַמַּיִם נִשְׁפָּכִים!');
   var tray=g.el('div','cb-tray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
   var b=g.el('button','stk','<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#e8eef0" stroke-width="8"/><circle class="pr" cx="42" cy="42" r="36" fill="none" stroke="#3cbfd4" stroke-width="8" stroke-dasharray="226" stroke-dashoffset="226" stroke-linecap="round" transform="rotate(-90 42 42)"/><image href="'+g.A('ic/wateringcan.webp')+'" x="22" y="22" width="40" height="40"/></svg><span>מַשְׁקִים בְּסַבְלָנוּת</span>');

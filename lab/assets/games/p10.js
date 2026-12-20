@@ -1,8 +1,9 @@
 /* כפולה 10 · המגדלור – מאירים בפנס על העננים המפחידים והם הופכים לאור של ביטחון */
 (function(){
-var CL=[[28,18,'"אֵין לִי סִכּוּי"','ה\' לִי לֹא אִירָא'],[48,18,'"אֲנִי לֹא אַצְלִיחַ"','הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל'],
- [69,19,'"אֲנִי לֹא מְסֻגָּל/ת"','כִּי אַתָּה עִמָּדִי'],[29,38,'"מָה יִהְיֶה?"','תְּפִלָּה נוֹתֶנֶת לִי כֹּחַ'],
- [47,40,'"מִי יִהְיֶה חָבֵר שֶׁלִּי?"','מִימִינִי מִיכָאֵל וּמִשְּׂמֹאלִי גַּבְרִיאֵל'],[68,40,'"מָה אִם יִקְרֶה מַשֶּׁהוּ רַע?"','יִהְיֶה לִי עוֹד יוֹתֵר טוֹב']];
+var CL=[ // [x,y, מחשבה מפחידה, ענן האור שעונה לה, מספר ענן-מדבקה]
+ [28,18,'"אֲנִי מְפַחֵד/ת"','ה\' לִי לֹא אִירָא',1],[48,18,'"מִי יִשְׁמֹר עָלַי בַּלַּיְלָה?"','הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל',3],
+ [69,19,'"אֲנִי לְבַד"','כִּי אַתָּה עִמָּדִי',6],[29,38,'"אֵין לִי כֹּחַ"','תְּפִלָּה נוֹתֶנֶת לִי כֹּחַ',2],
+ [47,40,'"מִי יָגֵן עָלַי?"','מִימִינִי מִיכָאֵל וּמִשְּׂמֹאלִי גַּבְרִיאֵל',4],[68,40,'"מָה אִם יִקְרֶה מַשֶּׁהוּ רַע?"','יִהְיֶה לִי עוֹד יוֹתֵר טוֹב',5]];
 City.start({
   n:10, place:'הַמִּגְדַּלּוֹר', title:'הַמִּגְדַּלּוֹר: אוֹר שֶׁל בִּטָּחוֹן', pano:'pano10', ratio:2600/1531, start:[50,40,1],
   hand:{img:'hand10-v2',w:'28vw',maxw:'250px',side:'right',off:'1.5vw',move:'lift',fx:'beam',tip:[0.4,0.1],origin:'60% 100%'},
@@ -15,34 +16,35 @@ City.start({
   declaration:'אֶזְכֹּר שֶׁה\' אִתִּי תָּמִיד, וְאֵלֵךְ בְּבִטָּחוֹן וּבְאֹמֶץ.',
   nitz:[62,73,1.6],
   game: async function(g){
-    CL.forEach(function(c){c.el=g.tag(c[2],c[0],c[1]);c.el.style.background='rgba(40,50,90,.75)';c.el.style.boxShadow='none';c.el.style.fontFamily='Tamlil'});
-    await g.say('עֲנָנִים שְׁחֹרִים שֶׁל מַחְשָׁבוֹת מַפְחִידוֹת מְכַסִּים אֶת הַשָּׁמַיִם. הַדְלִיקוּ אֶת הַפָּנָס וְהַחֲזִיקוּ אֶת הָאוֹר עַל כָּל עָנָן – עַד שֶׁהוּא מִתְבַּהֵר.','מַדְלִיקִים אֶת הַפָּנָס '+g.ic('flashlight'));
+    /* סערת המחשבות: מתאימים לכל ענן-פחד את ענן-האור (מהמדבקות) שעונה לו – נגד השעון */
+    var narrow=innerWidth<innerHeight*1.2,TIME=75;
+    CL.forEach(function(c,i){var d=g.put('<img src="'+g.A('city/p10/storm.webp')+'" alt=""><b>'+c[2]+'</b>',c[0],c[1],narrow?20:15);d.classList.add('stormc');d.setAttribute('role','button');d.dataset.i=i;c.el=d;
+      d.onclick=function(){if(c.lit)return;sel(i)}});
+    await g.say('סְעָרָה מֵעַל הַמִּגְדַּלּוֹר! עַל כָּל עָנָן שָׁחֹר כְּתוּבָה מַחְשָׁבָה מַפְחִידָה. לְמַטָּה יֵשׁ 6 עַנְנֵי אוֹר. <b>מִצְאוּ לְכָל עָנָן שָׁחֹר אֶת עֲנַן הָאוֹר שֶׁעוֹנֶה לוֹ</b> – לִפְנֵי שֶׁהַזְּמַן נִגְמָר!','מַתְחִילִים '+g.ic('flashlight'));
     g.hush();
-    var narrow=innerWidth<innerHeight*1.2;
-    function goNext(){var c=CL.filter(function(x){return !x.lit})[0];if(c&&narrow)g.focus(c[0],c[1]+6,1)}
-    var dark=g.el('div','tool-layer');dark.setAttribute('data-nodrag','');dark.style.zIndex=14;dark.style.background='rgba(2,6,30,.62)';document.body.appendChild(dark);
-    var pos={x:innerWidth/2,y:innerHeight*.35},left=CL.length,hold={},R=Math.min(innerWidth,innerHeight)*.17;
-    function draw(){var m='radial-gradient(circle '+R+'px at '+pos.x+'px '+pos.y+'px,transparent 60%,#000 100%)';dark.style.webkitMaskImage=dark.style.maskImage=m}
-    draw();
-    var lastEdge=0;function edge(x,y){var now=Date.now();if(now-lastEdge<600)return;var c=g.camera.toWorld(innerWidth/2,innerHeight/2),m=56,dx=0,dy=0;
-      if(x<m)dx=-12;if(x>innerWidth-m)dx=12;if(y<m)dy=-8;if(y>innerHeight-m)dy=8;if(dx||dy){lastEdge=now;g.focus(c.x+dx,c.y+dy,1)}}
-    function mv(e){pos={x:e.clientX,y:e.clientY};draw();edge(pos.x,pos.y)}
-    goNext();
-    dark.addEventListener('pointermove',mv);dark.addEventListener('pointerdown',function(e){dark.setPointerCapture(e.pointerId);mv(e)});
-    await new Promise(function(done){
-      (function loop(){var w=g.camera.toWorld(pos.x,pos.y);
-        CL.forEach(function(c,i){if(c.lit)return;var d=Math.hypot(w.x-c[0],(w.y-c[1])*.8);
-          if(d<7){hold[i]=(hold[i]||0)+1;c.el.style.opacity=1-hold[i]/90;if(hold[i]%15===0)g.sfx.tick();
-            if(hold[i]>=70){c.lit=1;c.el.remove();g.sfx.chime();var p=g.camera.toScreen(c[0],c[1]);g.sparks(p.x,p.y,16);
-              var glow=g.el('div','w cl-glow');glow.style.left=c[0]+'%';glow.style.top=c[1]+'%';g.world.appendChild(glow);
-              var t=g.tag(c[3],c[0],c[1]);t.style.background='#ffd84d';t.style.color='#3d2f6b';t.style.boxShadow='0 0 1em .4em rgba(255,220,80,.8)';t.style.whiteSpace='normal';t.style.maxWidth='14em';t.style.textAlign='center';
-              if(--left===0)done();else{g.toast(['אוֹר!','הִתְבַּהֵר!','אֹמֶץ!'][left%3]);setTimeout(goNext,900)}}}
-          else hold[i]=Math.max(0,(hold[i]||0)-1)});
-        if(left>0)requestAnimationFrame(loop)})();
-      var hintT=setTimeout(function(){if(left===CL.length)g.toast('הַחֲזִיקוּ אֶת הָאוֹר עַל עָנָן')},8000);
-    });
-    dark.style.transition='opacity 1.2s';dark.style.opacity=0;setTimeout(function(){dark.remove()},1300);
-    await g.say('כָּל הָעֲנָנִים הִתְבַּהֲרוּ, וְהַשָּׁמַיִם מְלֵאִים אוֹר! וְהַסְּפִינָה הַקְּטַנָּה? אוֹר הַמִּגְדַּלּוֹר מוֹבִיל אוֹתָהּ בְּבִטָּחוֹן לַנָּמָל.','מָה נוֹתֵן לִי כֹּחַ?');
+    var tray=g.el('div','goldtray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
+    g.shuffle(CL.map(function(c,i){return i})).forEach(function(i){var b=g.el('button','gc','<img src="'+g.A('city/p10/gold'+CL[i][4]+'.webp')+'" alt="'+CL[i][3]+'">');b.dataset.i=i;b.onclick=function(){pick(i,b)};tray.appendChild(b)});
+    var hud=g.el('div','stormhud','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/6 '+g.ic('sparkle')+'</span>');document.body.appendChild(hud);
+    var flash=g.el('div','lightning');document.body.appendChild(flash);
+    var cur=-1,left=CL.length,t0=Date.now(),over=false,wrong=0;
+    function sel(i){cur=i;CL.forEach(function(c,k){c.el.classList.toggle('sel',k===i)});g.sfx.tick();if(narrow)g.focus(CL[i][0],CL[i][1]+8,1)}
+    function nextOpen(){for(var k=0;k<CL.length;k++)if(!CL[k].lit)return k;return -1}
+    sel(nextOpen());
+    function pick(i,b){if(b.disabled)return;if(cur<0){g.toast('בַּחֲרוּ קֹדֶם עָנָן שָׁחֹר');return}
+      if(i!==cur){wrong++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();g.toast(wrong%3===0?'קִרְאוּ שׁוּב: "'+CL[cur][2].replace(/"/g,'')+'" – אֵיזֶה עֲנַן אוֹר עוֹנֶה עַל זֶה?':'לֹא הֶעָנָן הַזֶּה – נַסּוּ אַחֵר');return}
+      var c=CL[cur];c.lit=1;b.disabled=true;b.classList.add('used');c.el.classList.remove('sel');c.el.classList.add('gone');
+      var gw=g.put('<img src="'+g.A('city/p10/gold'+c[4]+'.webp')+'" alt="'+c[3]+'">',c[0],c[1],narrow?22:17);gw.classList.add('goldw');
+      var p=g.camera.toScreen(c[0],c[1]);g.sparks(p.x,p.y,18);g.sfx.chime();left--;hud.querySelector('.ct').innerHTML=(6-left)+'/6 '+g.ic('sparkle');
+      if(left===0){finish();return}g.toast(['אוֹר!','הִתְבַּהֵר!','אֹמֶץ!'][left%3]);setTimeout(function(){sel(nextOpen())},500)}
+    var R;var doneP=new Promise(function(r){R=r});
+    var tick=setInterval(function(){var s=Math.max(0,TIME-(Date.now()-t0)/1000);hud.querySelector('b').textContent=Math.ceil(s);
+      hud.querySelector('.r').style.strokeDashoffset=113*(1-s/TIME);hud.classList.toggle('low',s<15);
+      if(s<=0&&!over){over=true;g.toast('הַזְּמַן נִגְמַר – אֲבָל הָאוֹר לֹא מְוַתֵּר! נַמְשִׁיךְ בְּלִי שָׁעוֹן');hud.classList.add('out')}},250);
+    var lt=setInterval(function(){if(left<=0)return;flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');if(Math.random()<.5)g.sfx.soft()},5200);
+    function finish(){clearInterval(tick);clearInterval(lt);var sec=Math.round((Date.now()-t0)/1000);R(sec)}
+    var sec=await doneP;tray.remove();hud.remove();flash.remove();
+    await g.focus(50,30,1);
+    await g.say('כָּל הָעֲנָנִים הִתְבַּהֲרוּ'+(over?'':' – תּוֹךְ '+sec+' שְׁנִיּוֹת!')+' וְהַסְּפִינָה הַקְּטַנָּה? אוֹר הַמִּגְדַּלּוֹר מוֹבִיל אוֹתָהּ בְּבִטָּחוֹן לַנָּמָל.','מָה נוֹתֵן לִי כֹּחַ?');
     g.hush();
     await new Promise(function(r){var v=g.scroll('<h2>הָאוֹר שֶׁלִּי</h2><div class="body"><p>מָה מַזְכִּיר לִי שֶׁה\' אִתִּי תָּמִיד?</p>'+
       '<textarea maxlength="80" style="width:100%;height:80px;border-radius:10px;border:2px dashed #3d2f6b;background:rgba(255,236,150,.35);font:inherit;padding:.4em" placeholder="לְמָשָׁל: כְּשֶׁאֲנִי אוֹמֵר/ת שְׁמַע יִשְׂרָאֵל"></textarea>'+

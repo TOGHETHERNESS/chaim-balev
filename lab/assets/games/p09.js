@@ -3,6 +3,9 @@
 var R=[['מְדַבְּרִים בְּקוֹל נָעִים, בְּלִי צְעָקוֹת.','Speak calmly.'],['בּוֹחֲרִים אֶת הַזְּמַן הַמַּתְאִים.','Choose the right time.'],
  ['מַתְחִילִים בְּ"אֲנִי מַרְגִּישׁ/ה...", בְּלִי לְהַאֲשִׁים.','Say: "I feel..."'],['אוֹמְרִים מָה אֲנִי צָרִיךְ/ה.','Say what you need.'],
  ['מַקְשִׁיבִים גַּם לַשֵּׁנִי.','Listen too.'],['דָּבָר מְסֻכָּן – מְסַפְּרִים לִמְבֻגָּר מִיָּד.','Tell an adult right away.']];
+var BOX=[[17.42,9.84,34.08,30.48],[36.96,9.84,53.62,30.48],[65.46,9.91,82.38,30.55],[17.42,35.37,34.08,56.62],[37.12,35.30,53.77,56.01],[65.50,35.30,82.38,56.01]];
+/* מה רואים במסך המתוקן */
+var FIX=['אִמָּא סִיְּמָה לְדַבֵּר – וְעַכְשָׁיו הִיא מַקְשִׁיבָה רַק לוֹ.','עַכְשָׁיו הִיא מַקְשִׁיבָה – וְגַם הַחֲבֵרָה מְסַפֶּרֶת.','בִּמְקוֹם לְהַרְבִּיץ לַכָּרִית – הוּא אוֹמֵר לְאַבָּא מָה הוּא צָרִיךְ.','"אֲנִי מַרְגִּישָׁה עֲצוּבָה כְּשֶׁהַמִּגְדָּל נֶהֱרָס" – וְהָאָח מַקְשִׁיב.','הוּא מְבַקֵּשׁ בְּנַחַת – וַאֲחוֹתוֹ מַחֲזִירָה בְּשִׂמְחָה.','הוּא רָץ לַמּוֹרָה – וְהִיא מַגִּיעָה לַעֲזֹר מִיָּד!'];
 var S=[ // [x,y, המצב, אינדקס הכלל]
  [26,19,'יֶלֶד רוֹצֶה לְסַפֵּר לְאִמָּא מַשֶּׁהוּ חָשׁוּב – בְּדִיּוּק כְּשֶׁהִיא מְדַבֶּרֶת בַּטֶּלֶפוֹן.',1],
  [45,19,'יַלְדָּה מְסַפֶּרֶת וּמְסַפֶּרֶת, וְלֹא נוֹתֶנֶת לַחֲבֵרָה לַעֲנוֹת.',4],
@@ -27,12 +30,17 @@ City.start({
     for(var i=0;i<S.length;i++){var s=S[i];
       await g.focus(s[0],s[1]+6,1.8);air.classList.remove('lit');
       var h=g.hot(s[0],s[1],9,null,true);h.style.borderRadius='8%';h.style.height='15em';h.style.pointerEvents='none';
-      g.say('<b>מָסָךְ '+(i+1)+':</b> '+s[2]+'<br>אֵיךְ מְשַׁתְּפִים נָכוֹן?');
+      var bx=BOX[i],lb=g.tag('הַבְּעָיָה',(bx[0]+bx[2])/2,bx[1]+1.5,'pink');
+      g.say('<b>מָסָךְ '+(i+1)+' – הַבְּעָיָה:</b> '+s[2]+'<br>אֵיזֶה כְּלָל יְתַקֵּן אֶת הַשִּׁדּוּר?');
       var wrong=g.shuffle(R.filter(function(r,k){return k!==s[3]})).slice(0,2);
-      await g.choose(g.shuffle([R[s[3]]].concat(wrong)).map(function(r){return {html:g.ic('radio')+' '+r[0],ok:r===R[s[3]],hint:'הַתֶּדֶר לֹא מְכֻוָּן... חִשְׁבוּ: מָה הַבְּעָיָה בַּשִּׁדּוּר הַזֶּה?'}}));
-      h.remove();air.classList.add('lit');g.sfx.chime();
-      g.tag('✓ '+R[s[3]][0]+'<br><span class="en" style="font-size:.8em">'+R[s[3]][1]+'</span>',s[0],s[1]+10);
-      await g.wait(1200);
+      await g.choose(g.shuffle([R[s[3]]].concat(wrong)).map(function(r){return {html:r[0],ok:r===R[s[3]],hint:'הַתֶּדֶר לֹא מְכֻוָּן... חִשְׁבוּ: מָה הַבְּעָיָה בַּשִּׁדּוּר הַזֶּה?'}}));
+      h.remove();lb.remove();
+      /* מחליפים ערוץ: רעש קצר – והמסך מראה את השידור המתוקן */
+      var fx=g.el('div','w fixscr','<i class="nz"></i><img src="'+g.A('city/p09/fix'+i+'.webp')+'" alt="">');fx.style.left=(bx[0]+bx[2])/2+'%';fx.style.top=(bx[1]+bx[3])/2+'%';fx.style.width=(bx[2]-bx[0])+'%';fx.style.height=(bx[3]-bx[1])+'%';
+      g.world.appendChild(fx);g.sfx.paper();setTimeout(function(){fx.classList.add('on')},40);
+      await g.wait(900);air.classList.add('lit');g.sfx.chime();
+      g.tag('✓ '+R[s[3]][0]+'<br><span class="en" style="font-size:.8em">'+R[s[3]][1]+'</span>',(bx[0]+bx[2])/2,bx[3]-1.5);
+      await g.say('<b>הַתִּקּוּן:</b> '+FIX[i],i<S.length-1?'לַמָּסָךְ הַבָּא':'הַמְשֵׁךְ');
     }
     await g.focus(50,40,1);
     await g.say('כָּל הַמָּסַכִּים מְשַׁדְּרִים נָכוֹן! עַכְשָׁיו תּוֹרְכֶם לָשֶׁבֶת מוּל הַמִּיקְרוֹפוֹן.','לַמִּיקְרוֹפוֹן '+g.ic('mic'));
@@ -50,6 +58,9 @@ City.start({
   }
 });
 var css=document.createElement('style');css.textContent=
+ '.fixscr{pointer-events:none}.fixscr img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s .45s}.fixscr.on img{opacity:1}'+
+ '.fixscr .nz{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.9) 0 2px,rgba(140,140,170,.9) 2px 4px);background-size:100% 6px}'+
+ '.fixscr.on .nz{animation:tvnz .9s steps(8) both}@keyframes tvnz{0%{opacity:0}15%{opacity:1;background-position:0 0}85%{opacity:1;background-position:0 40px}100%{opacity:0}}'+
  '.onair{border-radius:.5em;transition:box-shadow .3s,background .3s}.onair.lit{background:rgba(80,220,120,.45);box-shadow:0 0 2em 1em rgba(120,255,150,.6)}'+
  '.waves{position:fixed;left:50%;top:55%;width:40px;height:40px;z-index:70;pointer-events:none}.waves::before,.waves::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid #e2357b;animation:wv 1.1s ease-out 2}'+
  '.waves::after{animation-delay:.4s}@keyframes wv{to{transform:scale(12);opacity:0}}';

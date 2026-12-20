@@ -1,9 +1,6 @@
 /* כפולה 3 · תחנת האוטובוס – עוצמת הרגש: מעט או הרבה, ואיפה בגוף */
 (function(){
-function heart(color,level,size){var id='h'+Math.random().toString(36).slice(2,7),y=100-100*level;
-  return '<svg viewBox="0 0 100 92" width="'+(size||'100%')+'" style="overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))"><defs><clipPath id="'+id+'"><rect x="0" y="'+y+'" width="100" height="100"/></clipPath></defs>'+
-  '<path d="M50 88 C10 60 0 38 12 20 C24 3 44 8 50 24 C56 8 76 3 88 20 C100 38 90 60 50 88Z" fill="#fff" stroke="#3d2f6b" stroke-width="5"/>'+
-  '<path d="M50 88 C10 60 0 38 12 20 C24 3 44 8 50 24 C56 8 76 3 88 20 C100 38 90 60 50 88Z" fill="'+color+'" clip-path="url(#'+id+')"/></svg>'}
+function heart(c,l,z){return City.heart(c,l,z)}
 var P=[ // [רגש, צבע, מעט[x,y], הרבה[x,y], מה רואים על ה"הרבה"]
  ['פַּחַד','#8e5bd0',[27.5,57],[33,58],'הִיא צוֹעֶקֶת וְנִבְהֶלֶת בְּכָל הַגּוּף'],
  ['כַּעַס','#e53935',[45.5,63],[50.5,65],'פָּנָיו אֲדֻמּוֹת וְהָאֶגְרוֹפִים קְפוּצִים'],
@@ -47,20 +44,29 @@ function rain(g){var c=document.createElement('canvas');c.style.cssText='positio
   (function f(){x.clearRect(0,0,c.width,c.height);x.strokeStyle='rgba(190,215,240,.55)';x.lineWidth=1.4;x.beginPath();
     D.forEach(function(d){x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l);d.y+=d.v;d.x-=.6;if(d.y>c.height){d.y=-20;d.x=Math.random()*c.width*1.1}});x.stroke();requestAnimationFrame(f)})()}
 function myHeart(g){return new Promise(function(done){
-  var FE=[['שִׂמְחָה','#f5c518'],['עֶצֶב','#2f7fd6'],['כַּעַס','#e53935'],['פַּחַד','#8e5bd0'],['הִתְרַגְּשׁוּת','#fb8c00'],['רֹגַע','#43a047']];
+  var FE=[['שִׂמְחָה','#f5c518'],['עֶצֶב','#2f7fd6'],['כַּעַס','#e53935'],['פַּחַד','#8e5bd0'],['הִתְרַגְּשׁוּת','#fb8c00'],['רֹגַע','#43a047'],['אַחֵר','#8d6e63']];
   var v=g.scroll('<h2>הַלֵּב שֶׁלִּי</h2><div class="body"><p>1. מָה אֲנִי מַרְגִּישׁ/ה עַכְשָׁיו?</p><div class="fe" style="display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0 .7em"></div>'+
     '<div style="display:flex;gap:12px;align-items:center;justify-content:space-between"><div style="flex:1"><p>2. כַּמָּה? הַקִּישׁוּ עַל הַלֵּב כְּדֵי לְמַלֵּא</p><div class="ht" style="width:110px;margin:.3em auto;cursor:pointer"></div></div>'+
-    '<div style="flex:1;text-align:center"><p>3. אֵיפֹה בַּגּוּף? סַמְּנוּ כּוֹכָב</p><div class="bd" style="position:relative;width:110px;margin:.3em auto;cursor:crosshair">'+
-    '<svg viewBox="0 0 100 180" width="110"><g fill="#fff6e3" stroke="#3d2f6b" stroke-width="3.5" stroke-linejoin="round"><circle cx="50" cy="24" r="18"/>'+
-    '<path d="M30 46 Q50 40 70 46 L78 100 L68 102 L66 74 L64 118 L66 172 L54 172 L50 124 L46 172 L34 172 L36 118 L34 74 L32 102 L22 100Z"/></g></svg></div></div></div></div>'+
+    '<div style="flex:1;text-align:center"><p>3. אֵיפֹה בַּגּוּף? הַקִּישׁוּ וְצַבְּעוּ כֶּתֶם</p><div class="bd" style="position:relative;width:112px;margin:.3em auto;cursor:pointer;touch-action:manipulation">'+
+    '<svg viewBox="0 0 120 220" width="112"><defs><clipPath id="bclip"><ellipse cx="60" cy="28" rx="19" ry="21"/><rect x="52" y="44" width="16" height="14"/><path d="M52 54 Q40 56 33 62 Q26 68 24 80 L19 118 Q17 128 22 131 Q27 132 28 124 L33 88 L36 86 L37 122 L38 132 L40 200 Q40 207 33 209 Q28 212 34 214 L54 214 Q58 213 57 206 L58 140 L62 140 L63 206 Q62 213 66 214 L86 214 Q92 212 87 209 Q80 207 80 200 L82 132 L83 122 L84 86 L87 88 L92 124 Q93 132 98 131 Q103 128 101 118 L96 80 Q94 68 87 62 Q80 56 68 54 Z"/></clipPath>'+
+    '<filter id="bsoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>'+
+    '<g fill="#fff6e3" stroke="#3d2f6b" stroke-width="3" stroke-linejoin="round"><rect x="52" y="44" width="16" height="14"/><path d="M52 54 Q40 56 33 62 Q26 68 24 80 L19 118 Q17 128 22 131 Q27 132 28 124 L33 88 L36 86 L37 122 L38 132 L40 200 Q40 207 33 209 Q28 212 34 214 L54 214 Q58 213 57 206 L58 140 L62 140 L63 206 Q62 213 66 214 L86 214 Q92 212 87 209 Q80 207 80 200 L82 132 L83 122 L84 86 L87 88 L92 124 Q93 132 98 131 Q103 128 101 118 L96 80 Q94 68 87 62 Q80 56 68 54 Z"/><ellipse cx="60" cy="28" rx="19" ry="21"/></g>'+
+    '<g class="stains" clip-path="url(#bclip)" filter="url(#bsoft)"></g>'+
+    '<g fill="none" stroke="#3d2f6b" stroke-width="2" stroke-linecap="round"><circle cx="53" cy="27" r="1.6" fill="#3d2f6b"/><circle cx="67" cy="27" r="1.6" fill="#3d2f6b"/><path d="M53 36 Q60 41 67 36"/>'+
+    '<path d="M42 22 Q48 8 62 9 Q76 9 79 22" stroke-width="2.5"/><path d="M37 88 L37 120 M83 88 L83 120 M60 140 L60 132" stroke-width="1.6" opacity=".55"/></g>'+
+    '<g fill="none" stroke="#3d2f6b" stroke-width="3" stroke-linejoin="round"><ellipse cx="60" cy="28" rx="19" ry="21"/><path d="M52 54 Q40 56 33 62 Q26 68 24 80 L19 118 Q17 128 22 131 Q27 132 28 124 L33 88 L36 86 L37 122 L38 132 L40 200 Q40 207 33 209 Q28 212 34 214 L54 214 Q58 213 57 206 L58 140 L62 140 L63 206 Q62 213 66 214 L86 214 Q92 212 87 209 Q80 207 80 200 L82 132 L83 122 L84 86 L87 88 L92 124 Q93 132 98 131 Q103 128 101 118 L96 80 Q94 68 87 62 Q80 56 68 54 Z"/></g></svg></div></div></div>'+
+    '<div class="oth" style="display:none;margin:.2em 0 .4em"><p>אֵיזֶה רֶגֶשׁ? (לֹא חוֹבָה)</p><input maxlength="20" style="width:70%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:transparent;text-align:center"></div></div>'+
     '<div class="btns"><button class="go" data-ok>זֶה הַלֵּב שֶׁלִּי</button></div>',{noclose:true});
-  var col='#e2357b',lvl=0,star=null,fe=null,ht=v.querySelector('.ht'),bd=v.querySelector('.bd');
+  var col='#e2357b',lvl=0,star=null,stains=v.querySelector('.stains'),fe=null,ht=v.querySelector('.ht'),bd=v.querySelector('.bd');
   function dh(){ht.innerHTML=heart(col,lvl)}dh();
-  FE.forEach(function(f){var b=g.el('button','stk',f[0]);b.style.borderBottom='4px solid '+f[1];b.onclick=function(){v.querySelectorAll('.fe .stk').forEach(function(x){x.classList.remove('ok')});b.classList.add('ok');col=f[1];fe=f[0];dh();g.sfx.ok()};v.querySelector('.fe').appendChild(b)});
+  FE.forEach(function(f){var b=g.el('button','stk',f[0]);b.style.borderBottom='4px solid '+f[1];b.onclick=function(){v.querySelectorAll('.fe .stk').forEach(function(x){x.classList.remove('ok')});b.classList.add('ok');col=f[1];fe=f[0];dh();v.querySelector('.oth').style.display=f[0]==='אַחֵר'?'block':'none';g.sfx.ok()};v.querySelector('.fe').appendChild(b)});
   ht.onclick=function(){lvl=lvl>=1?.2:Math.round((lvl+.2)*10)/10;dh();g.sfx.note(300+lvl*500)};
-  bd.onclick=function(e){var r=bd.getBoundingClientRect();if(!star){star=g.el('div','',g.ic('star'));star.style.cssText='position:absolute;font-size:26px;transform:translate(-50%,-50%);pointer-events:none';bd.appendChild(star)}
-    star.style.left=(e.clientX-r.left)+'px';star.style.top=(e.clientY-r.top)+'px';g.sfx.sticker()};
-  v.querySelector('[data-ok]').onclick=function(){if(!fe){g.toast('בַּחֲרוּ רֶגֶשׁ');return}if(!lvl){g.toast('מַלְּאוּ אֶת הַלֵּב');return}if(!star){g.toast('סַמְּנוּ כּוֹכָב בַּגּוּף');return}
+  bd.onclick=function(e){var r=bd.querySelector('svg').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*120,y=(e.clientY-r.top)/r.height*220;
+    var NS='http://www.w3.org/2000/svg',gg=document.createElementNS(NS,'g');
+    [[0,0,9],[5,-3,6],[-5,3,6],[3,5,5]].forEach(function(o){var c=document.createElementNS(NS,'ellipse');c.setAttribute('cx',x+o[0]+(Math.random()-.5)*3);c.setAttribute('cy',y+o[1]+(Math.random()-.5)*3);
+      c.setAttribute('rx',o[2]*(.85+Math.random()*.4));c.setAttribute('ry',o[2]*(.85+Math.random()*.4));c.setAttribute('fill',col);c.setAttribute('opacity','.78');gg.appendChild(c)});
+    stains.appendChild(gg);if(stains.childNodes.length>6)stains.removeChild(stains.firstChild);star=1;g.sfx.sticker()};
+  v.querySelector('[data-ok]').onclick=function(){if(!fe){g.toast('בַּחֲרוּ רֶגֶשׁ');return}if(!lvl){g.toast('מַלְּאוּ אֶת הַלֵּב');return}if(!star){g.toast('הַקִּישׁוּ עַל הַגּוּף כְּדֵי לְצַבֵּעַ');return}
     g.store.set(function(s){s.heart3={fe:fe,lvl:lvl,t:Date.now()}});g.sfx.chime();v.close();done()};
 })}
 })();

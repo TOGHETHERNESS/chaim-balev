@@ -3,8 +3,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#cfe9c0">
 <title>חיים בלב · עיר הלב</title>
-<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="assets/core/city.css">
-<link rel="preload" href="assets/city/heart.webp" as="image"><link rel="preload" href="assets/city/portrait.webp" as="image">
+<link rel="preload" href="fonts/skf-oliver.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/core/city.css">
+<link rel="preload" href="assets/city/heart.webp" as="image"><link rel="preload" href="assets/city/portrait-v2.webp" as="image">
 <script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -137,16 +137,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <button class="go" id="all"><img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר</button>
 
 <div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב">
-  <div class="por"><img src="assets/city/portrait.webp" alt="חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר"></div>
+  <div class="por"><img src="assets/city/portrait-v2.webp" alt="חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר"></div>
   <div class="call"><div class="t">עִיר הַלֵּב</div><p>חַיָּלֵי הָאוֹר, הַשַּׁעַר מְחַכֶּה לָכֶם!</p><button class="go pink">לִפְתֹּחַ אֶת הַשַּׁעַר</button></div>
 </div>
 
 <div id="hqv"><button class="go pink x" id="hqx">← חֲזָרָה לָעִיר</button>
   <div class="brand" style="margin-top:50px">חֶדֶר הַמְּפַקֵּד</div>
   <div class="stats" id="stats"></div>
-  <div class="tabs"><button class="go sel" data-p="wallp">קִיר הַתְּעוּדוֹת</button><button class="go" data-p="bookp">אַלְבּוֹם הַמַּדְבֵּקוֹת</button><button class="go" data-p="certp">הַתְּעוּדָה שֶׁלִּי</button><button class="go" id="nm">שֵׁם הַמְּפַקֵּד/ת</button><button class="go pink" id="newp">שַׂחְקָן/ית חָדָשׁ</button></div>
+  <div class="tabs"><button class="go sel" data-p="wallp">קִיר הַתְּעוּדוֹת</button><button class="go" data-p="certp">הַתְּעוּדָה שֶׁלִּי</button><button class="go" id="nm">שֵׁם הַמְּפַקֵּד/ת</button><button class="go pink" id="newp">שַׂחְקָן/ית חָדָשׁ</button></div>
   <div class="pane on" id="wallp"><div class="wall" id="wall"><img src="assets/album/wall.webp" alt="קִיר הַתְּעוּדוֹת"></div></div>
-  <div class="pane" id="bookp"><div class="book" id="book"><img src="assets/city/book.webp" alt="אַלְבּוֹם הַמַּדְבֵּקוֹת"></div></div>
+  
   <div class="pane" id="certp"><div class="certw"><canvas id="cv"></canvas><div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="go" id="dl"><img class="ic" src="assets/ic/down.webp" alt=""> הוֹרָדָה</button><button class="go pink" id="pr"><img class="ic" src="assets/ic/printer.webp" alt=""> הַדְפָּסָה</button></div></div></div>
 </div>
 
@@ -238,12 +238,12 @@ var hqv=document.getElementById('hqv'),FR=[[78,22.5],[61.5,22.5],[38,22.5],[21.5
 var BK=[[18,27],[29.2,25],[40.4,23.3],[19.4,45.7],[30.5,43.9],[41.8,41.9],[20.4,64.7],[31.8,62.8],[43.1,61],[57,20.8],[67.5,19.2],[78,17.9],[58.7,39.2],[69.4,37.5],[79.9,36.2],[60.3,58.1],[71,56.4],[81.7,55.1]];
 var bpage=0;
 function openHQ(tab){X.paper();hqv.classList.add('on');var s=S.get();
-  document.getElementById('stats').innerHTML='<span class="stk"><img class="ic" src="assets/ic/tower.webp" alt=""> נִכְבְּשׁוּ: '+Object.keys(s.done||{}).length+'/12</span><span class="stk"><img class="ic" src="assets/ic/sparkle.webp" alt=""> נִיצוֹצִי נִמְצְאָה: '+Object.keys(s.nitz||{}).length+'/12</span><span class="stk"><img class="ic" src="assets/ic/star.webp" alt=""> מַדְבֵּקוֹת: '+Object.keys(s.stk||{}).length+'/82</span>';
+  document.getElementById('stats').innerHTML='<span class="stk"><img class="ic" src="assets/ic/tower.webp" alt=""> נִכְבְּשׁוּ: '+Object.keys(s.done||{}).length+'/12</span><span class="stk"><img class="ic" src="assets/ic/sparkle.webp" alt=""> נִיצוֹצִי נִמְצְאָה: '+Object.keys(s.nitz||{}).length+'/12</span>';
   var wall=document.getElementById('wall');wall.querySelectorAll('.frame').forEach(function(e){e.remove()});
   FR.forEach(function(f,i){var d=(s.done||{})[i+1],a=document.createElement('a');a.className='frame'+(d?' done':'');a.href=pg(i);a.style.left=f[0]+'%';a.style.top=f[1]+'%';
     var sig=d&&typeof d.sig==='string'&&d.sig.indexOf('data:image/png')===0;
     a.innerHTML='<b>'+(i+1)+'. '+NAMES[i]+'</b>'+(sig?'<img src="'+d.sig+'" alt="חֲתִימָה">':'<span class="lock">'+(d?'נִכְבַּשׁ!':'מְחַכֶּה לַכִּבּוּשׁ')+'</span>');wall.appendChild(a)});
-  book();tabTo(tab||'wallp')}
+  tabTo(tab||'wallp')}
 function tabTo(id){hqv.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)});hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.classList.toggle('sel',b.dataset.p===id)});
   if(id==='certp')drawCertificate(document.getElementById('cv'))}
 hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.onclick=function(){X.tick();tabTo(b.dataset.p)}});
@@ -259,8 +259,8 @@ function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.
     else d.textContent=k;bk.appendChild(d)});
   [['p','→ הַקּוֹדֵם',-1],['n','הַבָּא ←',1]].forEach(function(c){var b=document.createElement('button');b.className='go nav '+c[0];b.textContent=c[1];
     b.onclick=function(){bpage=(bpage+c[2]+12)%12;X.paper();book()};bk.appendChild(b)})}
-document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.download='תעודת-מפקד-עיר-הלב.png';a.href=document.getElementById('cv').toDataURL('image/png');a.click()};
-document.getElementById('pr').onclick=function(){var w=open('');if(!w)return;var im=w.document.createElement('img');im.src=document.getElementById('cv').toDataURL();im.style.width='100%';im.onload=function(){w.print()};w.document.body.appendChild(im)};
+document.getElementById('dl').onclick=function(){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודת-מפקד-עיר-הלב.png')};
+document.getElementById('pr').onclick=function(){var w=open('');if(!w){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודה.png');return}var im=w.document.createElement('img');im.src=document.getElementById('cv').toDataURL();im.style.width='100%';im.onload=function(){w.print()};w.document.body.appendChild(im)};
 document.getElementById('nm').onclick=function(){var s=S.get(),v=document.createElement('div');v.className='cb-veil';
   v.innerHTML='<div class="scroll"><button class="x" aria-label="סְגִירָה">✕</button><h2>שֵׁם הַמְּפַקֵּד/ת</h2><div class="body"><input class="n1" maxlength="24" style="width:100%;font:inherit;font-size:1.3em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
    '<p>כִּתָּה:</p><input class="n2" maxlength="8" style="width:50%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div><div class="btns"><button class="go">שָׁמַרְתִּי</button></div></div>';
