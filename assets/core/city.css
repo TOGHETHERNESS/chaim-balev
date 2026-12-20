@@ -2,7 +2,8 @@
 @font-face{font-family:Oliver;src:url(../../fonts/skf-oliver.otf) format("opentype");font-display:block}
 @font-face{font-family:Tamlil;src:url(../../fonts/fbtamlil-regular.otf) format("opentype");font-weight:400;font-display:swap}
 @font-face{font-family:Tamlil;src:url(../../fonts/fbtamlil-light.otf) format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:Luna;src:url(../../fonts/luna-clean.ttf) format("truetype");font-display:swap}
+@font-face{font-family:EngHand;src:url(../../fonts/patrick-hand.woff2) format("woff2");font-display:swap}
+/* Luna (גופן האנגלית של האלבום) – יוחזר כשיגיע קובץ הגופן המלא */
 
 :root{
   --green:#2f7d5c; --green-d:#1f5c42; --pink:#e2357b; --teal:#3cbfd4; --rose:#ea4c89;
@@ -13,7 +14,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfeef3;color:var(--in
   -webkit-user-select:none;user-select:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 img{-webkit-user-drag:none;user-select:none}
-.en{font-family:Luna,Georgia,serif;direction:ltr;unicode-bidi:isolate}
+.en{font-family:EngHand,"Comic Sans MS",sans-serif;direction:ltr;unicode-bidi:isolate}
 
 /* ---------- שמיים בצבעי מים (מאחורי הכול) ---------- */
 .cb-sky{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#86cfdd,#9fdbe6 45%,#c6ebf1)}
@@ -205,3 +206,71 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-size:max(16
 .sign{flex:none}
 
 .en{unicode-bidi:isolate;direction:ltr;display:inline-block}
+
+/* רגש מונפש: כדור קופץ בלי רקע */
+.world .feel{transform:translate(-50%,-100%);pointer-events:none}
+.world .feel img{width:100%;display:block;transform-origin:50% 100%;filter:drop-shadow(0 .3em .2em rgba(0,0,0,.18))}
+.world .feel.hop img{animation:hop .42s cubic-bezier(.3,.6,.4,1) infinite}
+.world .feel.wait img{animation:breathe 1.8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.92)}15%{transform:translateY(-6%) scale(.96,1.05)}50%{transform:translateY(-26%) scale(1,1)}85%{transform:translateY(-4%) scale(.97,1.04)}}
+@keyframes breathe{50%{transform:scale(1.03,.97)}}
+
+/* ================= שפת האלבום: לוגו קבוע, כתמי צבע, מגילה ================= */
+:root{--logo:clamp(58px,12vw,78px);--safe-t:max(10px,env(safe-area-inset-top))}
+/* לוגו חיילי האור – תמיד באותו מקום ובאותו גודל, שמאל למעלה */
+.cb-home{top:var(--safe-t);left:10px;width:var(--logo)}
+/* כתם "לָמָּה?" – כתם מכחול תכלת אמיתי, מתחת ללוגו */
+.cb-why{top:calc(var(--safe-t) + var(--logo) + 8px);left:8px;width:clamp(66px,14vw,88px);aspect-ratio:1/1.05;
+  background:url(../ui/blob-teal-s.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.cb-why::before,.cb-eng::before{content:none}
+.cb-eng{width:clamp(110px,25vw,150px);aspect-ratio:1.5;background:url(../ui/blob-pink-s.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.cb-eng img{width:84%}
+.cb-guide{top:calc(var(--safe-t) + clamp(70px,15vw,96px))}
+
+/* חלון בכתם צבע (כמו "לָמָּה…?" ו-EngliShalhevot באלבום) */
+.panel{position:relative;width:min(92vw,540px);max-height:88dvh;display:flex;flex-direction:column;gap:.55em;
+  padding:clamp(46px,11vw,74px) clamp(40px,10vw,68px) clamp(48px,11vw,76px);background:center/100% 100% no-repeat;
+  font-size:clamp(17px,4.3vw,21px);line-height:1.5;animation:panelIn .45s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.panel.teal{background-image:url(../ui/blob-teal.webp);color:#1b2a5a}
+.panel.pink{background-image:url(../ui/blob-pink.webp);color:#fff}
+.panel h2{margin:0;font-family:Oliver;font-weight:400;font-size:1.65em;line-height:1.05;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.panel h3{margin:.3em 0 0;font-family:Oliver;font-weight:400;font-size:1.2em;color:#fff}
+.panel p{margin:0}
+.panel .quote{font-weight:400}.panel .quote small{display:block;font-size:.8em;opacity:.85}
+.panel .body{overflow:auto;min-height:0;flex:1;padding-inline-end:.2em}
+.panel .x{position:absolute;top:clamp(18px,5vw,30px);left:clamp(18px,5vw,30px);width:44px;height:44px;display:grid;place-items:center;
+  font-family:Oliver;font-size:1.3em;color:#fff}
+.panel .logo{display:block;width:min(78%,300px);margin:0 auto .2em;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.panel .eng-row{border-bottom:1.5px dashed rgba(255,255,255,.55);padding:.45em .1em;gap:14px}
+.panel .eng-row{display:grid;grid-template-columns:auto 1fr;align-items:center}
+.panel .eng-row .en{color:#fff;font-size:1.35em;line-height:1.1;text-align:left;justify-self:end}
+.panel .eng-row>span:last-child{grid-column:2;font-size:.9em;opacity:.95}
+.panel .say{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.22)}
+.panel .say svg{width:24px;height:24px;fill:#fff}
+
+.en,.panel .en{font-feature-settings:"liga" 0,"clig" 0,"dlig" 0,"calt" 0;font-variant-ligatures:none}
+
+/* מגילה: הגליל העליון שומר על הצורה, האמצע נמתח, הטקסט תמיד בתוך הקלף */
+.scroll{background:none;border-style:solid;border-color:transparent;
+  border-width:clamp(64px,14vw,96px) clamp(25px,5.5vw,38px) clamp(64px,14vw,96px);
+  border-image:url(../ui/scroll9.webp) 128 50 130 50 fill / 1 / 0 stretch;
+  padding:.4em clamp(12px,3.5vw,26px) .6em;animation:panelIn .45s cubic-bezier(.2,.8,.3,1) both}
+
+.scroll .x{top:calc(-1 * clamp(64px,14vw,96px) + clamp(12px,3vw,22px));left:clamp(-4px,-1vw,0px)}
+/* טקסט פתיחה על קלף מגולגל */
+.intro-p{font-size:clamp(18px,4.6vw,23px);line-height:1.5;margin:.5em auto .7em;max-width:30em;text-align:center;
+  border-style:solid;border-color:transparent;border-width:clamp(44px,10vw,64px) clamp(17px,3.8vw,25px);
+  border-image:url(../ui/scroll9.webp) 128 50 130 50 fill / 1 / 0 stretch;padding:.15em clamp(10px,3vw,22px)}
+/* מרווחים נדיבים לכל טקסט מהמסגרת שלו */
+.cb-bubble{padding:.85em 1.1em;border-radius:.35em 1.2em 1.2em 1.2em}
+.stk{padding:.7em 1.15em}
+.wb{padding:.5em .95em}
+.tag{padding:.2em .8em .3em}
+.cb-ribbon{padding:.35em 1.6em .42em}
+.cb-title{padding:.45em 1.3em .55em 1.6em}
+.earn p{padding:0 .6em}
+/* היד לחיצה: רק התמונה תופסת לחיצות */
+.cb-hand img{pointer-events:none;transform-origin:70% 100%;-webkit-tap-highlight-color:transparent}
+.cb-hand.nudge img{animation:nudge 2.8s ease-in-out 3}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-5%) rotate(-3deg)}90%{transform:translateY(-2%) rotate(2deg)}}

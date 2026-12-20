@@ -5,7 +5,7 @@ var F=[ // [key, שם, x, y, נעים?]
  ['pride','אֹמֶץ',23,44,1],['excitement','אֱמוּנָה',32,43,1],['surprise','הַפְתָּעָה',41,44,2],['confusion','בִּלְבּוּל',49,44,2],['embarrassment','מְבוּכָה',61,44,2],['boredom','שִׁעֲמוּם',70,44,2],
  ['curiosity','סַקְרָנוּת',22,65,1],['gratitude','הַכָּרַת תּוֹדָה',31,65,1],['sadness','עֶצֶב',40,65,0],['jealousy','קִנְאָה',50,65,0],['joy','שִׂמְחָה',62,65,1],['love','אַהֲבָה',69,64,1]];
 City.start({
-  n:2, place:'שַׁעַר הָעִיר', title:'מִי נִכְנָס לָעִיר הַיּוֹם?', pano:'pano02', ratio:2600/1466, start:[45,45,1],
+  n:2, place:'שַׁעַר הָעִיר', title:'מִי נִכְנָס לָעִיר הַיּוֹם?', pano:'pano02-clean', ratio:2600/1466, start:[50,55,1],
   hand:{img:'hand02',w:'48vw',maxw:'430px'},
   mine:'לָתֵת שֵׁם לְכָל רֶגֶשׁ שֶׁנִּכְנָס.',
   intro:'אַתֶּם שׁוֹמְרֵי הַשַּׁעַר! הַרְבֵּה רְגָשׁוֹת נִכְנָסִים לָעִיר – גַּם הַנְּעִימִים וְגַם הַקָּשִׁים. הַשּׁוֹמֵר שׁוֹאֵל כָּל מִי שֶׁנִּכְנָס: "מִי אַתָּה?" – וְנוֹתֵן לוֹ שֵׁם.',
@@ -15,30 +15,35 @@ City.start({
   english:[['How do you feel?','אֵיךְ אַתֶּם מַרְגִּישִׁים?'],['I feel happy.','אֲנִי מַרְגִּישׁ/ה שִׂמְחָה.'],['happy','שָׂמֵחַ'],['sad','עָצוּב'],['angry','כּוֹעֵס'],
            ['scared','מְפַחֵד'],['calm','רָגוּעַ'],['excited','נִרְגָּשׁ'],['worried','דּוֹאֵג']],
   declaration:'כְּשֶׁרֶגֶשׁ נִכְנָס לַלֵּב, אֶתֵּן לוֹ שֵׁם – וְאֶזְכֹּר שֶׁאֲנִי הַמְּפַקֵּד/ת.',
-  nitz:[85,74,2.2],
+  nitz:[92,86,2.2],
   game: async function(g){
-    await g.say('הָרְגָשׁוֹת כְּבָר עָבְרוּ אֶת הַשַּׁעַר, אֲבָל לְאַף אֶחָד עוֹד אֵין שֵׁם. הִסְתַּכְּלוּ עַל הַפָּנִים, עַל הַגּוּף וְעַל מָה שֶׁקּוֹרֶה סְבִיבָם – וּבַחֲרוּ אֶת הַשֵּׁם הַנָּכוֹן.','בּוֹאוּ נַתְחִיל');
-    var round=g.shuffle(F).slice(0,10),score=0;
+    await g.say('רְגָשׁוֹת מַגִּיעִים בַּשְּׁבִיל אֶל הַשַּׁעַר – כָּל פַּעַם רַק אֶחָד. הַשּׁוֹמֵר שׁוֹאֵל: "מִי אַתָּה?" – וְאַתֶּם נוֹתְנִים לוֹ שֵׁם. רַק רֶגֶשׁ שֶׁקִּבֵּל שֵׁם נִכְנָס לָעִיר!','פִּתְחוּ אֶת הַשַּׁעַר');
+    await g.focus(50,60,1);
+    var round=g.shuffle(F).slice(0,10);
+    var S=g.camera.size(),wide=S.W/S.bw>.7,fac=Math.min(1,(S.W/S.bw)/.4),EY=wide?80:68;
+    function hopTo(w,x,y,size,ms){return w.animate([{left:w.style.left,top:w.style.top,width:w.style.width},{left:x+'%',top:y+'%',width:size+'%'}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished.then(function(){w.style.left=x+'%';w.style.top=y+'%';w.style.width=size+'%'})}
     for(var i=0;i<round.length;i++){var f=round[i];
-      await g.focus(f[2],f[3]+4,1.8);
-      var h=g.hot(f[2],f[3],4.2,null,true);
-      var bub=g.bubble('מִי אַתָּה?',f[2]-6,f[3]-10);
-      g.say('רֶגֶשׁ '+(i+1)+' מִתּוֹךְ '+round.length+': אֵיךְ קוֹרְאִים לוֹ?');
+      var w=g.put('<img src="'+g.A('feel/'+f[0]+'.webp')+'" alt="">',50.5,47,2.2);w.classList.add('feel','hop');
+      g.say('רֶגֶשׁ '+(i+1)+' מִתּוֹךְ '+round.length+' מִתְקָרֵב לַשַּׁעַר...');
+      g.sfx.tick();await hopTo(w,49,EY-12,7*fac,1500);await hopTo(w,47,EY,13*fac,1300);
+      w.classList.remove('hop');w.classList.add('wait');
+      var bub=wide?g.bubble('מִי אַתָּה?',20,40):{remove:function(){}};
+      g.say((wide?'':'הַשּׁוֹמֵר שׁוֹאֵל: <b>"מִי אַתָּה?"</b> ')+'אֵיךְ קוֹרְאִים לָרֶגֶשׁ הַזֶּה? הִסְתַּכְּלוּ עַל הַפָּנִים וְעַל הַגּוּף שֶׁלּוֹ.');
       var others=g.shuffle(F.filter(function(x){return x!==f})).slice(0,2);
-      var opts=g.shuffle([f].concat(others)).map(function(x){return {html:x[1],ok:x===f,hint:x===f?'':'הִסְתַּכְּלוּ שׁוּב עַל הַפָּנִים שֶׁלּוֹ... מָה הֵן מְסַפְּרוֹת?'}});
-      var first=true;opts.forEach(function(o){if(o.ok===false){var h0=o.hint;o.hint=h0}});
-      await g.choose(opts);
-      h.remove();bub.remove();
-      g.tag(f[1]+(f[4]===1?' ♥':''),f[2],f[3]+11,f[4]===1?'pink':'');
-      var p=g.camera.toScreen(f[2],f[3]);g.sparks(p.x,p.y,12);
+      await g.choose(g.shuffle([f].concat(others)).map(function(x){return {html:x[1],ok:x===f,hint:'הִסְתַּכְּלוּ שׁוּב עַל הַפָּנִים שֶׁלּוֹ... מָה הֵן מְסַפְּרוֹת?'}}));
+      bub.remove();w.classList.remove('wait');
+      var t=g.tag(f[1]+(f[4]===1?' ♥':''),47,EY+(wide?11:4),f[4]===1?'pink':'');
+      var p=g.camera.toScreen(47,EY-6);g.sparks(p.x,p.y,14);g.sfx.chime();
+      g.say('<b>'+f[1]+'</b> קִבֵּל שֵׁם – וְנִכְנַס לָעִיר!');
+      await g.wait(900);t.remove();w.classList.add('hop');
+      var side=i%2?14:84;await hopTo(w,side,110,15*fac,1000);w.remove();
     }
-    await g.focus(45,45,1);
     await g.say('כָּל הָרְגָשׁוֹת קִבְּלוּ שֵׁם – וְכֻלָּם נִכְנְסוּ, אַף אֶחָד לֹא נִשְׁאַר בַּחוּץ. גַּם רֶגֶשׁ קָשֶׁה מְקַבֵּל שֵׁם, וְאָז קַל יוֹתֵר לְפַקֵּד עָלָיו.','וּמָה עִם הַפִּירָמִידָה?');
     /* פירמידת הנבראים: מלמטה למעלה */
-    var PY=[['דּוֹמֵם',83.6,73,'אֲבָנִים – לֹא גְּדֵלוֹת וְלֹא זָזוֹת'],['צוֹמֵחַ',83.6,59,'עֵצִים וּפְרָחִים – גְּדֵלִים, אֲבָל לֹא הוֹלְכִים'],
-            ['חַי',83.6,47,'כְּבָשִׂים – זָזִים וּמַרְגִּישִׁים, אֲבָל לֹא מְדַבְּרִים'],['מְדַבֵּר',83,19,'הָאָדָם! רַק הוּא יָכוֹל לִקְרֹא בְּשֵׁם לָרְגָשׁוֹת']];
+    var PY=[['דּוֹמֵם',82.7,71.6,'אֲבָנִים – לֹא גְּדֵלוֹת וְלֹא זָזוֹת'],['צוֹמֵחַ',82.7,59,'עֵצִים וּפְרָחִים – גְּדֵלִים, אֲבָל לֹא הוֹלְכִים'],
+            ['חַי',82.7,47.5,'כְּבָשִׂים – זָזִים וּמַרְגִּישִׁים, אֲבָל לֹא מְדַבְּרִים'],['מְדַבֵּר',82.7,21,'הָאָדָם! רַק הוּא יָכוֹל לִקְרֹא בְּשֵׁם לָרְגָשׁוֹת']];
     for(var j=0;j<PY.length;j++){var q=PY[j];
-      await g.focus(83,q[2],1.7);
+      await g.focus(80,q[2],1.7);
       var hh=g.hot(q[1],q[2],3.4,null,true);
       g.say('קוֹמָה '+(j+1)+' בַּפִּירָמִידָה: '+q[3]+'. אֵיזוֹ דַּרְגָּה זוֹ? (הַתְּשׁוּבָה תִּכָּתֵב עַל הַשֶּׁלֶט)');
       await g.choose(g.shuffle(PY).map(function(x){return {html:x[0],ok:x===q,hint:'לֹא בְּדִיּוּק... קִרְאוּ שׁוּב אֶת הַתֵּאוּר'}}));
