@@ -18,7 +18,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .far>img.bg{top:-44%}
 .front{pointer-events:none}
-.front>img.bg{left:-8%;width:116%;top:4%;height:104%}
+.front>img.bg{left:-8%;width:116%;top:-6%;height:112%}
+.front{transition:opacity .8s}
+.ov .front{opacity:0}
+#guide.mini .cb-bubble{display:none}
+#guide.mini .nz{pointer-events:auto;cursor:pointer;width:clamp(54px,13vw,76px)}
 .cloud{position:absolute;left:0;pointer-events:none;opacity:.95;animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-120%)}to{transform:translateX(var(--to))}}
 .wheel{position:absolute;left:68.2%;top:14.8%;width:10.8%;transform:translate(-50%,-50%);pointer-events:none}
@@ -43,6 +47,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .lbl b{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:#fff;color:#2f7d5c;font-weight:400;font-size:.85em}
 .lbl.done::before{background:#e2357b}.lbl.done b{color:#e2357b}
 .lbl.next{animation:nudge 1.2s ease-in-out infinite}
+.ov .lbl.pl span{display:none}
+.ov .lbl.pl{font-size:calc(15px / var(--zi,1));padding:.1em .25em .15em}
+.ov .lbl.pl b{width:1.5em;height:1.5em}
 @keyframes nudge{50%{transform:translate(-50%,-118%)}}
 .ring2{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff6a8;box-shadow:0 0 20px #ffe066;pointer-events:none;animation:ring 1.6s ease-in-out infinite}
 .hq{position:absolute;left:55%;top:76%;width:9%;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;z-index:3}
@@ -92,7 +99,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .book{position:relative;aspect-ratio:1536/1024;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .book>img{width:100%;height:100%;display:block}
 .book .sl{position:absolute;width:10.6%;height:17%;transform:translate(-50%,-50%);display:grid;place-items:center;font-family:Oliver;color:rgba(110,80,40,.55);font-size:clamp(14px,3vw,30px)}
-.book .sl img{width:100%;aspect-ratio:640/457;object-fit:cover;border-radius:6px;box-shadow:0 0 0 2px #fff,0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--r));cursor:zoom-in}
+.book .sl img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 0 0 2px #fff,0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--r));cursor:zoom-in}
 .book .pn{left:50%;top:1%;transform:translateX(-50%);font-size:clamp(14px,2.6vw,24px)}
 .book .nav{position:absolute;bottom:2.5%;z-index:2;font-size:clamp(13px,2.6vw,20px)}
 .book .nav.p{right:3%}.book .nav.n{left:3%}
@@ -123,7 +130,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <div class="white" id="white"></div>
 <button class="go" id="all">🔭 כָּל הָעִיר</button>
 
-<div id="gate" role="button" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב"><div class="glow"></div>
+<div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב"><div class="glow"></div>
   <div class="d l"><img src="assets/city/gate.webp" alt=""></div><div class="d r"><img src="assets/city/gate.webp" alt=""></div>
   <div class="call"><div class="t">עִיר הַלֵּב</div><p>חַיָּלֵי הָאוֹר, הַשַּׁעַר מְחַכֶּה לָכֶם!</p><button class="go pink">לִפְתֹּחַ אֶת הַשַּׁעַר</button></div>
 </div>
@@ -131,7 +138,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <div id="hqv"><button class="go pink x" id="hqx">← חֲזָרָה לָעִיר</button>
   <div class="brand" style="margin-top:50px">חֶדֶר הַמְּפַקֵּד</div>
   <div class="stats" id="stats"></div>
-  <div class="tabs"><button class="go sel" data-p="wallp">קִיר הַתְּעוּדוֹת</button><button class="go" data-p="bookp">אַלְבּוֹם הַמַּדְבֵּקוֹת</button><button class="go" data-p="certp">הַתְּעוּדָה שֶׁלִּי</button><button class="go" id="nm">שֵׁם הַמְּפַקֵּד/ת</button></div>
+  <div class="tabs"><button class="go sel" data-p="wallp">קִיר הַתְּעוּדוֹת</button><button class="go" data-p="bookp">אַלְבּוֹם הַמַּדְבֵּקוֹת</button><button class="go" data-p="certp">הַתְּעוּדָה שֶׁלִּי</button><button class="go" id="nm">שֵׁם הַמְּפַקֵּד/ת</button><button class="go pink" id="newp">שַׂחְקָן/ית חָדָשׁ</button></div>
   <div class="pane on" id="wallp"><div class="wall" id="wall"><img src="assets/album/wall.webp" alt="קִיר הַתְּעוּדוֹת"></div></div>
   <div class="pane" id="bookp"><div class="book" id="book"><img src="assets/city/book.webp" alt="אַלְבּוֹם הַמַּדְבֵּקוֹת"></div></div>
   <div class="pane" id="certp"><div class="certw"><canvas id="cv"></canvas><div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="go" id="dl">⬇ הוֹרָדָה</button><button class="go pink" id="pr">🖨 הַדְפָּסָה</button></div></div></div>
@@ -152,15 +159,15 @@ var view=document.getElementById('view'),stage=document.getElementById('stage'),
 /* ---------- מצלמה: גרירה + עומק ---------- */
 var SW,SH,ox=0,oy=0,cx=0,cy=0,tx=0,ty=0,z=1,zmin=1;
 function fit(){var w=innerWidth,h=innerHeight;SW=Math.max(w*1.06,h*1.5);SH=SW/1.5;if(SH<h*1.04){SH=h*1.04;SW=SH*1.5}
-  stage.style.width=SW+'px';stage.style.height=SH+'px';cx=(w-SW)/2;cy=(h-SH)/2;zmin=Math.min(1,w/(SW*.9));z=Math.max(z,zmin);document.getElementById('all').style.display=zmin<.97?'':'none';clamp();apply()}
+  stage.style.width=SW+'px';stage.style.height=SH+'px';cx=(w-SW)/2;cy=(h-SH)/2;zmin=Math.min(1,w/(SW*.92),h/(SH*.94));z=Math.max(z,zmin);document.getElementById('all').style.display=zmin<.97?'':'none';clamp();apply()}
 function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13)):Math.min(0,Math.max(innerHeight-H,oy))}
-function apply(){var ov=z<.97,dx=ov?tx:ox-cx+tx,dy=ov?ty:oy-cy+ty;stage.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';
+function apply(){var ov=z<.97;view.classList.toggle('ov',ov);var dx=ov?tx:ox-cx+tx,dy=ov?ty:oy-cy+ty;stage.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';stage.style.setProperty('--zi',z);
   sky.style.transform='translate('+(-dx*.75)+'px,'+(-dy*.75)+'px)';clouds.style.transform='translate('+(-dx*.6)+'px,'+(-dy*.6)+'px)';
   far.style.transform='translate('+(-dx*.4)+'px,'+(-dy*.4)+'px)';front.style.transform='translate('+(dx*.25)+'px,'+(dy*.25)+'px)'}
 function look(x,y,zz){if(zz)z=zz;ox=innerWidth/2-SW*z*x/100;oy=innerHeight/2-SH*z*y/100;clamp();apply()}
 function glide(x,y,zz){stage.classList.add('glide');look(x,y,zz);setTimeout(function(){stage.classList.remove('glide')},1450)}
 var drag=null,moved=0;
-view.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,ox,oy];moved=0});
+view.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,ox,oy];moved=0;guide.classList.add('mini')});
 addEventListener('pointermove',function(e){if(drag){var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
     if(moved>7){view.classList.add('drag');ox=drag[2]+dx;oy=drag[3]+dy;clamp();apply()}}
   else if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*-24;ty=(e.clientY/innerHeight-.5)*-14;apply()}});
@@ -177,15 +184,16 @@ function birds(){main.querySelectorAll('.bird').forEach(function(e){e.remove()})
   bd.style.setProperty('--dx',SW*.9+'px');bd.style.setProperty('--dy',-SH*.04+'px');bd.style.animationDuration=(30+b*4)+'s';bd.style.animationDelay=(-b*3)+'s';main.appendChild(bd)}}
 /* ---------- המקומות ---------- */
 var nz=document.getElementById('nz'),said=document.getElementById('say'),guide=document.getElementById('guide');
-function say(h){guide.classList.remove('off');said.innerHTML=h}
+function say(h){guide.classList.remove('off');guide.classList.remove('mini');said.innerHTML=h}
+guide.querySelector('.nz').onclick=function(){guide.classList.toggle('mini');X.tick()};
 function renderCity(){
   main.querySelectorAll('.spot,.fog,.flag,.lbl.pl,.ring2').forEach(function(e){e.remove()});
   var s=S.get(),done=s.done||{},n=Object.keys(done).length,next=-1;for(var i=0;i<12;i++)if(!done[i+1]){next=i;break}
   SP.forEach(function(p,i){var d=!!done[i+1];
     if(!d){var f=document.createElement('div');f.className='fog';f.style.left=p[0]+'%';f.style.top=(p[1]+1)+'%';f.style.width=(p[2]*1.9)+'%';f.style.animationDelay=(-i*.7)+'s';f.innerHTML='<img src="assets/city/fog.webp" alt="">';main.appendChild(f)}
-    else{var fl=document.createElement('div');fl.className='flag';fl.style.left=(p[0]+p[2]*.4)+'%';fl.style.top=(p[1]-p[2]*.7)+'%';fl.innerHTML='<img src="assets/city/flag.webp" alt="">';main.appendChild(fl)}
+    else{var fl=document.createElement('div');fl.className='flag';fl.style.left=(p[0]+p[2]*.4)+'%';fl.style.top=(p[1]-p[2]*.15)+'%';fl.innerHTML='<img src="assets/city/flag.webp" alt="">';main.appendChild(fl)}
     var l=document.createElement('div');l.className='lbl pl'+(d?' done':'')+(i===next?' next':'');l.style.left=p[0]+'%';l.style.top=(p[1]-p[2]*1.15)+'%';
-    l.innerHTML='<b>'+(d?'✓':i+1)+'</b>'+NAMES[i];main.appendChild(l);
+    l.innerHTML='<b>'+(d?'✓':i+1)+'</b><span>'+NAMES[i]+'</span>';main.appendChild(l);
     var sp=document.createElement('button');sp.className='spot';sp.setAttribute('aria-label',(i+1)+'. '+NAMES[i]+(d?' – נִכְבַּשׁ':''));sp.style.left=p[0]+'%';sp.style.top=p[1]+'%';sp.style.width=(p[2]*2)+'%';sp.style.height=(p[2]*3)+'%';
     sp.onclick=function(){if(moved>7)return;enter(i)};main.appendChild(sp);
     if(i===next){var r=document.createElement('div');r.className='ring2';r.style.left=p[0]+'%';r.style.top=p[1]+'%';r.style.width=(p[2]*1.7)+'%';r.style.height=(p[2]*1.7*1.5)+'%';main.appendChild(r)}
@@ -193,7 +201,7 @@ function renderCity(){
   var t=next<0?SP[11]:SP[next];nz.style.left=(t[0]+2.5)+'%';nz.style.top=(t[1]-t[2]*2.2)+'%';
   var nm=s.name?'<b>'+esc(s.name)+'</b>, ':'';
   if(next<0)say(nm+'כָּל 12 הַמְּקוֹמוֹת בְּעִיר הַלֵּב כְּבוּשִׁים! הָעִיר שֶׁלָּכֶם – וְהַלֵּב בַּיָּדַיִם שֶׁלָּכֶם. 💚<br><button class="go" id="gostart">לַתְּעוּדָה שֶׁלִּי</button>');
-  else if(!n)say('בָּרוּכִים הַבָּאִים לְעִיר הַלֵּב – הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם! 12 מְקוֹמוֹת מְכֻסִּים בַּעֲרָפֶל וּמְחַכִּים לַכִּבּוּשׁ. גִּרְרוּ כְּדֵי לְטַיֵּל, וּלְחֲצוּ עַל מָקוֹם כְּדֵי לְהִכָּנֵס.<br><button class="go" id="gostart">מַתְחִילִים בְּ'+NAMES[0]+' ←</button>');
+  else if(!n)say('בָּרוּכִים הַבָּאִים לְעִיר הַלֵּב – הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם! 12 מְקוֹמוֹת מְכֻסִּים בַּעֲרָפֶל וּמְחַכִּים לַכִּבּוּשׁ. גִּרְרוּ כְּדֵי לְטַיֵּל, וְלַחֲצוּ עַל מָקוֹם כְּדֵי לְהִכָּנֵס.<br><button class="go" id="gostart">מַתְחִילִים בְּ'+NAMES[0]+' ←</button>');
   else say(nm+'כְּבַשְׁתֶּם '+n+' מִתּוֹךְ 12 – הָעֲרָפֶל מִתְפַּזֵּר! הַמָּקוֹם הַבָּא: <b>'+NAMES[next]+'</b>.<br><button class="go" id="gostart">אֶל '+NAMES[next]+' ←</button>');
   document.getElementById('gostart').onclick=function(){if(next<0)openHQ('certp');else enter(next)};
   return next;
@@ -213,10 +221,10 @@ function arrive(){var m=(document.referrer||'').match(/\/p(\d\d)\.html/),i=m?(+m
 var gate=document.getElementById('gate');
 function openGate(){if(gate.classList.contains('open'))return;X.paper();setTimeout(X.thud,250);gate.classList.add('open');try{sessionStorage.setItem('cb-gate',1)}catch(e){}
   look(50,45,zmin*1.25);requestAnimationFrame(function(){requestAnimationFrame(function(){glide(50,45,zmin)})});
-  setTimeout(function(){gate.remove();X.chime();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]+8,1)},1400)},1900)}
-document.getElementById('all').onclick=function(){X.tick();if(z>zmin+.02)glide(50,45,zmin);else{var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]+8,1)}};
+  setTimeout(function(){gate.remove();X.chime();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},3200)},1900)}
+document.getElementById('all').onclick=function(){X.tick();if(z>zmin+.02)glide(50,45,zmin);else{var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)}};
 view.addEventListener('wheel',function(e){e.preventDefault();var o=z;z=Math.max(zmin,Math.min(1.6,z*(e.deltaY<0?1.1:.9)));var k=z/o;ox=e.clientX-(e.clientX-ox)*k;oy=e.clientY-(e.clientY-oy)*k;clamp();apply()},{passive:false});
-gate.onclick=openGate;
+gate.onclick=openGate;gate.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate()}};
 /* ---------- חדר המפקד ---------- */
 var hqv=document.getElementById('hqv'),FR=[[78,22.5],[61.5,22.5],[38,22.5],[21.5,22.5],[78,45],[61.5,45],[38,45],[21.5,45],[78,68],[61.5,68],[38,68],[21.5,68]];
 var BK=[[18,27],[29.2,25],[40.4,23.3],[19.4,45.7],[30.5,43.9],[41.8,41.9],[20.4,64.7],[31.8,62.8],[43.1,61],[57,20.8],[67.5,19.2],[78,17.9],[58.7,39.2],[69.4,37.5],[79.9,36.2],[60.3,58.1],[71,56.4],[81.7,55.1]];
@@ -236,7 +244,8 @@ document.getElementById('hq').onclick=function(){if(moved>7)return;openHQ()};
 function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.querySelectorAll('.sl,.pn,.nav').forEach(function(e){e.remove()});
   var list=City.stickers[bpage].concat([71+bpage]);
   var pn=document.createElement('div');pn.className='lbl pn';pn.innerHTML='<b>'+(bpage+1)+'</b>'+NAMES[bpage];bk.appendChild(pn);
-  list.forEach(function(k,j){var p=BK[j],d=document.createElement('div');d.className='sl';d.style.left=p[0]+'%';d.style.top=p[1]+'%';
+  var half=Math.ceil(list.length/2);
+  list.forEach(function(k,j){var p=BK[j<half?j:9+(j-half)],d=document.createElement('div');d.className='sl';d.style.left=p[0]+'%';d.style.top=p[1]+'%';
     if(got[k]){var im=document.createElement('img');im.src='assets/stickers/s'+String(k).padStart(2,'0')+'.webp';im.alt='מַדְבֵּקָה '+k;im.style.setProperty('--r',((j*37)%7-3)+'deg');
       im.onclick=function(){var z=document.createElement('div');z.className='zoomv';z.innerHTML='<img src="'+im.src+'" alt="">';z.onclick=function(){z.remove()};document.body.appendChild(z);X.sticker()};d.appendChild(im)}
     else d.textContent=k;bk.appendChild(d)});
@@ -249,10 +258,14 @@ document.getElementById('nm').onclick=function(){var s=S.get(),v=document.create
    '<p>כִּתָּה:</p><input class="n2" maxlength="8" style="width:50%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div><div class="btns"><button class="go">שָׁמַרְתִּי</button></div></div>';
   document.body.appendChild(v);v.style.zIndex=80;v.querySelector('.n1').value=s.name||'';v.querySelector('.n2').value=s.cls||'';v.querySelector('.n1').focus();
   v.querySelector('.go').onclick=function(){var a=v.querySelector('.n1').value.trim();if(!a)return;S.set(function(x){x.name=a;x.cls=v.querySelector('.n2').value.trim()});v.remove();X.ok();openHQ(hqv.querySelector('.pane.on').id)}};
+document.getElementById('newp').onclick=function(){var v=document.createElement('div');v.className='cb-veil';v.style.zIndex=80;
+  v.innerHTML='<div class="scroll"><h2>שַׂחְקָן/ית חָדָשׁ?</h2><div class="body"><p>מַתְחִילִים אֶת עִיר הַלֵּב מֵהַהַתְחָלָה: הַכִּבּוּשִׁים, הַמַּדְבֵּקוֹת, הַחֲתִימוֹת וְהַשֵּׁם יִמָּחֲקוּ מֵהַמַּכְשִׁיר הַזֶּה.</p></div><div class="btns"><button class="go pink" data-y>כֵּן, מַתְחִילִים מֵחָדָשׁ</button><button class="go" data-n>לֹא, חֲזָרָה</button></div></div>';
+  document.body.appendChild(v);v.querySelector('[data-n]').onclick=function(){v.remove()};
+  v.querySelector('[data-y]').onclick=function(){S.reset();try{sessionStorage.clear()}catch(e){}location.href=location.pathname}};
 /* ---------- התחלה ---------- */
 fit();var NEXT=renderCity();look(50,45,zmin);birds();
 var seen=false;try{seen=!!sessionStorage.getItem('cb-gate')}catch(e){}
-if(arrive())gate.remove();else if(seen){gate.remove();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]+8,1)},900)}
+if(arrive()||location.hash==='#hq')gate.remove();else if(seen){gate.remove();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},900)}
 if(location.hash==='#hq')openHQ();
 addEventListener('pageshow',function(e){if(e.persisted){document.getElementById('white').classList.remove('on');stage.classList.remove('zoom');stage.style.transformOrigin='0 0';apply();renderCity()}});
 })();
