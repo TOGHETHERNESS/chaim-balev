@@ -14,6 +14,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 #stage.zoom{transition:transform .9s cubic-bezier(.5,0,.3,1)}
 #stage.glide{transition:transform 1.4s cubic-bezier(.45,0,.25,1)}
 #all{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:20}
+#hqb{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:20;font-size:clamp(15px,3.6vw,19px)}
+.top .brand{cursor:pointer}
 .L{position:absolute;inset:0;will-change:transform}
 .L>img.bg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent 91%);mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent 91%)}
@@ -56,7 +58,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .lbl.done::before{background:#e2357b}.lbl.done b{color:#e2357b}
 .lbl.next{animation:nudge 1.2s ease-in-out infinite}
 .ov .lbl.pl span{display:none}
-.ov .lbl.pl{font-size:calc(15px / var(--zi,1));padding:.1em .25em .15em}
+.ov .lbl.pl{font-size:calc(19px / var(--zi,1));padding:.1em .25em .15em}
 .ov .lbl.pl b{width:1.5em;height:1.5em}
 @keyframes nudge{50%{transform:translate(-50%,-118%)}}
 .ring2{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff6a8;box-shadow:0 0 20px #ffe066;pointer-events:none;animation:ring 1.6s ease-in-out infinite}
@@ -141,6 +143,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <div class="top"><img class="shield" src="assets/album/logo-hands.webp" alt="זֶה בַּיָּדַיִם שֶׁלִּי"><div class="brand">חַיִּים בַּלֵּב<small>עִיר הַלֵּב</small></div><img class="shield" src="assets/album/logo-soldiers.webp" alt="חַיָּלֵי הָאוֹר"></div>
 <div class="cb-guide" id="guide"><img class="nz" src="img/firefly.png" alt=""><div class="cb-bubble" id="say" aria-live="polite"></div></div>
 <div class="white" id="white"></div>
+<button class="go pink" id="hqb"><img class="ic" src="assets/ic/seal.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button>
 <button class="go" id="all"><img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר</button>
 
 <div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב">
@@ -257,6 +260,10 @@ function tabTo(id){hqv.querySelectorAll('.pane').forEach(function(p){p.classList
 hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.onclick=function(){X.tick();tabTo(b.dataset.p)}});
 document.getElementById('hqx').onclick=function(){X.paper();hqv.classList.remove('on');NEXT=renderCity()};
 document.getElementById('hq').onclick=function(){if(moved>7)return;openHQ()};
+document.getElementById('hqb').onclick=function(){openHQ()};
+/* לחיצה על הכותרת – פותחים שוב את שער העיר */
+var br=document.querySelector('.top .brand');br.setAttribute('role','button');br.setAttribute('tabindex','0');br.setAttribute('aria-label','לִפְתֹּחַ שׁוּב אֶת שַׁעַר הָעִיר');
+br.onclick=function(){try{sessionStorage.removeItem('cb-gate')}catch(e){}location.href=location.pathname};
 function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.querySelectorAll('.sl,.pn,.nav').forEach(function(e){e.remove()});
   var list=City.stickers[bpage].concat([71+bpage]);
   var pn=document.createElement('div');pn.className='lbl pn';pn.innerHTML='<b>'+(bpage+1)+'</b>'+NAMES[bpage];bk.appendChild(pn);

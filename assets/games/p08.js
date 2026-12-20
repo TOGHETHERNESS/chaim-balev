@@ -27,7 +27,7 @@ City.start({
   nitz:[84,23,2],
   game: async function(g){
     await g.say('סַבָּא: "נוֹעָה, לָמָּה אַתְּ לֹא אוֹכֶלֶת?" '+g.ic('feel:confusion')+' הַתְּשׁוּבוֹת מִסְתַּתְּרוֹת בַּתְּמוּנָה. 6 חִידוֹת לַבַּלָּשִׁים!','בּוֹאוּ נִבְלֹשׁ');
-    var stars=0;
+    var stars=0,T=g.timer(150,1);
     var keep=[1,3],rest=g.shuffle([0,2,4,5,6,7,8,9,10]).slice(0,3),QQ=keep.concat(rest).sort(function(a,b){return a-b}).concat([11]).map(function(k){return Q[k]});
     for(var i=0;i<QQ.length;i++){var q=QQ[i],st=Array(q[1]+1).join(g.ic('star'));
       if(q[2].tap){await g.focus(Math.max(20,Math.min(80,q[2].tap[0]+(q[2].tap[0]>50?-12:12))),q[2].tap[1],1);
@@ -39,10 +39,11 @@ City.start({
       } else {await g.focus(q[4][0],q[4][1],1.6);
         g.say('<b>חִידָה '+(i+1)+'/'+QQ.length+'</b> '+st+'<br>'+q[0]);
         await g.choose(g.shuffle(q[2].opts.map(function(o,k){return {html:o,ok:k===0,hint:'הִסְתַּכְּלוּ שׁוּב בַּתְּמוּנָה...'}})));}
-      g.sfx.chime();stars+=q[1];
+      g.sfx.chime();stars+=q[1];T.set((i+1)+'/'+QQ.length+' '+g.ic('star'));
       await g.say('✔ '+q[3],i<QQ.length-1?'לַחִידָה הַבָּאָה':'סִיַּמְנוּ!');
     }
-    g.store.set(function(s){s.detective=stars});
+    var dsec=T.stop();g.store.set(function(s){s.detective=stars});
+    await g.say(T.over?'בַּלָּשִׁים סַבְלָנִיִּים – פִּצַּחְתֶּם הַכֹּל!':'<b>בַּלָּשִׁים מְהִירִים!</b> 6 חִידוֹת תּוֹךְ '+dsec+' שְׁנִיּוֹת '+g.ic('star')+g.ic('star')+g.ic('star'),'לַסִּיר');
     /* הסיר */
     await g.focus(89,42,1.8);
     await g.say('הַסִּיר רוֹתֵחַ! פּוֹתְחִים וּמְעַרְבְּבִים – כְּמוֹ שֶׁמְּשַׁתְּפִים רֶגֶשׁ.','פּוֹתְחִים אֶת הַסִּיר');

@@ -380,7 +380,7 @@ body:has(.cb-veil) .cb-mute,body:has(.panel) .cb-mute,body:has(.cb-intro) .cb-mu
 .chips .chip[aria-pressed="true"]{background:#2e7d4f;color:#fffdf4}
 @media (max-width:560px){.mc{aspect-ratio:1/1}.mc .fc{font-size:13px;gap:2px;padding:4px}.mc .fc .ic{width:26%}}
 .stormc{cursor:pointer;transition:transform .3s,opacity .5s,filter .3s}.stormc img{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
-.stormc b{position:absolute;inset:18% 10% 10%;display:grid;place-items:center;text-align:center;color:#fffdf4;font-family:Tamlil;font-weight:400;font-size:calc(19px / var(--z,1));line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.stormc b{position:absolute;inset:18% 10% 10%;display:grid;place-items:center;text-align:center;color:#fffdf4;font-family:Tamlil;font-weight:400;font-size:calc(15px / var(--z,1));line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .stormc.sel{filter:drop-shadow(0 0 10px rgba(255,214,110,.95));transform:translate(-50%,-50%) scale(1.06);animation:stormSh 2.4s ease-in-out infinite}
 @keyframes stormSh{50%{transform:translate(-50%,-50%) scale(1.06) translateX(4px)}}
 .stormc.gone{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}

@@ -117,6 +117,8 @@ async function run(file, devName) {
     if (can) { const b = await boxOf(await page.$('.cb-tray .stk')); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await sleep(3400); await page.mouse.up(); return 'water'; }
     /* p07 לוחות גיר */
     const ch = await page.$('.chalk2:not([data-f])'); if (ch && !(await page.$('.cb-veil'))) { await tap(ch, 'p07-chalk'); await sleep(400); return 'chalk'; }
+    if (await page.$('.cb-veil .crate')) { const cs = await page.$$('.cb-veil .crate'); const before = await page.$eval('.cb-veil .sq', e => e.textContent); await tap(cs[0], 'p07-crate'); await sleep(350);
+      if (await page.$('.cb-veil .crate') && before === await page.$eval('.cb-veil .sq', e => e.textContent)) await tap(cs[1], 'p07-crate'); await sleep(350); return 'crate'; }
     /* p08 חידות בתמונה */
     const cover = await page.$('.world > div[style*="inset: 0"]');
     if (cover) { const q = strip(await page.evaluate(() => document.querySelector('.cb-bubble').textContent)); const e = P8.find(a => q.includes(a[0]));
