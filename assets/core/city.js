@@ -1,0 +1,219 @@
+/* עיר הלב – מנוע משותף לכל 12 המקומות.
+   כל עמוד קורא ל-City.start({...}) עם התוכן שלו ופונקציית game(api). */
+(function(){
+'use strict';
+var BASE=(function(){var s=document.currentScript.src;return s.slice(0,s.indexOf('assets/core/'));})();
+var A=function(p){return BASE+'assets/'+p;};
+/* מדבקות האלבום (המספר המודפס על המדבקה) לפי כפולה; 71–82 = "סיימתי שבוע" */
+function rng(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r}
+var STK=[rng(1,5),rng(6,14),rng(15,21),rng(22,29),rng(30,34),rng(35,39),rng(40,44),rng(45,48),rng(49,54),rng(55,60),rng(61,65),rng(66,70)];
+var PLACES=['מגדל התצפית','שער העיר','תחנת האוטובוס','הגלגל הענק','בית המשפט','גן הסבלנות','שוק העיר','המסעדה','תחנת השידור','המגדלור','גשר הסליחה','כיכר המסדר'];
+
+/* ---------- שמירת התקדמות (בדפדפן בלבד) ---------- */
+var KEY='chaimbalev.v1';
+var Store={
+  get:function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},
+  set:function(fn){var s=Store.get();fn(s);try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s}
+};
+
+/* ---------- צלילים (מסונתזים, רכים) ---------- */
+var ac=null;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,d,type,vol,when,slide){var a=ctx();if(!a)return;var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d,vol,hp){var a=ctx();if(!a)return;var n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);
+  for(var i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);var s=a.createBufferSource();s.buffer=b;var f=a.createBiquadFilter();
+  f.type='highpass';f.frequency.value=hp||1200;var g=a.createGain();g.gain.value=vol||.2;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+var Sfx={
+  sticker:function(){noise(.12,.12,2500);tone(520,.12,'triangle',.12,.05,780)},
+  chime:function(){[784,988,1319].forEach(function(f,i){tone(f,.5,'sine',.12,i*.09)})},
+  ok:function(){tone(660,.14,'triangle',.15);tone(990,.22,'triangle',.13,.1)},
+  soft:function(){tone(300,.18,'sine',.12,0,220)},
+  paper:function(){noise(.35,.09,900)},
+  thud:function(){tone(140,.18,'sine',.3,0,70);noise(.08,.15,400)},
+  stamp:function(){tone(110,.25,'sine',.35,0,60);noise(.12,.25,300)},
+  note:function(f){tone(f,.6,'sine',.16);tone(f*2,.4,'sine',.04)},
+  tick:function(){tone(1500,.04,'square',.04)}
+};
+
+/* ---------- עזרים ---------- */
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function sparks(x,y,n){for(var i=0;i<(n||14);i++){var s=el('i','spark');s.style.left=x+'px';s.style.top=y+'px';
+  var a=Math.random()*6.28,r=40+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');
+  document.body.appendChild(s);setTimeout(s.remove.bind(s),1400)}}
+function toast(t){var e=el('div','cb-toast',t);document.body.appendChild(e);setTimeout(e.remove.bind(e),1700)}
+function speak(text,lang){try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* פילטרים של מכחול/כתם צבעי מים */
+function filters(){
+  var s='<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+
+  '<filter id="cb-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="7"/>'+
+  '<feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>'+
+  '<filter id="cb-blot" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="3"/>'+
+  '<feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+  document.body.insertAdjacentHTML('afterbegin',s);
+  var sky=el('div','cb-sky');sky.setAttribute('aria-hidden','true');
+  sky.innerHTML='<svg preserveAspectRatio="none" viewBox="0 0 1200 600"><filter id="cb-cl" x="0" y="0" width="100%" height="100%">'+
+   '<feTurbulence type="fractalNoise" baseFrequency=".0024 .0055" numOctaves="5" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.55"/></filter>'+
+   '<rect width="1200" height="600" filter="url(#cb-cl)"/></svg>';
+  document.body.insertBefore(sky,document.body.firstChild.nextSibling);
+}
+
+/* ========== המצלמה: עולם בפנורמה שגוררים ומתקרבים אליו ========== */
+function Camera(cam,world,ratio){
+  var self=this,W,H,bw,bh,z=1,ox=0,oy=0,px=0,py=0;
+  this.fit=function(){W=innerWidth;H=innerHeight;
+    if(W/H>ratio){bw=W;bh=W/ratio}else{bh=H;bw=H*ratio}
+    world.style.width=bw+'px';world.style.height=bh+'px';world.style.fontSize=(bw/100)+'px';self.clamp();self.apply()};
+  this.clamp=function(){var mw=bw*z-W,mh=bh*z-H;ox=Math.min(0,Math.max(-mw,ox));oy=Math.min(0,Math.max(-mh,oy))};
+  this.apply=function(){world.style.setProperty('--z',z);world.style.transform='translate3d('+(ox+px)+'px,'+(oy+py)+'px,0) scale('+z+')'};
+  this.parallax=function(x,y){px=x;py=y;self.apply()};
+  /* מרכז את המצלמה על נקודה באחוזים, אופציונלית עם זום */
+  this.focus=function(x,y,zoom,instant){zoom=zoom||1;if(W<H)zoom=1+(zoom-1)*.3;z=zoom;ox=W/2-bw*z*x/100;oy=H/2-bh*z*y/100;self.clamp();
+    world.classList.toggle('glide',!instant);self.apply();return wait(instant?0:1100)};
+  this.toWorld=function(cx,cy){return{x:(cx-ox-px)/(bw*z)*100,y:(cy-oy-py)/(bh*z)*100}};
+  this.toScreen=function(x,y){return{x:ox+px+bw*z*x/100,y:oy+py+bh*z*y/100}};
+  this.size=function(){return{bw:bw,bh:bh,z:z,W:W,H:H}};
+  /* גרירה: רק אחרי תזוזה של 7px, כדי שהקשות ימשיכו לעבוד */
+  var down=null,dragged=false;
+  cam.addEventListener('pointerdown',function(e){if(e.target.closest('[data-nodrag]'))return;down={x:e.clientX,y:e.clientY,ox:ox,oy:oy,id:e.pointerId};dragged=false});
+  cam.addEventListener('pointermove',function(e){if(!down||e.pointerId!==down.id)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;
+    if(!dragged&&Math.hypot(dx,dy)>7){dragged=true;cam.setPointerCapture(e.pointerId);cam.classList.add('dragging');world.classList.remove('glide')}
+    if(dragged){ox=down.ox+dx;oy=down.oy+dy;self.clamp();self.apply()}});
+  function up(){down=null;cam.classList.remove('dragging');setTimeout(function(){dragged=false},0)}
+  cam.addEventListener('pointerup',up);cam.addEventListener('pointercancel',up);
+  cam.addEventListener('click',function(e){if(dragged){e.stopPropagation();e.preventDefault()}},true);
+  addEventListener('resize',function(){self.fit()});
+}
+
+/* ========== City.start ========== */
+function start(cfg){
+  document.documentElement.lang='he';document.documentElement.dir='rtl';
+  filters();
+  var n=cfg.n, st=Store.get();
+  var cam=el('div');cam.id='cam';var world=el('div','world');cam.appendChild(world);document.body.appendChild(cam);
+  var img=new Image();img.className='bg';img.alt='';img.src=A('album/'+cfg.pano+'.webp');world.appendChild(img);
+  var camera=new Camera(cam,world,cfg.ratio);camera.fit();
+  var hasFocus=cfg.start?camera.focus(cfg.start[0],cfg.start[1],cfg.start[2]||1,true):camera.focus(50,50,1,true);
+
+  /* כותרת המקום */
+  var title=el('div','cb-title',cfg.place+'<small>כפולה '+n+' · '+(cfg.title||'')+'</small>');document.body.appendChild(title);
+  /* למה? */
+  var why=el('button','cb-why','לָמָּה?');why.setAttribute('aria-label','למה '+cfg.place+'?');document.body.appendChild(why);
+  why.onclick=function(){Sfx.paper();openScroll('<h2>'+cfg.why[0]+'</h2><div class="body"><p>'+cfg.why[1]+'</p>'+
+    (cfg.quote?'<h3>מִן הַמְּקוֹרוֹת</h3><p class="quote">"'+cfg.quote[0]+'"<small>('+cfg.quote[1]+')</small></p>':'')+
+    (cfg.ours?'<h3>בַּמִּלִּים שֶׁלָּנוּ</h3><p>'+cfg.ours+'</p>':'')+'</div>')};
+  /* חזרה לעיר הלב: סמל חיילי האור */
+  var home=el('a','cb-home','<img src="'+A('album/logo-soldiers.webp')+'" alt="חזרה לעיר הלב">');home.href=BASE+'index.html';document.body.appendChild(home);
+  /* EngliShalhevot */
+  var eng=el('button','cb-eng','<img src="'+A('album/englishalhevot.webp')+'" alt="EngliShalhevot">');document.body.appendChild(eng);
+  eng.onclick=function(){Sfx.paper();var rows=cfg.english.map(function(p,i){return '<div class="eng-row"><button data-say="'+i+'" aria-label="השמעה">🔊</button>'+
+     '<span class="en">'+p[0]+'</span><span>'+p[1]+'</span></div>'}).join('');
+    var v=openScroll('<h2 class="en" style="color:#b8326b;font-family:Luna">In English</h2><div class="body">'+rows+'</div>');
+    v.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){speak(cfg.english[+b.dataset.say][0]);
+      Store.set(function(s){s.eng=s.eng||{};s.eng[n]=1})}})};
+  /* היד והחפץ */
+  var hand=el('div','cb-hand','<img src="'+A('album/'+cfg.hand.img+'.webp')+'" alt="">');
+  hand.style.width=cfg.hand.w||'60vw';hand.style[cfg.hand.side||'right']=cfg.hand.off||'0';if(cfg.hand.maxw)hand.style.maxWidth=cfg.hand.maxw;
+  document.body.appendChild(hand);
+  var ribbon=el('div','cb-ribbon','זֶה בַּיָּדַיִם שֶׁלִּי: <b>'+cfg.mine+'</b>');document.body.appendChild(ribbon);
+  /* ניצוצי המדריכה */
+  var guide=el('div','cb-guide off','<div class="cb-bubble"></div><img class="nz" src="'+BASE+'img/firefly.png" alt="ניצוצי">');document.body.appendChild(guide);
+  var bubble=guide.querySelector('.cb-bubble');
+  /* ניצוצי המוסתרת */
+  if(cfg.nitz){var nz=el('button','nz-hide','<img src="'+A('album/nitzotzi-binoc.webp')+'" alt="">');nz.style.left=cfg.nitz[0]+'%';nz.style.top=cfg.nitz[1]+'%';
+    if(cfg.nitz[2])nz.style.width=cfg.nitz[2]+'%';nz.setAttribute('aria-label','ניצוצי מתחבאת כאן');world.appendChild(nz);
+    nz.onclick=function(e){Sfx.chime();sparks(e.clientX,e.clientY,22);toast('מְצָאתֶם אֶת נִיצוֹצִי!');nz.style.transition='transform .6s,opacity .6s';
+      nz.style.transform='translate(-50%,-180%) scale(1.6)';nz.style.opacity='0';Store.set(function(s){s.nitz=s.nitz||{};s.nitz[n]=1})};
+    if(st.nitz&&st.nitz[n])nz.style.opacity='.55';}
+
+  /* פרלקסה: הטיית טלפון / עכבר – העולם והיד זזים בכיוונים הפוכים */
+  function par(x,y){camera.parallax(x*14,y*10);hand.style.transform='translate('+(-x*16)+'px,'+(-y*8)+'px)'}
+  addEventListener('deviceorientation',function(e){if(e.gamma==null)return;par(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))});
+  if(matchMedia('(pointer:fine)').matches)addEventListener('mousemove',function(e){par(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)});
+
+  function openScroll(html,opt){opt=opt||{};var v=el('div','cb-veil');var s=el('div','scroll'+(opt.tall?' tall':''),
+      (opt.noclose?'':'<button class="x" aria-label="סגירה">✕</button>')+html);v.appendChild(s);document.body.appendChild(v);
+    function close(){v.remove();if(opt.onclose)opt.onclose()}
+    if(!opt.noclose){s.querySelector('.x').onclick=close;v.addEventListener('click',function(e){if(e.target===v)close()})}
+    v.close=close;return v}
+
+  /* ---------- api למשחק ---------- */
+  var api={
+    n:n,world:world,camera:camera,A:A,el:el,wait:wait,shuffle:shuffle,sfx:Sfx,sparks:sparks,toast:toast,speak:speak,store:Store,scroll:openScroll,
+    focus:function(x,y,z,i){return camera.focus(x,y,z,i)},
+    /* ניצוצי מדברת. אם ניתן כפתור – מחכה ללחיצה */
+    say:function(html,btn){guide.classList.remove('off');bubble.innerHTML=html;Sfx.tick();
+      if(!btn)return Promise.resolve();
+      return new Promise(function(r){var b=el('button','go',btn);bubble.appendChild(b);b.onclick=function(){Sfx.ok();r()}})},
+    hush:function(){guide.classList.add('off')},
+    /* אלמנט בעולם במיקום באחוזים */
+    put:function(node,x,y,w){if(typeof node==='string')node=el('div','w',node);else node.classList.add('w');node.style.left=x+'%';node.style.top=y+'%';
+      if(w!=null)node.style.width=w+'%';world.appendChild(node);return node},
+    /* בועת דיבור / תווית בתוך האיור */
+    bubble:function(html,x,y,cls){var b=el('div','wb'+(cls?' '+cls:''),html);b.style.left=x+'%';b.style.top=y+'%';world.appendChild(b);return b},
+    tag:function(html,x,y,cls){var b=el('div','tag'+(cls?' '+cls:''),html);b.style.left=x+'%';b.style.top=y+'%';world.appendChild(b);return b},
+    /* נקודה לחיצה בעולם; מחזירה את האלמנט. r באחוזי רוחב */
+    hot:function(x,y,r,fn,ring){var h=el('button','hot'+(ring?' ring':''));h.style.left=x+'%';h.style.top=y+'%';h.style.width=h.style.height=(2*r)+'em';
+      h.onclick=function(e){fn&&fn(e,h)};world.appendChild(h);return h},
+    /* מדבקה (תמונה מרובעת) שנדבקת בעולם */
+    sticker:function(src,x,y,w,label){var s=el('div','sticker-img peel','<img src="'+src+'" alt="'+(label||'')+'">');s.style.left=x+'%';s.style.top=y+'%';
+      s.style.width=s.style.height=w+'%';world.appendChild(s);Sfx.sticker();return s},
+    /* מגש בחירה: מחזיר Promise עם הבחירה. options: [{html, ok}] */
+    choose:function(options,opt){opt=opt||{};var tray=el('div','cb-tray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
+      return new Promise(function(res){options.forEach(function(o,i){var b=el('button','stk',o.html);if(opt.nums)b.insertAdjacentHTML('afterbegin','<span class="num">'+(i+1)+'</span>');
+        b.onclick=function(){if(o.ok===false){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');Sfx.soft();if(o.hint)api.say(o.hint);return}
+          b.classList.add('ok');Sfx.ok();setTimeout(function(){tray.remove();res(o)},opt.keep||380)};tray.appendChild(b)})})},
+    /* סיום: חתימה על המגילה */
+    finish:function(extra){return finish(extra)}
+  };
+
+  function finish(extra){
+    api.hush();
+    return new Promise(function(res){
+      var v=openScroll('<h2>יוֹמַן הַמְּפַקֵּד/ת</h2><div class="body"><p style="font-size:1.12em">'+cfg.declaration+'</p>'+(extra||'')+'</div>'+
+        '<div class="sign"><canvas></canvas><span>חִתְמוּ כָּאן בָּאֶצְבַּע · חֲתִימַת הַמְּפַקֵּד/ת</span></div>'+
+        '<div class="btns"><button class="go" data-ok>חָתַמְתִּי!</button></div>',{noclose:true});
+      var cv=v.querySelector('canvas'),c2=cv.getContext('2d'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,inked=0,last=null;
+      cv.width=r.width*dpr;cv.height=r.height*dpr;c2.scale(dpr,dpr);c2.lineWidth=3.2;c2.lineCap=c2.lineJoin='round';c2.strokeStyle='#3d2f6b';
+      cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);var b=cv.getBoundingClientRect();last=[e.clientX-b.left,e.clientY-b.top]});
+      cv.addEventListener('pointermove',function(e){if(!last)return;var b=cv.getBoundingClientRect(),p=[e.clientX-b.left,e.clientY-b.top];
+        c2.beginPath();c2.moveTo(last[0],last[1]);c2.lineTo(p[0],p[1]);c2.stroke();inked+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p});
+      cv.addEventListener('pointerup',function(){last=null});
+      v.querySelector('[data-ok]').onclick=function(){
+        if(inked<40){api.toast('חִתְמוּ בָּאֶצְבַּע');return}
+        var sig=cv.toDataURL('image/png');
+        Store.set(function(s){s.done=s.done||{};s.done[n]={sig:sig,t:Date.now()}});
+        Sfx.stamp();var stp=el('div','stamp','נִכְבַּשׁ!<br>✦');v.querySelector('.scroll').appendChild(stp);
+        /* מדבקות האלבום של המקום + מסגרת "סיימתי שבוע" */
+        var got=STK[n-1].concat([70+n]);Store.set(function(s){s.stk=s.stk||{};got.forEach(function(k){s.stk[k]=1})});
+        var earn=el('div','earn','<p>הִרְוַחְתֶּם מַדְבֵּקוֹת לָאַלְבּוֹם! ('+got.length+')</p><div class="row"></div>');
+        v.querySelector('.body').appendChild(earn);
+        got.forEach(function(k,i){setTimeout(function(){var im=el('img','peel');im.src=BASE+'assets/stickers/s'+String(k).padStart(2,'0')+'.webp';im.alt='מַדְבֵּקָה '+k;
+          earn.querySelector('.row').appendChild(im);Sfx.sticker();if(i===got.length-1)earn.scrollIntoView({behavior:'smooth',block:'nearest'})},500+i*260)});
+        var b=v.querySelector('.btns');b.innerHTML='';
+        var next=n<12?'<a class="go" href="'+BASE+'p'+String(n+1).padStart(2,'0')+'.html">אֶל '+PLACES[n]+' ←</a>':'';
+        b.innerHTML='<a class="go pink" href="'+BASE+'index.html">לְעִיר הַלֵּב</a>'+next;
+        sparks(innerWidth/2,innerHeight/2,30);setTimeout(Sfx.chime,300);res();
+      };
+    });
+  }
+
+  /* פתיחה */
+  var intro=el('div','cb-intro','<div class="card"><div class="n">'+n+'</div><br><div class="big">'+cfg.place+'</div>'+
+    '<p style="font-size:clamp(18px,4.6vw,24px);margin:.6em auto;max-width:30em;background:rgba(255,253,246,.85);border-radius:14px;padding:.5em .8em">'+cfg.intro+'</p>'+
+    '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button></div>');
+  document.body.appendChild(intro);
+  intro.querySelector('button').onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
+    setTimeout(function(){intro.remove();
+      if(innerWidth/innerHeight<cfg.ratio*.8){var h=el('div','cb-drag','👆<br>גִּרְרוּ כְּדֵי לְהִסְתַּכֵּל מִסָּבִיב');document.body.appendChild(h);setTimeout(h.remove.bind(h),7400)}
+      cfg.game(api)},400)};
+  return api;
+}
+
+window.City={start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
+})();
