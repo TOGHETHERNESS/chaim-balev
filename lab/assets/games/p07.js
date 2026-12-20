@@ -42,7 +42,9 @@ City.start({
         b.onclick=function(){if(b.dataset.f)return;b.dataset.f=1;s.done=1;setTimeout(nextSign,1500);b.classList.add('wipe');g.sfx.paper();setTimeout(function(){b.classList.add('good');g.sfx.chime()},700);
           if(--left===0)setTimeout(r,1200)}});
     });
-    await g.say('הַשּׁוּק הָפַךְ מִתַּחֲרוּת לְשִׁתּוּף פְּעֻלָּה! עַכְשָׁיו – פִּנַּת הַפִּרְגּוּן.','לְפִנַּת הַפִּרְגּוּן');
+    await g.say('הַשּׁוּק הָפַךְ מִתַּחֲרוּת לְשִׁתּוּף פְּעֻלָּה! <b>אֶתְגַּר הָאַרְגָּזִים:</b> מִשְׁפָּטִים שֶׁשּׁוֹמְעִים בַּכִּתָּה וּבַהַפְסָקָה. כָּל מִשְׁפָּט – לָאַרְגָּז הַנָּכוֹן: קִנְאָה שֶׁהוֹפֶכֶת לְכֹחַ טוֹב, אוֹ קִנְאָה שֶׁמַּזִּיקָה. יֵשׁ 60 שְׁנִיּוֹת!','לָאַרְגָּזִים');
+    g.hush();var srt=await sortGame(g);
+    await g.say(srt.ok+' מִתּוֹךְ '+SORT.length+' בְּלִי טָעוּת'+(srt.fast?' – תּוֹךְ '+srt.sec+' שְׁנִיּוֹת!':'!')+' קִנְאָה הִיא כְּמוֹ דֶּלֶק: אֶפְשָׁר לִשְׂרֹף אִתָּהּ – וְאֶפְשָׁר לִנְסֹעַ אִתָּהּ קָדִימָה. עַכְשָׁיו – פִּנַּת הַפִּרְגּוּן.','לְפִנַּת הַפִּרְגּוּן');
     g.hush();
     await new Promise(function(r){var v=g.scroll('<h2>פִּנַּת הַפִּרְגּוּן</h2><div class="body"><p>כִּתְבוּ מִלָּה טוֹבָה לְחָבֵר/ה שֶׁהִצְלִיחַ/ה:</p>'+
       '<textarea maxlength="90" style="width:100%;height:90px;border-radius:10px;border:2px dashed #3d2f6b;background:rgba(255,255,255,.5);font:inherit;padding:.4em" placeholder="לְמָשָׁל: כָּל הַכָּבוֹד שֶׁהִצְלַחְתָּ בַּמִּבְחָן!"></textarea>'+
@@ -52,6 +54,24 @@ City.start({
     g.say('<span class="en">Good job! I will try again.</span>','לַחֲתִימָה').then(function(){g.finish()});
   }
 });
+/* ארגזי השוק: ממיינים משפטים מהחיים – קנאה שמקדמת (ארגז האור) או קנאה שמזיקה (ארגז הענן). נגד השעון */
+var SORT=[['"גַּם אֲנִי רוֹצֶה לִקְרֹא מַהֵר כְּמוֹהָ – אֶתְאַמֵּן כָּל עֶרֶב."',1],['"אִם אֲנִי לֹא מְנַצֵּחַ – אֲנִי לֹא מְשַׂחֵק!"',0],
+ ['"תְּלַמֵּד אוֹתִי אֵיךְ קוֹלְעִים כָּכָה?"',1],['"אַסְתִּיר לוֹ אֶת הַמַּחְבֶּרֶת – שֶׁלֹּא יַצְלִיחַ."',0],['"כָּל הַכָּבוֹד! בַּפַּעַם הַבָּאָה גַּם אֲנִי אֲנַסֶּה."',1],
+ ['"אַגִּיד לְכֻלָּם שֶׁהוּא סְתָם הִתְחַזֵּק."',0],['"הַצִּיּוּר שֶׁלָּהּ יָפֶה – אֶשְׁאַל אוֹתָהּ אֵיךְ הִיא מְעָרְבֶבֶת צְבָעִים."',1],['"לָמָּה לָהּ יֵשׁ הַכֹּל? לֹא אֲדַבֵּר אִתָּהּ יוֹתֵר!"',0]];
+function sortGame(g){return new Promise(function(done){var L=g.shuffle(SORT),k=0,ok=0,miss=0,TIME=60,t0=Date.now();
+  var v=g.scroll('<h2>אַרְגְּזֵי הַשּׁוּק</h2><div class="body"><div class="tmr"><i></i></div><p class="sn" style="font-family:Oliver;color:#2f7d5c;margin:.1em 0"></p>'+
+    '<p class="sq" style="font-size:1.2em;text-align:center;background:#fffef9;border-radius:.4em;padding:.4em .6em;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.18);min-height:3.2em;display:grid;place-items:center"></p>'+
+    '<div style="display:flex;gap:10px;justify-content:center;margin-top:.4em"><button class="crate" data-v="1"><img src="'+g.A('city/crate-light.webp')+'" alt=""><b>קִנְאָה שֶׁמְּקַדֶּמֶת</b></button>'+
+    '<button class="crate" data-v="0"><img src="'+g.A('city/crate-storm.webp')+'" alt=""><b>קִנְאָה שֶׁמַּזִּיקָה</b></button></div></div>',{noclose:true});
+  var bar=v.querySelector('.tmr i'),sq=v.querySelector('.sq'),sn=v.querySelector('.sn');
+  var tk=setInterval(function(){var q=Math.max(0,1-(Date.now()-t0)/1000/TIME);bar.style.width=q*100+'%';bar.classList.toggle('low',q<.25)},200);
+  function show(){miss=0;sn.textContent=(k+1)+' מִתּוֹךְ '+L.length;sq.innerHTML=L[k][0];sq.animate([{transform:'scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:300})}
+  [].forEach.call(v.querySelectorAll('.crate'),function(b){b.onclick=function(){var it=L[k];if(!it)return;
+    if(+b.dataset.v!==it[1]){miss=1;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();g.toast(it[1]?'הַמִּשְׁפָּט הַזֶּה עוֹזֵר לִי לְהִשְׁתַּפֵּר – בְּלִי לִפְגֹּעַ':'הַמִּשְׁפָּט הַזֶּה פּוֹגֵעַ – בַּשֵּׁנִי אוֹ בִּי');return}
+    if(!miss)ok++;g.sfx.sticker();var r=b.getBoundingClientRect();g.sparks(r.left+r.width/2,r.top+r.height/3,10);k++;
+    if(k<L.length)show();else{clearInterval(tk);var sec=Math.round((Date.now()-t0)/1000);g.sfx.chime();setTimeout(function(){v.close();done({ok:ok,sec:sec,fast:sec<=TIME})},500)}}});
+  show();
+})}
 /* כרטיס אפר"ת: האירוע מודפס, "לפני" אפור, ואת "אחרי" בונים ממדבקות */
 function afrat(g,s){return new Promise(function(done){
   var col=function(k,lbl,txt,cls){return '<div class="af '+(cls||'')+'" data-k="'+k+'"><b>'+lbl+'</b><span>'+txt+'</span></div>'};
@@ -83,5 +103,7 @@ var css=document.createElement('style');css.textContent=
  '.afimg.q{display:grid;place-items:center;background:#eee;font-family:Oliver;font-size:2em;color:#999}.afimg.sun{background:radial-gradient(#fff6b0,#ffc83d);color:#c98a00}'+
  '.chalk{background:#2f3a33;color:#fff;border:.35em solid #8a5a2b;border-radius:.3em;padding:.4em .6em;font-family:Oliver;font-size:calc(15px / var(--z,1));max-width:9em;line-height:1.2;'+
  'box-shadow:0 .3em .6em rgba(0,0,0,.35);transition:transform .6s;cursor:pointer;animation:softGlow 2.4s ease-in-out infinite}.chalk.flip{transform:translate(-50%,-50%) rotateY(360deg)}.chalk.good{background:#2f7d5c;animation:none}';
+css.textContent+='.crate{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:14px;transition:transform .15s}.crate img{width:100%;max-height:22vh;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}'+
+ '.crate b{font-family:Oliver;font-weight:400;color:#3d2f6b;font-size:1.05em}.crate:active{transform:scale(.95)}.crate.no{animation:shake .4s}';
 document.head.appendChild(css);
 })();

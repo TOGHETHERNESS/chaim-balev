@@ -50,12 +50,12 @@ var DET=[ // [מצב, רגש נכון, 2 מסיחים, רמת עוצמה 0=מע�
  ['הַמִּגְדָּל שֶׁל אָרִי נָפַל בַּפַּעַם הָעֲשִׂירִית. אָרִי זוֹרֵק אֶת הַקֻּבִּיּוֹת, צוֹעֵק וּפָנָיו אֲדֻמּוֹת.',['frustration','תִּסְכּוּל'],[['calm','רֹגַע'],['surprise','הַפְתָּעָה']],1,'זְרִיקָה, צְעָקָה וּפָנִים אֲדֻמּוֹת – זֶה "הַרְבֵּה".'],
  ['סַבְתָּא בָּאָה לְבַקֵּר בְּהַפְתָּעָה. דָּנִי מְחַיֵּךְ חִיּוּךְ קָטָן וְאוֹמֵר "שָׁלוֹם סַבְתָּא" – וּמַמְשִׁיךְ לִכְתֹּב שִׁעוּרִים.',['joy','שִׂמְחָה'],[['anger','כַּעַס'],['sadness','עֶצֶב']],0,'חִיּוּךְ קָטָן – זֶה "מְעַט". (וְזֶה בְּסֵדֶר גָּמוּר!)']];
 function detect(g){return new Promise(function(done){var TIME=90,t0=Date.now(),k=0,ok=0,miss=0;
-  var v=g.scroll('<h2>גַּלַּאי הָעָצְמָה</h2><div class="body"><div class="tmr"><i></i></div><p class="dn" style="font-family:Oliver;color:#2f7d5c;margin:.1em 0"></p><p class="dq" style="font-size:1.1em;line-height:1.45;margin:.2em 0 .5em"></p>'+
+  var v=g.scroll('<h2>גַּלַּאי הָעָצְמָה</h2><div class="body"><div class="tmr"><i></i></div><p class="dn" style="font-family:Oliver;color:#2f7d5c;margin:.1em 0"></p><img class="di" alt="" style="width:100%;max-height:34vh;object-fit:contain;display:block;margin:.1em auto .2em;border-radius:12px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))"><p class="dq" style="font-size:1.1em;line-height:1.45;margin:.2em 0 .5em"></p>'+
     '<p class="da" style="font-family:Oliver;color:#e2357b;margin:.2em 0"></p><div class="fo do"></div></div>',{noclose:true});
   var bar=v.querySelector('.tmr i'),dq=v.querySelector('.dq'),da=v.querySelector('.da'),dop=v.querySelector('.do'),dn=v.querySelector('.dn');
   var tk=setInterval(function(){var q=Math.max(0,1-(Date.now()-t0)/1000/TIME);bar.style.width=q*100+'%';bar.classList.toggle('low',q<.25)},200);
   function wrongBtn(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();miss=1}
-  function show(){var d=DET[k];miss=0;dn.textContent='גַּלַּאי '+(k+1)+' מִתּוֹךְ '+DET.length;dq.innerHTML=d[0];da.innerHTML='1. אֵיזֶה רֶגֶשׁ?';dop.innerHTML='';
+  function show(){var d=DET[k];miss=0;dn.textContent='גַּלַּאי '+(k+1)+' מִתּוֹךְ '+DET.length;v.querySelector('.di').src=g.A('city/p03/det'+(k+1)+'.webp');dq.innerHTML=d[0];da.innerHTML='1. אֵיזֶה רֶגֶשׁ?';dop.innerHTML='';
     g.shuffle([d[1]].concat(d[2])).forEach(function(f){var b=g.el('button','stk fe2','<img src="'+g.A('feel/'+f[0]+'.webp')+'" alt="">'+f[1]);
       b.onclick=function(){if(f!==d[1]){wrongBtn(b);g.toast('קִרְאוּ שׁוּב מָה הַגּוּף עוֹשֶׂה...');return}g.sfx.ok();level(d)};dop.appendChild(b)})}
   function level(d){da.innerHTML='2. <b>'+d[1][1]+'</b> – כַּמָּה?';dop.innerHTML='';
