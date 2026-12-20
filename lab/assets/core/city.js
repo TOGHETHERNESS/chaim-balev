@@ -29,7 +29,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 
 /* ---------- צלילים (מסונתזים, רכים) ---------- */
 var ac=null;
-function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function ctx(){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
 function tone(f,d,type,vol,when,slide){var a=ctx();if(!a)return;var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
   o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);

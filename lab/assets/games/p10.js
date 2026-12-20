@@ -17,11 +17,17 @@ City.start({
   game: async function(g){
     CL.forEach(function(c){c.el=g.tag(c[2],c[0],c[1]);c.el.style.background='rgba(40,50,90,.75)';c.el.style.boxShadow='none';c.el.style.fontFamily='Tamlil'});
     await g.say('עֲנָנִים שְׁחֹרִים שֶׁל מַחְשָׁבוֹת מַפְחִידוֹת מְכַסִּים אֶת הַשָּׁמַיִם. הַדְלִיקוּ אֶת הַפָּנָס וְהַחֲזִיקוּ אֶת הָאוֹר עַל כָּל עָנָן – עַד שֶׁהוּא מִתְבַּהֵר.','מַדְלִיקִים אֶת הַפָּנָס 🔦');
+    g.hush();
+    var narrow=innerWidth<innerHeight*1.2;
+    function goNext(){var c=CL.filter(function(x){return !x.lit})[0];if(c&&narrow)g.focus(c[0],c[1]+6,1)}
     var dark=g.el('div','tool-layer');dark.setAttribute('data-nodrag','');dark.style.zIndex=14;dark.style.background='rgba(2,6,30,.62)';document.body.appendChild(dark);
     var pos={x:innerWidth/2,y:innerHeight*.35},left=CL.length,hold={},R=Math.min(innerWidth,innerHeight)*.17;
     function draw(){var m='radial-gradient(circle '+R+'px at '+pos.x+'px '+pos.y+'px,transparent 60%,#000 100%)';dark.style.webkitMaskImage=dark.style.maskImage=m}
     draw();
-    function mv(e){pos={x:e.clientX,y:e.clientY};draw()}
+    var lastEdge=0;function edge(x,y){var now=Date.now();if(now-lastEdge<600)return;var c=g.camera.toWorld(innerWidth/2,innerHeight/2),m=56,dx=0,dy=0;
+      if(x<m)dx=-12;if(x>innerWidth-m)dx=12;if(y<m)dy=-8;if(y>innerHeight-m)dy=8;if(dx||dy){lastEdge=now;g.focus(c.x+dx,c.y+dy,1)}}
+    function mv(e){pos={x:e.clientX,y:e.clientY};draw();edge(pos.x,pos.y)}
+    goNext();
     dark.addEventListener('pointermove',mv);dark.addEventListener('pointerdown',function(e){dark.setPointerCapture(e.pointerId);mv(e)});
     await new Promise(function(done){
       (function loop(){var w=g.camera.toWorld(pos.x,pos.y);
@@ -30,10 +36,10 @@ City.start({
             if(hold[i]>=70){c.lit=1;c.el.remove();g.sfx.chime();var p=g.camera.toScreen(c[0],c[1]);g.sparks(p.x,p.y,16);
               var glow=g.el('div','w cl-glow');glow.style.left=c[0]+'%';glow.style.top=c[1]+'%';g.world.appendChild(glow);
               var t=g.tag(c[3],c[0],c[1]);t.style.background='#ffd84d';t.style.color='#3d2f6b';t.style.boxShadow='0 0 1em .4em rgba(255,220,80,.8)';t.style.whiteSpace='normal';t.style.maxWidth='14em';t.style.textAlign='center';
-              if(--left===0)done();else g.toast(['אוֹר!','הִתְבַּהֵר!','אֹמֶץ!'][left%3])}}
+              if(--left===0)done();else{g.toast(['אוֹר!','הִתְבַּהֵר!','אֹמֶץ!'][left%3]);setTimeout(goNext,900)}}}
           else hold[i]=Math.max(0,(hold[i]||0)-1)});
         if(left>0)requestAnimationFrame(loop)})();
-      var hintT=setTimeout(function(){if(left===CL.length)g.say('הַזִּיזוּ אֶת הָאוֹר אֶל עָנָן שָׁחֹר, וְהַחֲזִיקוּ אוֹתוֹ שָׁם רֶגַע...')},8000);
+      var hintT=setTimeout(function(){if(left===CL.length)g.toast('הַחֲזִיקוּ אֶת הָאוֹר עַל עָנָן')},8000);
     });
     dark.style.transition='opacity 1.2s';dark.style.opacity=0;setTimeout(function(){dark.remove()},1300);
     await g.say('כָּל הָעֲנָנִים הִתְבַּהֲרוּ, וְהַשָּׁמַיִם מְלֵאִים אוֹר! וְהַסְּפִינָה הַקְּטַנָּה? אוֹר הַמִּגְדַּלּוֹר מוֹבִיל אוֹתָהּ בְּבִטָּחוֹן לַנָּמָל.','מָה נוֹתֵן לִי כֹּחַ?');
