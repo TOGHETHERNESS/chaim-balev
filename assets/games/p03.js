@@ -1,9 +1,6 @@
 /* כפולה 3 · תחנת האוטובוס – עוצמת הרגש: מעט או הרבה, ואיפה בגוף */
 (function(){
-function heart(color,level,size){var id='h'+Math.random().toString(36).slice(2,7),y=100-100*level;
-  return '<svg viewBox="0 0 100 92" width="'+(size||'100%')+'" style="overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))"><defs><clipPath id="'+id+'"><rect x="0" y="'+y+'" width="100" height="100"/></clipPath></defs>'+
-  '<path d="M50 88 C10 60 0 38 12 20 C24 3 44 8 50 24 C56 8 76 3 88 20 C100 38 90 60 50 88Z" fill="#fff" stroke="#3d2f6b" stroke-width="5"/>'+
-  '<path d="M50 88 C10 60 0 38 12 20 C24 3 44 8 50 24 C56 8 76 3 88 20 C100 38 90 60 50 88Z" fill="'+color+'" clip-path="url(#'+id+')"/></svg>'}
+function heart(c,l,z){return City.heart(c,l,z)}
 var P=[ // [רגש, צבע, מעט[x,y], הרבה[x,y], מה רואים על ה"הרבה"]
  ['פַּחַד','#8e5bd0',[27.5,57],[33,58],'הִיא צוֹעֶקֶת וְנִבְהֶלֶת בְּכָל הַגּוּף'],
  ['כַּעַס','#e53935',[45.5,63],[50.5,65],'פָּנָיו אֲדֻמּוֹת וְהָאֶגְרוֹפִים קְפוּצִים'],

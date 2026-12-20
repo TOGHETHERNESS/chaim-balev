@@ -11,8 +11,8 @@ function pullLever(g){return new Promise(function(done){
   var hand=document.querySelector('.cb-hand'),hb=hand.querySelector('.hb'),img=hand.querySelector('img');document.body.classList.add('hand-lock');hand.classList.add('lever');
   var tip=g.el('div','lever-tip','<b>משְׁכוּ לְמַטָּה</b><i></i>');document.body.appendChild(tip);
   function place(){var r=img.getBoundingClientRect();tip.style.left=(r.left+r.width*.3)+'px';tip.style.top=(r.top-6)+'px'}place();
-  var st=null,dy=0,need=function(){return Math.max(45,img.getBoundingClientRect().height*.28)};
-  function hit(x,y){var r=img.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+  var st=null,dy=0,need=function(){return Math.max(28,Math.min(70,img.getBoundingClientRect().height*.3))};
+  function hit(x,y){var r=img.getBoundingClientRect(),P=30;return x>=r.left-P&&x<=r.right+P&&y>=r.top-P&&y<=r.bottom+P}
   function down(e){if(!hit(e.clientX,e.clientY))return;e.preventDefault();e.stopPropagation();st=e.clientY;dy=0;hb.style.transition='none';tip.style.opacity=0}
   function move(e){if(st==null)return;e.preventDefault();dy=Math.max(0,Math.min(need()*1.25,e.clientY-st));hb.style.transform='translateY('+dy+'px) rotate('+(dy/need()*10)+'deg)';
     if(dy>=need()&&!hb.dataset.click){hb.dataset.click=1;g.sfx.tick()}}

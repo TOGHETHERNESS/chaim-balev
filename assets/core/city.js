@@ -281,5 +281,8 @@ function start(cfg){
     if(MUTE){try{speechSynthesis.cancel()}catch(x){}if(ac&&ac.state==='running')ac.suspend()}else{var c=ctx();if(c)c.resume();Sfx.ok()}upd()};
   upd();document.body.appendChild(b)}
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
-window.City={ic:ic,saveImage:saveImage,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
+/* לב מצויר (צבעי מים) שמתמלא בצבע מלמטה לפי level (0..1) */
+function heart(color,level,size){var u=A('city/heart.webp'),y=Math.round(100-100*Math.max(0,Math.min(1,level)));
+  return '<span class="ph" style="width:'+(size?size+'px':'100%')+'"><img src="'+u+'" alt=""><i style="background:'+color+';-webkit-mask-image:url('+u+');mask-image:url('+u+');clip-path:inset('+y+'% 0 0 0)"></i></span>'}
+window.City={ic:ic,heart:heart,saveImage:saveImage,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
 })();

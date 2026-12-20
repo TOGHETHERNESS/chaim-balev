@@ -13,17 +13,17 @@ City.start({
   nitz:[12,64,2],
   game: async function(g){
     await g.focus(62,62,1.7);
-    g.bubble('יֵשׁ! פָּגַעְתִּי!',59,50);
+    var hit=g.bubble('יֵשׁ! פָּגַעְתִּי!',59,50);
     await g.say('בְּדוּכַן הַחִצִּים: הַחֲבֵרָה נִצְּחָה, וְהַשְּׁנִיָּה עוֹמֶדֶת עִם יָדַיִם שְׁלוּבוֹת... מָה קוֹרֶה לָהּ בַּלֵּב? בּוֹאוּ נִפְתַּח אֶת מוֹדֶל אַפְרַ"ת: <b>אֵ</b>רוּעַ · <b>פַּ</b>רְשָׁנוּת · <b>רֶ</b>גֶשׁ · <b>תְּ</b>גוּבָה.','לְמוֹדֶל אַפְרַ"ת');
-    g.hush();
+    g.hush();hit.remove();
     await afrat(g,{event:'הַחֲבֵרָה שֶׁלִּי נִצְּחָה אוֹתִי בַּמִּשְׂחָק.',img:'jealous-angry',
       before:['"הִיא תָּמִיד מַצְלִיחָה, וַאֲנִי אַף פַּעַם לֹא!"','קִנְאָה וְכַעַס','"זֶה לֹא הוֹגֵן!" וְעוֹזֶבֶת אֶת הַמִּשְׂחָק'],
       p:[['"הִיא מְשַׂחֶקֶת מַמָּשׁ טוֹב – אֲנִי יְכוֹלָה לִלְמֹד מִמֶּנָּה!"',1],['"הִיא בֶּטַח רִמְּתָה."',0],['"אֲנִי גְּרוּעָה בַּכֹּל."',0]],
       r:[['סַקְרָנוּת וְהִתְלַהֲבוּת',1],['עֶלְבּוֹן',0],['עֶצֶב',0]],
       t:[['"כָּל הַכָּבוֹד! תְּלַמְּדִי אוֹתִי?" – "בְּשִׂמְחָה! עוֹד סִבּוּב?"',1],['זוֹרֶקֶת אֶת הַחֵץ וּבוֹרַחַת',0],['לֹא מְדַבֶּרֶת אִתָּהּ כָּל הַיּוֹם',0]]});
-    g.bubble('כָּל הַכָּבוֹד! תְּלַמְּדִי אוֹתִי?',66,50,'');g.tag('אֶפְשָׁר לַהֲפֹךְ אֶת זֶה לְטוֹב!',62,92,'pink');
+    var kb=g.bubble('כָּל הַכָּבוֹד! תְּלַמְּדִי אוֹתִי?',66,50,'');
     await g.say('אוֹתוֹ אֵרוּעַ – פַּרְשָׁנוּת אַחֶרֶת, וְהָרֶגֶשׁ וְהַתְּגוּבָה מִשְׁתַּנִּים! וְעַכְשָׁיו סִפּוּר שֶׁל יֶלֶד אַחֵר מֵהָעִיר...','לַמִּבְחָן');
-    g.hush();
+    g.hush();kb.remove();
     await afrat(g,{event:'קִבַּלְתִּי צִיּוּן נָמוּךְ, וְלַחֲבֵרִים שֶׁלִּי הָיָה צִיּוּן גָּבוֹהַּ.',img:'jealous-sad',
       before:['"כֻּלָּם יוֹתֵר חֲכָמִים מִמֶּנִּי."','קִנְאָה וְעֶצֶב','מְקַמֵּט אֶת הַדַּף וּמַסְתִּיר אוֹתוֹ בַּתִּיק'],
       p:[['"גַּם אֲנִי יָכוֹל לְהַצְלִיחַ – אֶלְמַד מֵהַטָּעֻיּוֹת."',1],['"הַמּוֹרָה לֹא אוֹהֶבֶת אוֹתִי."',0],['"אֵין טַעַם לְנַסּוֹת."',0]],
@@ -31,14 +31,15 @@ City.start({
       t:[['"תַּעֲזֹר לִי לְהָבִין?" – "בְּשִׂמְחָה, נִלְמַד יַחַד!"',1],['קוֹרֵעַ אֶת הַמִּבְחָן',0],['אוֹמֵר לַחֲבֵרִים שֶׁהֵם הֶעְתִּיקוּ',0]]});
     /* השלטים הצעקניים */
     await g.focus(50,70,1);
-    var SG=[[20.4,79,'בְּזוֹל! בְּזוֹל!','בּוֹא, אֲלַמֵּד אוֹתְךָ אֶת הַמַּתְכּוֹן שֶׁלִּי!'],[42.5,80,'אֶצְלִי יוֹתֵר בְּזוֹל!','יַחַד זֶה יוֹתֵר טוֹב!'],[93.6,80,'פֹּה יוֹתֵר טוֹב!!','נַעֲזֹר אֶחָד לַשֵּׁנִי!']];
+    var SG=[[17.96,77.81,22.58,88.57,'a'],[41.46,81.40,45.77,89.44,'b'],[91.50,76.61,95.96,87.64,'c']]; // מלבן הלוח באיור + קבצי הגיר
     var left=SG.length,narrow=innerWidth<innerHeight*1.2;
-    function nextSign(){var n=SG.filter(function(x){return !x.done})[0];if(n&&narrow)g.focus(n[0],n[1]-12,1)}
+    function nextSign(){var n=SG.filter(function(x){return !x.done})[0];if(n&&narrow)g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-10,1)}
     nextSign();
     await new Promise(function(r){
-      g.say('וּבַשּׁוּק? הַמּוֹכְרִים צוֹעֲקִים וּמִתְחָרִים! הַקִּישׁוּ עַל כָּל שֶׁלֶט כְּדֵי לַהֲפֹךְ אוֹתוֹ לְשִׁתּוּף פְּעֻלָּה.');
-      SG.forEach(function(s){var b=g.el('button','w chalk','<span>'+s[2]+'</span>');b.style.left=s[0]+'%';b.style.top=s[1]+'%';g.world.appendChild(b);
-        b.onclick=function(){if(b.dataset.f)return;b.dataset.f=1;s.done=1;setTimeout(nextSign,1100);b.classList.add('flip');g.sfx.paper();setTimeout(function(){b.querySelector('span').textContent=s[3];b.classList.add('good');g.sfx.chime()},300);
+      g.say('וּבַשּׁוּק? הַמּוֹכְרִים כָּתְבוּ עַל הַלּוּחוֹת מִלִּים שֶׁל תַּחֲרוּת! הַקִּישׁוּ עַל כָּל לוּחַ – וְהַסְּפוֹג יִמְחַק וְיִכְתֹּב מִלִּים שֶׁל שִׁתּוּף פְּעֻלָּה.');
+      SG.forEach(function(s){var b=g.el('button','w chalk2','<img class="c1" src="'+g.A('city/chalk/'+s[4]+'1.webp')+'" alt=""><img class="c2" src="'+g.A('city/chalk/'+s[4]+'2.webp')+'" alt=""><i class="sp"></i>');
+        b.setAttribute('aria-label','לוּחַ גִּיר');b.style.left=(s[0]+s[2])/2+'%';b.style.top=(s[1]+s[3])/2+'%';b.style.width=(s[2]-s[0])+'%';b.style.height=(s[3]-s[1])+'%';g.world.appendChild(b);
+        b.onclick=function(){if(b.dataset.f)return;b.dataset.f=1;s.done=1;setTimeout(nextSign,1500);b.classList.add('wipe');g.sfx.paper();setTimeout(function(){b.classList.add('good');g.sfx.chime()},700);
           if(--left===0)setTimeout(r,1200)}});
     });
     await g.say('הַשּׁוּק הָפַךְ מִתַּחֲרוּת לְשִׁתּוּף פְּעֻלָּה! עַכְשָׁיו – פִּנַּת הַפִּרְגּוּן.','לְפִנַּת הַפִּרְגּוּן');
@@ -55,21 +56,29 @@ City.start({
 function afrat(g,s){return new Promise(function(done){
   var col=function(k,lbl,txt,cls){return '<div class="af '+(cls||'')+'" data-k="'+k+'"><b>'+lbl+'</b><span>'+txt+'</span></div>'};
   var v=g.scroll('<h2>אַפְרַ"ת</h2><div class="body"><div class="af ev"><b>אֵרוּעַ</b><span>'+s.event+'</span></div>'+
-    '<div class="afrow"><div class="afcol"><h3>לִפְנֵי</h3><img src="'+g.A('album/'+s.img+'.webp')+'" class="afimg">'+col('','פַּרְשָׁנוּת',s.before[0],'old')+col('','רֶגֶשׁ',s.before[1],'old')+col('','תְּגוּבָה',s.before[2],'old')+'</div>'+
+    '<p class="afhow">בַּצַּד הַיְּמָנִי – מָה קָרָה בַּסִּפּוּר. <b>בַּצַּד הַשְּׂמָאלִי – אַתֶּם מְשַׁנִּים אֶת הַסּוֹף!</b> בְּכָל שָׁלָב בַּחֲרוּ אֶת הַתְּשׁוּבָה הַטּוֹבָה.</p><div class="afrow"><div class="afcol"><h3>לִפְנֵי</h3><img src="'+g.A('album/'+s.img+'.webp')+'" class="afimg">'+col('','פַּרְשָׁנוּת',s.before[0],'old')+col('','רֶגֶשׁ',s.before[1],'old')+col('','תְּגוּבָה',s.before[2],'old')+'</div>'+
     '<div class="afcol"><h3>אַחֲרֵי</h3><div class="afimg q">?</div>'+col('p','פַּרְשָׁנוּת','?','new')+col('r','רֶגֶשׁ','?','new')+col('t','תְּגוּבָה','?','new')+'</div></div>'+
     '<p class="ask" style="margin-top:.5em;font-family:Oliver;color:#e2357b"></p><div class="opts" style="display:flex;flex-direction:column;gap:8px"></div></div>',{noclose:true});
-  var steps=[['p','אֵיזוֹ פַּרְשָׁנוּת חֲדָשָׁה אֶפְשָׁר לָתֵת?'],['r','וְעַכְשָׁיו – מָה הָרֶגֶשׁ?'],['t','וּמָה הַתְּגוּבָה הַחֲדָשָׁה?']],i=0;
+  var steps=[['p','מָה אֶפְשָׁר לַחְשֹׁב בִּמְקוֹם זֶה? (פַּרְשָׁנוּת)'],['r','וְאָז – אֵיזֶה רֶגֶשׁ מַרְגִּישִׁים?'],['t','וּמָה עוֹשִׂים עַכְשָׁיו? (תְּגוּבָה)']],i=0;
   function step(){if(i>=steps.length){v.querySelector('.afimg.q').innerHTML=g.ic('sun');v.querySelector('.afimg.q').classList.add('sun');g.sfx.chime();
       var o=v.querySelector('.opts');o.innerHTML='<div class="btns"><button class="go">הַקִּנְאָה הָפְכָה לְאוֹר!</button></div>';o.querySelector('button').onclick=function(){v.close();done()};return}
-    var st=steps[i];v.querySelector('.ask').textContent=st[1];var o=v.querySelector('.opts');o.innerHTML='';setTimeout(function(){var a=v.querySelector('.ask');a.scrollIntoView({block:'start',behavior:'smooth'})},i?500:900);
-    g.shuffle(s[st[0]]).forEach(function(c){var b=g.el('button','stk',c[0]);b.onclick=function(){if(!c[1]){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();return}
-      var cell=v.querySelector('.af[data-k="'+st[0]+'"]');cell.querySelector('span').innerHTML=c[0];cell.classList.add('peeled');g.sfx.sticker();i++;setTimeout(step,450)};o.appendChild(b)});}
+    var st=steps[i];v.querySelector('.ask').innerHTML='<span class="stp">שָׁלָב '+(i+1)+' מִתּוֹךְ 3</span> '+st[1];[].forEach.call(v.querySelectorAll('.af.new'),function(c){c.classList.toggle('now',c.dataset.k===st[0])});var o=v.querySelector('.opts');o.innerHTML='';setTimeout(function(){var a=v.querySelector('.ask');a.scrollIntoView({block:'start',behavior:'smooth'})},i?500:900);
+    g.shuffle(s[st[0]]).forEach(function(c){var b=g.el('button','stk',c[0]);b.onclick=function(){if(!c[1]){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();g.toast('לֹא בְּדִיּוּק – אֵיזוֹ תְּשׁוּבָה תַּהֲפֹךְ אֶת הַקִּנְאָה לְאוֹר?');return}
+      var cell=v.querySelector('.af[data-k="'+st[0]+'"]');cell.querySelector('span').innerHTML=c[0];cell.classList.add('peeled');cell.classList.remove('now');g.sfx.sticker();i++;setTimeout(step,450)};o.appendChild(b)});}
   step();
 })}
 var css=document.createElement('style');css.textContent=
  '.af{background:#fffef9;border-radius:.4em;padding:.3em .5em;margin:.25em 0;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.18);font-size:.88em}'+
  '.af b{display:block;font-family:Oliver;font-weight:400;color:#2f7d5c;font-size:.9em}.af.ev{background:#fff3c8}.af.old{opacity:.6;filter:grayscale(.6)}.af.new span{color:#aaa}'+
  '.af.peeled{animation:pk .5s cubic-bezier(.2,1.5,.4,1)}.af.peeled span{color:#3d2f6b}@keyframes pk{from{transform:scale(1.25) rotate(-6deg)}}'+
+ '.afhow{font-size:.9em;margin:.3em 0;line-height:1.35}.af.now{box-shadow:0 0 0 3px #ffd66e,0 0 12px rgba(255,200,60,.8)}.af.now span{color:#e2357b}'+
+ '.ask .stp{display:inline-block;background:#2e7d4f;color:#fffdf4;border-radius:1em;padding:0 .6em;font-size:.85em;margin-left:.3em}'+
+ '.chalk2{padding:0;border:0;background:none;transform:translate(-50%,-50%) perspective(400px) rotateY(-4deg);cursor:pointer;animation:softGlow 2.4s ease-in-out infinite}'+
+ '.chalk2 img{position:absolute;inset:6% 6%;width:88%;height:88%;object-fit:contain;transition:opacity .35s;mix-blend-mode:screen}.chalk2 .c2{opacity:0}'+
+ '.chalk2.good .c1{opacity:0}.chalk2.good .c2{opacity:1;animation:chalkIn .9s steps(6) both}.chalk2.good{animation:none}'+
+ '.chalk2 .sp{position:absolute;width:45%;height:22%;left:0;top:10%;border-radius:20%;background:#f2c94c;box-shadow:inset 0 -3px 0 #c9971c;opacity:0}'+
+ '.chalk2.wipe .sp{animation:sponge .8s ease-in-out both}@keyframes sponge{0%{opacity:1;transform:translate(10%,0)}25%{transform:translate(110%,80%)}50%{transform:translate(0,160%)}75%{transform:translate(110%,240%)}100%{opacity:0;transform:translate(50%,300%)}}'+
+ '@keyframes chalkIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}'+
  '.afrow{display:flex;gap:10px}.afcol{flex:1;min-width:0}.afcol h3{text-align:center;margin:.2em 0}.afimg{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto .2em;box-shadow:0 0 0 3px #fff}'+
  '.afimg.q{display:grid;place-items:center;background:#eee;font-family:Oliver;font-size:2em;color:#999}.afimg.sun{background:radial-gradient(#fff6b0,#ffc83d);color:#c98a00}'+
  '.chalk{background:#2f3a33;color:#fff;border:.35em solid #8a5a2b;border-radius:.3em;padding:.4em .6em;font-family:Oliver;font-size:calc(15px / var(--z,1));max-width:9em;line-height:1.2;'+
