@@ -29,11 +29,11 @@ City.start({
     await g.say('סַבָּא: "נוֹעָה, לָמָּה אַתְּ לֹא אוֹכֶלֶת?" 🤔 הִסְתַּכְּלוּ הֵיטֵב בַּתְּמוּנָה – כָּל הַתְּשׁוּבוֹת מִסְתַּתְּרוֹת בָּהּ. 12 חִידוֹת לַבַּלָּשִׁים!','בּוֹאוּ נִבְלֹשׁ');
     var stars=0;
     for(var i=0;i<Q.length;i++){var q=Q[i],st='⭐'.repeat(q[1]);
-      if(q[2].tap){await g.focus(50,50,1);
+      if(q[2].tap){await g.focus(Math.max(20,Math.min(80,q[2].tap[0]+(q[2].tap[0]>50?-12:12))),q[2].tap[1],1);
         await new Promise(function(res){g.say('<b>חִידָה '+(i+1)+'/12</b> '+st+'<br>'+q[0]+' <small>(הַקִּישׁוּ בַּתְּמוּנָה)</small>');
           var t=q[2].tap,miss=0,cover=g.el('div','');cover.style.cssText='position:absolute;inset:0';g.world.appendChild(cover);
           cover.onclick=function(e){var w=g.camera.toWorld(e.clientX,e.clientY);if(Math.hypot(w.x-t[0],(w.y-t[1])*.62)<t[2]){cover.remove();res()}else{g.sfx.soft();miss++;
-            if(miss===2){var h=g.hot(t[0],t[1],t[2],null,true);h.style.pointerEvents='none';setTimeout(function(){h.remove()},2500)}}}});
+            g.toast(miss===1?'לֹא שָׁם... הִסְתַּכְּלוּ עַל הַפָּנִים שֶׁל כֻּלָּם':'הִנֵּה רֶמֶז – חַפְּשׂוּ בָּעִגּוּל הַזּוֹהֵר');if(miss===2){var h=g.hot(t[0],t[1],t[2],null,true);h.style.pointerEvents='none';setTimeout(function(){h.remove()},2500)}}}});
         var p=g.camera.toScreen(q[2].tap[0],q[2].tap[1]);g.sparks(p.x,p.y,12);
       } else {await g.focus(q[4][0],q[4][1],1.6);
         g.say('<b>חִידָה '+(i+1)+'/12</b> '+st+'<br>'+q[0]);
@@ -56,12 +56,12 @@ City.start({
 });
 /* הסיר: מסובבים את המכסה (גרירה במעגל) – והאדים הופכים לשורות כתיבה */
 function pot(g){return new Promise(function(done){
-  var v=g.scroll('<h2>הַסִּיר שֶׁלִּי</h2><div class="body"><p>עַרְבְּבוּ בְּתְנוּעָה סִבּוּבִית עַל הַסִּיר כְּדֵי לְשַׁחְרֵר אֶת הָאֵדִים:</p>'+
+  var v=g.scroll('<h2>הַסִּיר שֶׁלִּי</h2><div class="body"><p>עַרְבְּבוּ בִּתְנוּעָה סִבּוּבִית עַל הַסִּיר כְּדֵי לְשַׁחְרֵר אֶת הָאֵדִים:</p>'+
     '<div class="pt" style="position:relative;height:200px;touch-action:none;display:grid;place-items:center"><img src="'+g.A('album/hand08b.webp')+'" style="height:190px;pointer-events:none;transition:transform .1s">'+
     '<div class="stm" style="position:absolute;top:0;left:0;right:0;text-align:center;font-size:2em;opacity:0;transition:opacity .4s">♨ ♨ ♨</div></div>'+
     '<div class="wr" style="display:none"><p>לְמִי אֲנִי יָכוֹל/ה לְסַפֵּר כְּשֶׁקָּשֶׁה לִי? כִּתְבוּ עַל הָאֵדִים:</p>'+
     [1,2,3].map(function(i){return '<input maxlength="30" style="display:block;width:'+(100-i*12)+'%;margin:.3em auto;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45);font:inherit;text-align:center;border-radius:20px">'}).join('')+
-    '<div class="btns"><button class="go" data-ok>אֲנִי שִׁתַּפְתִּי!</button></div></div></div>',{noclose:true});
+    '<div class="btns"><button class="go" data-ok>אֲשַׁתֵּף!</button></div></div></div>',{noclose:true});
   var pt=v.querySelector('.pt'),img=pt.querySelector('img'),ang=0,last=null,turn=0;
   pt.onpointerdown=function(e){pt.setPointerCapture(e.pointerId);last=null};
   pt.onpointermove=function(e){if(e.buttons===0&&e.pointerType==='mouse')return;var r=pt.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);
@@ -70,6 +70,6 @@ function pot(g){return new Promise(function(done){
       if(turn>12&&!pt.dataset.ok){pt.dataset.ok=1;g.sfx.chime();v.querySelector('.wr').style.display='block'}}last=a};
   pt.onpointerup=function(){last=null};
   v.querySelector('[data-ok]').onclick=function(){var vals=[].map.call(v.querySelectorAll('input'),function(i){return i.value.trim()}).filter(Boolean);
-    if(!vals.length){g.toast('כִּתְבוּ לְפָחוֹת שֵׁם אֶחָד');return}g.store.set(function(s){s.share=vals});g.sfx.sticker();g.toast('אֲנִי שִׁתַּפְתִּי! ✓');v.close();done()};
+    if(!vals.length){g.toast('כִּתְבוּ לְפָחוֹת שֵׁם אֶחָד');return}g.store.set(function(s){s.share=vals});g.sfx.sticker();g.toast('כָּל הַכָּבוֹד – אֲשַׁתֵּף! ✓');v.close();done()};
 })}
 })();

@@ -66,19 +66,21 @@ City.start({
 /* זכוכית מגדלת אמיתית: מגדילה את הציור שמתחתיה, ומגלה את הרמז כשעוברים עליו */
 function magnify(g,c){return new Promise(function(done){
   var layer=g.el('div','tool-layer');layer.setAttribute('data-nodrag','');var lens=g.el('div','lens');document.body.appendChild(layer);document.body.appendChild(lens);
-  var bg=g.A('album/pano05.webp'),found=false,hold=0,t0=Date.now();
+  var bg=g.A('album/pano05.webp'),found=false,hold=0,t0=Date.now(),near=false;
+  var tick=setInterval(function(){if(found)return;if(near){hold++;if(hold%2===0)g.sfx.tick();if(hold>=9){found=true;fin()}}else hold=Math.max(0,hold-1)},100);
   var cp=g.camera.toScreen(c.at[0],c.at[1]);move(cp.x,cp.y);
   function move(x,y){lens.style.left=x+'px';lens.style.top=y+'px';var s=g.camera.size(),k=2.1,L=lens.offsetWidth;
     var w=g.camera.toWorld(x,y);lens.style.backgroundImage='url('+bg+')';lens.style.backgroundSize=(s.bw*s.z*k)+'px '+(s.bh*s.z*k)+'px';
     lens.style.backgroundPosition=(L/2-s.bw*s.z*k*w.x/100)+'px '+(L/2-s.bh*s.z*k*w.y/100)+'px';
     var d=Math.hypot((w.x-c.clue[0]),(w.y-c.clue[1])*0.55);
-    if(d<5.5){hold++;if(hold%6===0)g.sfx.tick();if(hold>22&&!found){found=true;fin()}}else hold=Math.max(0,hold-2);
+    near=d<5.5;
     if(!found&&Date.now()-t0>9000&&d>8)lens.style.boxShadow='0 0 0 3px #3a210d,0 0 30px 10px rgba(255,214,90,.9)'}
   layer.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
   layer.addEventListener('pointerdown',function(e){move(e.clientX,e.clientY)});
   /* רמז אחרי 9 שניות: ניצוצי מצביעה */
   var hint=setTimeout(function(){if(!found)g.say('רֶמֶז: חַפְּשׂוּ קָרוֹב לַדְּמוּיוֹת... אוּלַי לְיַד הָרֹאשׁ, הָרַגְלַיִם אוֹ מֵאֲחוֹרָה?')},9000);
-  function fin(){clearTimeout(hint);var p=g.camera.toScreen(c.clue[0],c.clue[1]);g.sparks(p.x,p.y,20);
+  var hint2=setTimeout(function(){if(found)return;var h=g.hot(c.clue[0],c.clue[1],2.5,null,true);h.style.pointerEvents='none';g.say('הִנֵּה – בָּעִגּוּל הַזּוֹהֵר! הַחֲזִיקוּ שָׁם אֶת הַזְּכוּכִית רֶגַע.');setTimeout(function(){h.remove()},6000)},18000);
+  function fin(){clearTimeout(hint);clearTimeout(hint2);clearInterval(tick);var p=g.camera.toScreen(c.clue[0],c.clue[1]);g.sparks(p.x,p.y,20);
     setTimeout(function(){layer.remove();lens.remove();done()},350)}
 })}
 </script>

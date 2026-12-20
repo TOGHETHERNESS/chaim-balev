@@ -17,9 +17,10 @@ City.start({
     await g.say('הָרְגָשׁוֹת עוֹמְדִים בְּשׁוּרוֹת וּמְחַכִּים לַמְּפַקֵּד/ת. אֲנִי אֶקְרָא בְּשֵׁם – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ הַנָּכוֹן, כְּדֵי שֶׁיִּתְיַצֵּב!','הַמִּסְדָּר מַתְחִיל! 🥁');
     var order=g.shuffle(F);
     for(var i=0;i<order.length;i++){var f=order[i];
+      await g.focus(f[0]<55?32:78,66,1.5);
       await new Promise(function(res){g.say('<b style="font-family:Oliver;font-size:1.3em;color:#e2357b">'+f[2]+', הִתְיַצֵּב!</b> <small>('+(i+1)+'/'+order.length+')</small>');
         var hs=F.filter(function(x){return !x.ok}).map(function(x){return g.hot(x[0],x[1],2.8,function(e,h){
-          if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{g.sfx.soft();g.toast('זֶה '+x[2])}})})});
+          if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{g.sfx.soft();g.toast('זֶה '+x[2])}},true)})});
       g.sfx.stamp();g.tag(f[2]+' ✋',f[0],f[1]+8,'pink');var p=g.camera.toScreen(f[0],f[1]);g.sparks(p.x,p.y,10);
     }
     g.toast('כָּל הָרְגָשׁוֹת מַצְדִּיעִים!');g.sfx.chime();

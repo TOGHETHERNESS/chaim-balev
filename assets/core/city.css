@@ -2,7 +2,7 @@
 @font-face{font-family:Oliver;src:url(../../fonts/skf-oliver.otf) format("opentype");font-display:block}
 @font-face{font-family:Tamlil;src:url(../../fonts/fbtamlil-regular.otf) format("opentype");font-weight:400;font-display:swap}
 @font-face{font-family:Tamlil;src:url(../../fonts/fbtamlil-light.otf) format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:Luna;src:url(../../fonts/luna.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Luna;src:url(../../fonts/luna-clean.ttf) format("truetype");font-display:swap}
 
 :root{
   --green:#2f7d5c; --green-d:#1f5c42; --pink:#e2357b; --teal:#3cbfd4; --rose:#ea4c89;
@@ -88,7 +88,7 @@ img{-webkit-user-drag:none;user-select:none}
 .sticker-img img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* כפתור ראשי: סרט ירוק קרוע (כמו באנר המקום) */
-.go{display:inline-block;position:relative;color:#fff;font-family:Oliver;font-size:clamp(20px,5vw,28px);padding:.3em 1.1em .4em;z-index:0}
+.go{display:inline-block;position:relative;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent;font-family:Oliver;font-size:clamp(20px,5vw,28px);padding:.3em 1.1em .4em;z-index:0}
 .go::before{content:"";position:absolute;inset:0;background:var(--green);filter:url(#cb-brush);z-index:-1;border-radius:.2em}
 .go.pink::before{background:var(--pink)}
 .go:active{transform:scale(.96)}
@@ -103,9 +103,9 @@ img{-webkit-user-drag:none;user-select:none}
   animation:fade .3s both;padding:10px}
 @keyframes fade{from{opacity:0}}
 .scroll{position:relative;width:min(94vw,560px);max-height:92vh;padding:clamp(48px,11vw,76px) clamp(26px,8vw,58px);
-  background:url(../album/scroll-wide.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;gap:.6em;
+  background:url(../album/scroll-wide-c.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;gap:.6em;
   font-size:clamp(17px,4.2vw,21px);line-height:1.45;animation:unroll .6s cubic-bezier(.2,.9,.3,1.2) both}
-.scroll.tall{background-image:url(../album/scroll.webp)}
+.scroll.tall{background-image:url(../album/scroll-c.webp)}
 @keyframes unroll{from{transform:scaleY(.15);opacity:0}}
 .scroll h2{margin:0;font-family:Oliver;font-weight:400;color:var(--green-d);font-size:1.6em;line-height:1}
 .scroll h3{margin:.2em 0 0;font-family:Oliver;font-weight:400;color:var(--pink);font-size:1.2em}
@@ -175,4 +175,33 @@ img{-webkit-user-drag:none;user-select:none}
 /* מדבקות שהורווחו */
 .earn{margin-top:.8em;text-align:center}.earn p{font-family:Oliver;color:#e2357b;font-size:1.3em;margin:.2em 0}
 .earn .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.earn img{width:min(30%,150px);border-radius:8px;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.3)}
+.earn img{height:clamp(70px,18vw,110px);width:auto;max-width:46%;border-radius:8px;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.3)}
+
+/* ---- תאימות: מגע, iOS, מסכים נמוכים ---- */
+html,body{touch-action:manipulation;-webkit-touch-callout:none}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:max(16px,1em)}
+.cb-veil{-webkit-backdrop-filter:blur(2px)}
+.cb-intro{-webkit-backdrop-filter:blur(3px);overflow:auto;align-items:safe center}
+.scroll{max-height:92dvh}
+.stk{min-height:44px}
+.scroll .x{min-width:44px;min-height:44px;display:grid;place-items:center}
+.cb-title small{font-size:max(.36em,12px)}
+@supports not (inset:0){.cb-veil,.cb-intro{top:0;right:0;bottom:0;left:0}}
+@media (max-height:500px){
+  .cb-intro .big{font-size:clamp(30px,8vh,48px)}
+  .cb-intro p{font-size:15px!important;margin:.3em auto!important}
+  .cb-intro{place-items:start center;padding-top:6px}
+  .scroll{max-height:96dvh;padding-top:30px;padding-bottom:30px;font-size:15px}
+  .cb-guide{top:6px!important;width:min(56vw,460px)!important}
+  .cb-bubble{max-height:52vh;font-size:15px}
+  .cb-tray{bottom:8px!important}
+  .sign{height:90px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .cb-tray,.cb-guide{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.sign{flex:none}
+
+.en{unicode-bidi:isolate;direction:ltr;display:inline-block}

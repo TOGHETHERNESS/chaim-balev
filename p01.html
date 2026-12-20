@@ -15,6 +15,7 @@
 .avatar{width:clamp(110px,30vw,150px);border-radius:14px;overflow:hidden;padding:0}
 .avatar img{width:100%;display:block}
 .avatar span{display:block;padding:.3em}
+.binoc-on .cb-guide{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}.binoc-on .cb-bubble{pointer-events:none;opacity:.94}
 </style></head><body>
 <script src="assets/core/city.js"></script>
 <script>
@@ -33,8 +34,8 @@ City.start({
   nitz:[90.5,30,2.2],
   game: async function(g){
     await g.say('זוֹ הַמַּשְׁקֶפֶת שֶׁל הַתַּצְפִּיתָן. הַזִּיזוּ אוֹתָהּ עַל הָעִיר (בָּאֶצְבַּע אוֹ בָּעַכְבָּר) וְהַחֲזִיקוּ אוֹתָהּ רֶגַע עַל הַמָּקוֹם שֶׁאֲנִי מְבַקֶּשֶׁת.','אֲנִי מוּכָן/ה!');
-    var order=g.shuffle(PL);
-    var layer=g.el('div','binoc');layer.setAttribute('data-nodrag','');document.body.appendChild(layer);
+    var order=g.shuffle(PL).slice(0,6);
+    document.body.classList.add('binoc-on');var layer=g.el('div','binoc');layer.setAttribute('data-nodrag','');document.body.appendChild(layer);
     var e1=g.el('div','eye'),e2=g.el('div','eye'),peek=g.el('div','peek'),ring=g.el('div','dwell');[e1,e2,peek,ring].forEach(function(e){document.body.appendChild(e)});
     ring.innerHTML='<svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="#ffd65a" stroke-width="6" stroke-dasharray="188" stroke-dashoffset="188" stroke-linecap="round" transform="rotate(-90 35 35)"/></svg>';
     var arc=ring.querySelector('circle');
@@ -46,20 +47,21 @@ City.start({
       [[e1,x-dx],[e2,x+dx]].forEach(function(a){a[0].style.left=a[1]+'px';a[0].style.top=y+'px';a[0].style.width=a[0].style.height=(2*r+10)+'px'});
       peek.style.left=x+'px';peek.style.top=(y+r+8)+'px';ring.style.left=x+'px';ring.style.top=y+'px'}
     draw();
-    function nextTask(){if(cur>=order.length)return;g.say('מִצְאוּ בַּמַּשְׁקֶפֶת: <b style="color:#e2357b;font-size:1.15em">'+order[cur][1]+'</b>')}
+    var hintT=0,wrong=null;function nextTask(){if(cur>=order.length)return;g.say('מִצְאוּ בַּמַּשְׁקֶפֶת: <b style="color:#e2357b;font-size:1.15em">'+order[cur][1]+'</b>');
+      clearTimeout(hintT);var my=cur;hintT=setTimeout(function(){if(cur!==my)return;var t=order[cur];g.focus(t[2],t[3],1);g.toast('רֶמֶז: הַמָּקוֹם קָרוֹב לְמֶרְכַּז הַמָּסָךְ – הַזִּיזוּ לְשָׁם אֶת הַמַּשְׁקֶפֶת')},12000)}
     nextTask();
     var done=new Promise(function(fin){
       function check(){var w=g.camera.toWorld(pos.x,pos.y),hit=null,best=99;
         PL.forEach(function(p){var d=Math.hypot(w.x-p[2],(w.y-p[3])*.8);if(d<6.5&&d<best){best=d;hit=p}});
         peek.textContent=hit?hit[1]:'';
         if(busy)return;
-        if(hit&&hit===lastHit){hold++}else{hold=0;lastHit=hit}
+        if(hit&&hit===lastHit){if(hit!==wrong)hold++}else{hold=0;lastHit=hit;wrong=null}
         arc.setAttribute('stroke-dashoffset',188-188*Math.min(1,hold/45));
         if(hold>=45&&hit){hold=0;
           if(hit===order[cur]){busy=true;g.sfx.chime();g.sparks(pos.x,pos.y,18);
             g.tag(hit[1]+'<span class="place-n">'+hit[0]+'</span>',hit[2],hit[3]-5);
-            cur++;if(cur>=order.length){setTimeout(fin,600)}else{g.toast(['מְצֻיָּן!','יֵשׁ!','בְּדִיּוּק!','תַּצְפִּיתָן/ית אַלּוּף!'][cur%4]);setTimeout(function(){busy=false;nextTask()},700)}}
-          else{g.sfx.soft();g.say('זֶה <b>'+hit[1]+'</b>. נַמְשִׁיךְ לְחַפֵּשׂ אֶת: <b style="color:#e2357b">'+order[cur][1]+'</b>')}}
+            cur++;if(cur>=order.length){setTimeout(fin,600)}else{g.toast(['מְצֻיָּן!','יֵשׁ!','בְּדִיּוּק!','תַּצְפִּיתָן/ית אַלּוּף/ה!'][cur%4]);setTimeout(function(){busy=false;nextTask()},700)}}
+          else{wrong=hit;g.sfx.soft();g.say('כָּאן: <b>'+hit[1]+'</b>. נַמְשִׁיךְ לְחַפֵּשׂ אֶת: <b style="color:#e2357b">'+order[cur][1]+'</b>')}}
       }
       (function loop(){if(cur<order.length){check();requestAnimationFrame(loop)}})();
       var drag=null;
@@ -74,9 +76,9 @@ City.start({
         if(x<m)dx=-12;if(x>innerWidth-m)dx=12;if(y<m+60)dy=-10;if(y>innerHeight-m)dy=10;if(dx||dy){lastEdge=now;g.focus(c.x+dx,c.y+dy,1)}}
     });
     await done;
-    [layer,e1,e2,peek,ring].forEach(function(e){e.remove()});
+    [layer,e1,e2,peek,ring].forEach(function(e){e.remove()});document.body.classList.remove('binoc-on');clearTimeout(hintT);PL.forEach(function(p){if(order.indexOf(p)<0)g.tag(p[1]+'<span class="place-n">'+p[0]+'</span>',p[2],p[3]-5)});
     await g.focus(50,40,1);
-    await g.say('כָּל 12 הַמְּקוֹמוֹת נִמְצְאוּ! זוֹ הָעִיר שֶׁלָּכֶם – הַלֵּב שֶׁלָּכֶם. בְּכָל מָקוֹם בָּהּ מְחַכָּה לָכֶם מְשִׂימָה. מִי יוֹבִיל אֶת הָעִיר?');
+    await g.say('מְצָאתֶם 6 מְקוֹמוֹת – וְהִנֵּה כָּל 12 הַמְּקוֹמוֹת שֶׁל הָעִיר! זוֹ הָעִיר שֶׁלָּכֶם – הַלֵּב שֶׁלָּכֶם. בְּכָל מָקוֹם בָּהּ מְחַכָּה לָכֶם מְשִׂימָה. מִי יוֹבִיל אֶת הָעִיר?');
     var pick=g.choose([{html:'<img src="'+g.A('album/cover.webp')+'" style="width:100%;height:110px;object-fit:cover;object-position:18% 70%"><span>חַיַּל אוֹר</span>',v:'boy'},
                             {html:'<img src="'+g.A('album/cover.webp')+'" style="width:100%;height:110px;object-fit:cover;object-position:66% 72%"><span>חַיֶּלֶת אוֹר</span>',v:'girl'}]);
     document.querySelectorAll('.cb-tray .stk').forEach(function(b){b.classList.add('avatar')});var who=await pick;
