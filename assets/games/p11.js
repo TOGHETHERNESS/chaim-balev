@@ -33,7 +33,7 @@ City.start({
     }
     /* בניית הגשר */
     await g.focus(55,57,1);
-    await g.say('עַכְשָׁיו בּוֹנִים אֶת הַגֶּשֶׁר! קֹדֶם 5 קְרָשִׁים מִצַּד <b>מִי שֶׁמְּבַקֵּשׁ סְלִיחָה</b>, אַחַר כָּךְ 3 מִצַּד <b>מִי שֶׁסּוֹלֵחַ</b>. בַּחֲרוּ אֶת הַקֶּרֶשׁ הַבָּא לְפִי הַסֵּדֶר.','לַפַּטִּישׁ 🔨');
+    await g.say('עַכְשָׁיו בּוֹנִים אֶת הַגֶּשֶׁר! קֹדֶם 5 קְרָשִׁים מִצַּד <b>מִי שֶׁמְּבַקֵּשׁ סְלִיחָה</b>, אַחַר כָּךְ 3 מִצַּד <b>מִי שֶׁסּוֹלֵחַ</b>. בַּחֲרוּ אֶת הַקֶּרֶשׁ הַבָּא לְפִי הַסֵּדֶר.','לַפַּטִּישׁ '+g.ic('hammer'));
     var PX=[88,80,72,64,56],FX=[24,32,40];
     for(var a=0;a<ASK.length;a++){
       g.say('מְבַקֵּשׁ/ת סְלִיחָה – קֶרֶשׁ '+(a+1)+' מִתּוֹךְ 5:');
@@ -46,10 +46,10 @@ City.start({
       await plank(g,FORG[f],FX[f]);
     }
     await g.say('נִשְׁאַר רַק הָאֶמְצַע... הַדְבִּיקוּ אֶת לֵב הַסְּלִיחָה – וְהַגֶּשֶׁר שָׁלֵם!');
-    await g.choose([{html:'❤️ סְלִיחָה'}]);
-    var hv=g.tag('❤ סְלִיחָה',48,57,'pink');hv.style.fontSize='calc(30px / var(--z,1))';g.sfx.chime();var pp=g.camera.toScreen(48,57);g.sparks(pp.x,pp.y,30);
+    await g.choose([{html:g.ic('heart')+' סְלִיחָה'}]);
+    var hv=g.tag(g.ic('heart')+' סְלִיחָה',48,57,'pink');hv.style.fontSize='calc(30px / var(--z,1))';g.sfx.chime();var pp=g.camera.toScreen(48,57);g.sparks(pp.x,pp.y,30);
     await g.say('הַגֶּשֶׁר שָׁלֵם! עוֹד שְׁאֵלָה: כְּשֶׁבָּאָה רוּחַ חֲזָקָה – מִי נִשְׁאָר לַעֲמֹד?');
-    await g.choose([{html:'🌾 הַקָּנֶה הַגָּמִישׁ – מִתְכּוֹפֵף וְחוֹזֵר לַעֲמֹד'},{html:'🌲 הָאֶרֶז הַקָּשֶׁה',ok:false,hint:'הָאֶרֶז חָזָק וְקָשֶׁה – וּכְשֶׁבָּאָה רוּחַ חֲזָקָה הוּא נִשְׁבָּר...'}]);
+    await g.choose([{html:g.ic('reed')+' הַקָּנֶה הַגָּמִישׁ – מִתְכּוֹפֵף וְחוֹזֵר לַעֲמֹד'},{html:g.ic('cedar')+' הָאֶרֶז הַקָּשֶׁה',ok:false,hint:'הָאֶרֶז חָזָק וְקָשֶׁה – וּכְשֶׁבָּאָה רוּחַ חֲזָקָה הוּא נִשְׁבָּר...'}]);
     g.hush();
     await new Promise(function(r){var v=g.scroll('<h2>קָנֶה אוֹ אֶרֶז?</h2><div class="body"><p>מָתַי הָיִיתִי גָּמִישׁ/ה וְוִתַּרְתִּי?</p>'+
       '<textarea maxlength="80" style="width:100%;height:80px;border-radius:10px;border:2px dashed #3d2f6b;background:rgba(255,255,255,.45);font:inherit;padding:.4em"></textarea>'+
@@ -60,7 +60,7 @@ City.start({
 });
 /* קרש: נופל למקומו ודופקים עליו פעמיים בפטיש */
 function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
-  var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם 🔨');p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
+  var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם '+g.ic('hammer'));p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
     if(hits===2){p.classList.add('nailed');p.onclick=null;setTimeout(r,250)}}})}
 var css=document.createElement('style');css.textContent='.plank{width:7.6%;min-height:3.4em;background:linear-gradient(#e7c08a,#c9965a);border:.15em solid #7a4f22;border-radius:.3em;color:#3d2410;'+
  'font-size:calc(12px / var(--z,1));line-height:1.15;padding:.3em;animation:pop2 .4s both;box-shadow:0 0 0 .25em rgba(255,220,90,.8)}.plank.nailed{box-shadow:none}';

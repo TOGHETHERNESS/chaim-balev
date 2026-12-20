@@ -14,18 +14,18 @@ City.start({
   declaration:'אֲנִי הַמְּפַקֵּד/ת שֶׁל הַלֵּב שֶׁלִּי, וְאַמְשִׁיךְ לְהוֹבִיל אוֹתוֹ לְטוֹב.',
   nitz:[76.5,10,2],
   game: async function(g){
-    await g.say('הָרְגָשׁוֹת עוֹמְדִים בְּשׁוּרוֹת וּמְחַכִּים לַמְּפַקֵּד/ת. אֲנִי אֶקְרָא בְּשֵׁם – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ הַנָּכוֹן, כְּדֵי שֶׁיִּתְיַצֵּב!','הַמִּסְדָּר מַתְחִיל! 🥁');
+    await g.say('הָרְגָשׁוֹת עוֹמְדִים בְּשׁוּרוֹת וּמְחַכִּים לַמְּפַקֵּד/ת. אֲנִי אֶקְרָא בְּשֵׁם – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ הַנָּכוֹן, כְּדֵי שֶׁיִּתְיַצֵּב!','הַמִּסְדָּר מַתְחִיל! '+g.ic('drum'));
     var order=g.shuffle(F);
     for(var i=0;i<order.length;i++){var f=order[i];
       await g.focus(f[0]<55?32:78,66,1.5);
       await new Promise(function(res){g.say('<b style="font-family:Oliver;font-size:1.3em;color:#e2357b">'+f[2]+', הִתְיַצֵּב!</b> <small>('+(i+1)+'/'+order.length+')</small>');
         var hs=F.filter(function(x){return !x.ok}).map(function(x){return g.hot(x[0],x[1],2.8,function(e,h){
           if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{g.sfx.soft();g.toast('זֶה '+x[2])}},true)})});
-      g.sfx.stamp();g.tag(f[2]+' ✋',f[0],f[1]+8,'pink');var p=g.camera.toScreen(f[0],f[1]);g.sparks(p.x,p.y,10);
+      g.sfx.stamp();g.tag(f[2]+' '+g.ic('hand'),f[0],f[1]+8,'pink');var p=g.camera.toScreen(f[0],f[1]);g.sparks(p.x,p.y,10);
     }
     g.toast('כָּל הָרְגָשׁוֹת מַצְדִּיעִים!');g.sfx.chime();
     await g.focus(56,30,1.5);
-    await g.say('וְעַכְשָׁיו – חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר מַצְדִּיעִים לָכֶם לְיַד דּוּכַן הַנְּאוּם. הִגִּיעַ הַזְּמַן לִתְעוּדָה!','לַתְּעוּדָה 🎖');
+    await g.say('וְעַכְשָׁיו – חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר מַצְדִּיעִים לָכֶם לְיַד דּוּכַן הַנְּאוּם. הִגִּיעַ הַזְּמַן לִתְעוּדָה!','לַתְּעוּדָה '+g.ic('medal'));
     g.hush();
     var st=g.store.get();
     await new Promise(function(r){var v=g.scroll('<h2>לִפְנֵי הַתְּעוּדָה</h2><div class="body">'+
@@ -40,7 +40,7 @@ City.start({
     await new Promise(function(r){var v=g.scroll('<h2>טֶקֶס הַדַּרְגּוֹת</h2><div class="body"><canvas class="ct" style="width:100%;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25)"></canvas>'+
       '<div style="display:flex;gap:10px;justify-content:center;margin-top:.6em;flex-wrap:wrap"><button class="stk rk"><img src="images/rank-gold.webp" style="width:56px;display:block;margin:auto">הַדַּרְגָּה</button>'+
       '<button class="stk sp"><span style="font-size:2em;color:#c0392b">◉</span><br>הַחוֹתֶמֶת</button></div></div>'+
-      '<div class="btns"><button class="go dl" style="display:none">⬇ הוֹרָדַת הַתְּעוּדָה</button><button class="go pink nx" style="display:none">לַחֲתִימָה</button></div>',{noclose:true});
+      '<div class="btns"><button class="go dl" style="display:none">'+g.ic('down')+' הוֹרָדַת הַתְּעוּדָה</button><button class="go pink nx" style="display:none">לַחֲתִימָה</button></div>',{noclose:true});
       var cv=v.querySelector('.ct');function rd(){return window.drawCertificate?window.drawCertificate(cv):Promise.resolve()}
       (function w(){window.drawCertificate?rd():setTimeout(w,100)})();
       function chk(){var s=g.store.get();if(s.rank&&s.stamp){v.querySelector('.dl').style.display='';v.querySelector('.nx').style.display=''}}

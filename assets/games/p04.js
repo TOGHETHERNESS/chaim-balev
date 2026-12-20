@@ -19,7 +19,7 @@ City.start({
     await g.say('מַשֶּׁהוּ הִרְגִּיז אֶתְכֶם? מוֹשְׁכִים בַּמָּנוֹף – וְהַגַּלְגַּל בּוֹחֵר תָּא. בְּכָל תָּא מִתְנַסִּים בְּדֶרֶךְ אַחֶרֶת לְהֵרָגַע. נְנַסֶּה לְפָחוֹת 3 תָּאִים!');
     var done=[],ring=g.el('div','hot ring');ring.style.width=ring.style.height='12em';ring.style.pointerEvents='none';ring.style.display='none';g.world.appendChild(ring);
     while(true){
-      var label=done.length<3?'מוֹשְׁכִים בַּמָּנוֹף! 🎡':'עוֹד סִבּוּב 🎡';
+      var label=done.length<3?'מוֹשְׁכִים בַּמָּנוֹף! '+g.ic('wheel'):'עוֹד סִבּוּב '+g.ic('wheel');
       var opts=[{html:label,v:'spin'}];if(done.length>=3)opts.push({html:'סִיַּמְתִּי לְהִתְנַסּוֹת',v:'end'});
       g.say(done.length?'נִסִּיתֶם '+done.length+' דְּרָכִים. '+(done.length<3?'עוֹד סִבּוּב?':'רוֹצִים לְהַמְשִׁיךְ אוֹ לְסַיֵּם?'):'הַמָּנוֹף בַּיָּדַיִם שֶׁלָּכֶם.');
       var o=await g.choose(opts);if(o.v==='end')break;
@@ -65,7 +65,7 @@ var ACT={
    var n=0,R,p=new Promise(function(q){R=q}),b=v.querySelector('.kid'),im=b.querySelector('img'),busy=0;b.onclick=function(){if(n>=5)return;if(busy){im.animate([{transform:'scale(1.04)'},{transform:'none'}],{duration:150});return}busy=1;n++;v.querySelector('.c').textContent=n;
      im.animate([{transform:'translateY(0) scale(1.08,.9)'},{transform:'translateY(-70px) scale(.95,1.06)',offset:.45},{transform:'translateY(-74px) rotate('+(n%2?-6:6)+'deg)',offset:.55},{transform:'translateY(0) scale(1.1,.88)',offset:.9},{transform:'none'}],{duration:460,easing:'ease-in-out'}).onfinish=function(){busy=0};
      g.sfx.note(330+n*60);if(n===5)setTimeout(function(){enable(v).then(R)},650)};return p},
- music:function(g){var v=panel(g,'בְּמוּזִיקָה','<p>נַגְּנוּ מַנְגִּינָה רְגוּעָה (8 תָּוִים) וְזַמְזְמוּ אִתָּהּ:</p><div class="keys" style="display:flex;gap:8px;direction:ltr;justify-content:center;margin:.6em 0"></div><p style="text-align:center">♪ <b class="c">0</b>/8</p>','זִמְזַמְתִּי');
+ music:function(g){var v=panel(g,'בְּמוּזִיקָה','<p>נַגְּנוּ מַנְגִּינָה רְגוּעָה (8 תָּוִים) וְזַמְזְמוּ אִתָּהּ:</p><div class="keys" style="display:flex;gap:8px;direction:ltr;justify-content:center;margin:.6em 0"></div><p style="text-align:center">'+g.ic('note')+' <b class="c">0</b>/8</p>','זִמְזַמְתִּי');
    var n=0,R,p=new Promise(function(q){R=q});[[262,'#e53935'],[294,'#fb8c00'],[330,'#f5c518'],[392,'#43a047'],[440,'#2f7fd6'],[523,'#8e5bd0']].forEach(function(k){var b=g.el('button','');b.style.cssText='width:44px;height:120px;border-radius:10px;background:'+k[1]+';box-shadow:0 4px 0 rgba(0,0,0,.25)';
      b.onclick=function(){g.sfx.note(k[0]);b.animate([{transform:'translateY(4px)'},{transform:'none'}],{duration:200});if(n<8){n++;v.querySelector('.c').textContent=n;if(n===8)enable(v).then(R)}};v.querySelector('.keys').appendChild(b)});return p},
  nature:function(g){var v=panel(g,'בַּטֶּבַע','<p>רוּחַ נְעִימָה נוֹשֶׁבֶת בַּגַּן. תִּפְסוּ 6 עֲלִים שֶׁעָפִים בָּרוּחַ:</p><div class="sk" style="position:relative;height:210px;border-radius:12px;overflow:hidden;background:url('+g.A('album/pano04.webp')+') 80% 30%/260% auto"></div>','הִסְתַּכַּלְתִּי');

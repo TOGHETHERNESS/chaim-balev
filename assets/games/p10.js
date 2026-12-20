@@ -16,7 +16,7 @@ City.start({
   nitz:[62,73,1.6],
   game: async function(g){
     CL.forEach(function(c){c.el=g.tag(c[2],c[0],c[1]);c.el.style.background='rgba(40,50,90,.75)';c.el.style.boxShadow='none';c.el.style.fontFamily='Tamlil'});
-    await g.say('עֲנָנִים שְׁחֹרִים שֶׁל מַחְשָׁבוֹת מַפְחִידוֹת מְכַסִּים אֶת הַשָּׁמַיִם. הַדְלִיקוּ אֶת הַפָּנָס וְהַחֲזִיקוּ אֶת הָאוֹר עַל כָּל עָנָן – עַד שֶׁהוּא מִתְבַּהֵר.','מַדְלִיקִים אֶת הַפָּנָס 🔦');
+    await g.say('עֲנָנִים שְׁחֹרִים שֶׁל מַחְשָׁבוֹת מַפְחִידוֹת מְכַסִּים אֶת הַשָּׁמַיִם. הַדְלִיקוּ אֶת הַפָּנָס וְהַחֲזִיקוּ אֶת הָאוֹר עַל כָּל עָנָן – עַד שֶׁהוּא מִתְבַּהֵר.','מַדְלִיקִים אֶת הַפָּנָס '+g.ic('flashlight'));
     g.hush();
     var narrow=innerWidth<innerHeight*1.2;
     function goNext(){var c=CL.filter(function(x){return !x.lit})[0];if(c&&narrow)g.focus(c[0],c[1]+6,1)}
@@ -46,7 +46,7 @@ City.start({
     g.hush();
     await new Promise(function(r){var v=g.scroll('<h2>הָאוֹר שֶׁלִּי</h2><div class="body"><p>מָה מַזְכִּיר לִי שֶׁה\' אִתִּי תָּמִיד?</p>'+
       '<textarea maxlength="80" style="width:100%;height:80px;border-radius:10px;border:2px dashed #3d2f6b;background:rgba(255,236,150,.35);font:inherit;padding:.4em" placeholder="לְמָשָׁל: כְּשֶׁאֲנִי אוֹמֵר/ת שְׁמַע יִשְׂרָאֵל"></textarea>'+
-      '<p class="en" style="text-align:left;color:#b8326b">I feel brave. I am not alone.</p></div><div class="btns"><button class="go" data-ok>✨ מֵאִיר!</button></div>',{noclose:true});
+      '<p class="en" style="text-align:left;color:#b8326b">I feel brave. I am not alone.</p></div><div class="btns"><button class="go" data-ok>'+g.ic('sparkle')+' מֵאִיר!</button></div>',{noclose:true});
       v.querySelector('[data-ok]').onclick=function(){var t=v.querySelector('textarea').value.trim();if(t.length<2){g.toast('כִּתְבוּ כַּמָּה מִלִּים');return}g.store.set(function(s){s.light=t});g.sfx.chime();v.close();r()}});
     g.finish();
   }

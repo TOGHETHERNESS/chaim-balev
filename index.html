@@ -133,7 +133,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <div class="top"><img class="shield" src="assets/album/logo-hands.webp" alt="זֶה בַּיָּדַיִם שֶׁלִּי"><div class="brand">חַיִּים בַּלֵּב<small>עִיר הַלֵּב</small></div><img class="shield" src="assets/album/logo-soldiers.webp" alt="חַיָּלֵי הָאוֹר"></div>
 <div class="cb-guide" id="guide"><img class="nz" src="img/firefly.png" alt=""><div class="cb-bubble" id="say" aria-live="polite"></div></div>
 <div class="white" id="white"></div>
-<button class="go" id="all">🔭 כָּל הָעִיר</button>
+<button class="go" id="all"><img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר</button>
 
 <div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב">
   <div class="por"><img src="assets/city/portrait.webp" alt="חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר"></div>
@@ -146,7 +146,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
   <div class="tabs"><button class="go sel" data-p="wallp">קִיר הַתְּעוּדוֹת</button><button class="go" data-p="bookp">אַלְבּוֹם הַמַּדְבֵּקוֹת</button><button class="go" data-p="certp">הַתְּעוּדָה שֶׁלִּי</button><button class="go" id="nm">שֵׁם הַמְּפַקֵּד/ת</button><button class="go pink" id="newp">שַׂחְקָן/ית חָדָשׁ</button></div>
   <div class="pane on" id="wallp"><div class="wall" id="wall"><img src="assets/album/wall.webp" alt="קִיר הַתְּעוּדוֹת"></div></div>
   <div class="pane" id="bookp"><div class="book" id="book"><img src="assets/city/book.webp" alt="אַלְבּוֹם הַמַּדְבֵּקוֹת"></div></div>
-  <div class="pane" id="certp"><div class="certw"><canvas id="cv"></canvas><div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="go" id="dl">⬇ הוֹרָדָה</button><button class="go pink" id="pr">🖨 הַדְפָּסָה</button></div></div></div>
+  <div class="pane" id="certp"><div class="certw"><canvas id="cv"></canvas><div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="go" id="dl"><img class="ic" src="assets/ic/down.webp" alt=""> הוֹרָדָה</button><button class="go pink" id="pr"><img class="ic" src="assets/ic/printer.webp" alt=""> הַדְפָּסָה</button></div></div></div>
 </div>
 
 <script src="assets/core/city.js"></script>
@@ -205,7 +205,7 @@ function renderCity(){
   });
   var t=next<0?SP[11]:SP[next];nz.style.left=(t[0]+2.5)+'%';nz.style.top=(t[1]-t[2]*2.2)+'%';
   var nm=s.name?'<b>'+esc(s.name)+'</b>, ':'';
-  if(next<0)say(nm+'כָּל 12 הַמְּקוֹמוֹת בְּעִיר הַלֵּב כְּבוּשִׁים! הָעִיר שֶׁלָּכֶם – וְהַלֵּב בַּיָּדַיִם שֶׁלָּכֶם. 💚<br><button class="go" id="gostart">לַתְּעוּדָה שֶׁלִּי</button>');
+  if(next<0)say(nm+'כָּל 12 הַמְּקוֹמוֹת בְּעִיר הַלֵּב כְּבוּשִׁים! הָעִיר שֶׁלָּכֶם – וְהַלֵּב בַּיָּדַיִם שֶׁלָּכֶם. <img class="ic" src="assets/ic/heart-green.webp" alt=""><br><button class="go" id="gostart">לַתְּעוּדָה שֶׁלִּי</button>');
   else if(!n)say('בָּרוּכִים הַבָּאִים לְעִיר הַלֵּב – הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם! 12 מְקוֹמוֹת מְכֻסִּים בַּעֲרָפֶל וּמְחַכִּים לַכִּבּוּשׁ. גִּרְרוּ כְּדֵי לְטַיֵּל, וְלַחֲצוּ עַל מָקוֹם כְּדֵי לְהִכָּנֵס.<br><button class="go" id="gostart">מַתְחִילִים בְּ'+NAMES[0]+' ←</button>');
   else say(nm+'כְּבַשְׁתֶּם '+n+' מִתּוֹךְ 12 – הָעֲרָפֶל מִתְפַּזֵּר! הַמָּקוֹם הַבָּא: <b>'+NAMES[next]+'</b>.<br><button class="go" id="gostart">אֶל '+NAMES[next]+' ←</button>');
   document.getElementById('gostart').onclick=function(){if(next<0)openHQ('certp');else enter(next)};
@@ -228,7 +228,7 @@ function openGate(){if(gate.classList.contains('open'))return;X.paper();setTimeo
   look(50,45,zmin*1.25);requestAnimationFrame(function(){requestAnimationFrame(function(){glide(50,45,zmin)})});
   setTimeout(function(){gate.remove();X.chime();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},3200)},1900)}
 document.getElementById('all').onclick=function(){X.tick();if(z>zmin+.02)glide(50,45,zmin);else{var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-2,1)}setTimeout(allLbl,60)};
-function allLbl(){var b=document.getElementById('all');b.textContent=z>zmin+.02?'🔭 כָּל הָעִיר':'🔍 לַמָּקוֹם הַבָּא'}
+function allLbl(){var b=document.getElementById('all');b.innerHTML=z>zmin+.02?'<img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר':'<img class="ic" src="assets/ic/magnifier.webp" alt=""> לַמָּקוֹם הַבָּא'}
 setInterval(allLbl,800);
 view.addEventListener('wheel',function(e){e.preventDefault();var o=z;z=Math.max(zmin,Math.min(1.6,z*(e.deltaY<0?1.1:.9)));var k=z/o;ox=e.clientX-(e.clientX-ox)*k;oy=e.clientY-(e.clientY-oy)*k;clamp();apply()},{passive:false});
 gate.onclick=openGate;gate.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate()}};
@@ -237,7 +237,7 @@ var hqv=document.getElementById('hqv'),FR=[[78,22.5],[61.5,22.5],[38,22.5],[21.5
 var BK=[[18,27],[29.2,25],[40.4,23.3],[19.4,45.7],[30.5,43.9],[41.8,41.9],[20.4,64.7],[31.8,62.8],[43.1,61],[57,20.8],[67.5,19.2],[78,17.9],[58.7,39.2],[69.4,37.5],[79.9,36.2],[60.3,58.1],[71,56.4],[81.7,55.1]];
 var bpage=0;
 function openHQ(tab){X.paper();hqv.classList.add('on');var s=S.get();
-  document.getElementById('stats').innerHTML='<span class="stk">🏰 נִכְבְּשׁוּ: '+Object.keys(s.done||{}).length+'/12</span><span class="stk">✨ נִיצוֹצִי נִמְצְאָה: '+Object.keys(s.nitz||{}).length+'/12</span><span class="stk">⭐ מַדְבֵּקוֹת: '+Object.keys(s.stk||{}).length+'/82</span>';
+  document.getElementById('stats').innerHTML='<span class="stk"><img class="ic" src="assets/ic/tower.webp" alt=""> נִכְבְּשׁוּ: '+Object.keys(s.done||{}).length+'/12</span><span class="stk"><img class="ic" src="assets/ic/sparkle.webp" alt=""> נִיצוֹצִי נִמְצְאָה: '+Object.keys(s.nitz||{}).length+'/12</span><span class="stk"><img class="ic" src="assets/ic/star.webp" alt=""> מַדְבֵּקוֹת: '+Object.keys(s.stk||{}).length+'/82</span>';
   var wall=document.getElementById('wall');wall.querySelectorAll('.frame').forEach(function(e){e.remove()});
   FR.forEach(function(f,i){var d=(s.done||{})[i+1],a=document.createElement('a');a.className='frame'+(d?' done':'');a.href=pg(i);a.style.left=f[0]+'%';a.style.top=f[1]+'%';
     var sig=d&&typeof d.sig==='string'&&d.sig.indexOf('data:image/png')===0;

@@ -306,3 +306,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-size:max(16
 @keyframes swirl{from{opacity:1;transform:rotate(var(--a)) translateX(0)}to{opacity:0;transform:rotate(calc(var(--a) + 200deg)) translateX(22vmin)}}
 .hfx-pulse{inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,236,170,.55),transparent 70%);animation:peek 1.2s ease both}
 @media (prefers-reduced-motion:reduce){.cb-hand,.cb-hand .hb,.hfx{animation:none!important}.hfx{display:none}}
+
+/* אייקונים מצוירים בשפת האלבום */
+.ic{display:inline-block;height:1.35em;width:auto;vertical-align:-.32em;margin:0 .08em}
+.go .ic,.cb-toast .ic{height:1.5em;vertical-align:-.4em}
+.stamp .ic{height:1.6em;margin-top:.1em}
+.ic.big{height:2.6em;vertical-align:middle}

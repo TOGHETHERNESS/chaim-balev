@@ -56,6 +56,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random(
 function sparks(x,y,n){for(var i=0;i<(n||14);i++){var s=el('i','spark');s.style.left=x+'px';s.style.top=y+'px';
   var a=Math.random()*6.28,r=40+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');
   document.body.appendChild(s);setTimeout(s.remove.bind(s),1400)}}
+function ic(n){var f=n.indexOf('feel:')==0?'feel/'+n.slice(5):'ic/'+n;return '<img class="ic" src="'+A(f+'.webp')+'" alt="">'}
 function toast(t){var e=el('div','cb-toast',t);document.body.appendChild(e);setTimeout(e.remove.bind(e),1700)}
 function speak(text,lang){try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
@@ -201,6 +202,7 @@ function start(cfg){
     n:n,world:world,camera:camera,A:A,el:el,wait:wait,shuffle:shuffle,sfx:Sfx,sparks:sparks,toast:toast,speak:speak,store:Store,scroll:openScroll,
     focus:function(x,y,z,i){return camera.focus(x,y,z,i)},
     /* ניצוצי מדברת. אם ניתן כפתור – מחכה ללחיצה */
+    ic:ic,
     say:function(html,btn){guide.classList.remove('off');bubble.innerHTML=html;lastSay=html;Sfx.tick();
       if(!btn)return Promise.resolve();
       return new Promise(function(r){var b=el('button','go',btn);bubble.appendChild(b);b.onclick=function(){Sfx.ok();r()}})},
@@ -242,7 +244,7 @@ function start(cfg){
         if(inked<40){api.toast('חִתְמוּ בָּאֶצְבַּע');return}
         var sm=document.createElement('canvas'),sw=Math.min(240,cv.width);sm.width=sw;sm.height=Math.max(1,Math.round(cv.height*sw/cv.width));sm.getContext('2d').drawImage(cv,0,0,sm.width,sm.height);var sig=sm.toDataURL('image/png');
         Store.set(function(s){s.done=s.done||{};s.done[n]={sig:sig,t:Date.now()}});
-        Sfx.stamp();var stp=el('div','stamp','נִכְבַּשׁ!<br>✦');v.querySelector('.scroll').appendChild(stp);
+        Sfx.stamp();var stp=el('div','stamp','נִכְבַּשׁ!<br>'+ic('seal'));v.querySelector('.scroll').appendChild(stp);
         /* מדבקות האלבום של המקום + מסגרת "סיימתי שבוע" */
         var got=STK[n-1].concat([70+n]);Store.set(function(s){s.stk=s.stk||{};got.forEach(function(k){s.stk[k]=1})});
         var earn=el('div','earn','<p>הִרְוַחְתֶּם מַדְבֵּקוֹת לָאַלְבּוֹם! ('+got.length+')</p><div class="row"></div>');
@@ -264,10 +266,10 @@ function start(cfg){
   document.body.appendChild(intro);
   intro.querySelector('button').onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
     setTimeout(function(){intro.remove();
-      if(innerWidth/innerHeight<cfg.ratio*.8){var h=el('div','cb-drag','👆<br>גִּרְרוּ כְּדֵי לְהִסְתַּכֵּל מִסָּבִיב');document.body.appendChild(h);setTimeout(h.remove.bind(h),7400)}
+      if(innerWidth/innerHeight<cfg.ratio*.8){var h=el('div','cb-drag',ic('point')+'<br>גִּרְרוּ כְּדֵי לְהִסְתַּכֵּל מִסָּבִיב');document.body.appendChild(h);setTimeout(h.remove.bind(h),7400)}
       cfg.game(api)},400)};
   return api;
 }
 
-window.City={start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
+window.City={ic:ic,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
 })();

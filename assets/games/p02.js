@@ -32,7 +32,7 @@ City.start({
       var others=g.shuffle(F.filter(function(x){return x!==f})).slice(0,2);
       await g.choose(g.shuffle([f].concat(others)).map(function(x){return {html:x[1],ok:x===f,hint:'הִסְתַּכְּלוּ שׁוּב עַל הַפָּנִים שֶׁלּוֹ... מָה הֵן מְסַפְּרוֹת?'}}));
       bub.remove();w.classList.remove('wait');
-      var t=g.tag(f[1]+(f[4]===1?' ♥':''),47,EY+(wide?11:4),f[4]===1?'pink':'');
+      var t=g.tag(f[1]+(f[4]===1?' '+g.ic('heart'):''),47,EY+(wide?11:4),f[4]===1?'pink':'');
       var p=g.camera.toScreen(47,EY-6);g.sparks(p.x,p.y,14);g.sfx.chime();
       g.say('<b>'+f[1]+'</b> קִבֵּל שֵׁם – וְנִכְנַס לָעִיר!');
       await g.wait(900);t.remove();w.classList.add('hop');
