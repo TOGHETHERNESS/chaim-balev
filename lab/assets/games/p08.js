@@ -1,0 +1,75 @@
+/* כפולה 8 · המסעדה – בלשי המסעדה (12 חידות הסקה) ופתיחת הסיר: לא שומרים בבטן */
+(function(){
+/* [שאלה, כוכבים, סוג: 'tap' = מקישים על התשובה בתמונה [x,y,r], או אפשרויות, הסבר] */
+var Q=[
+ ['מִי אָכַל מַשֶּׁהוּ חָרִיף מִדַּי?',1,{tap:[21.5,55,4]},'הָאָח הַקָּטָן – פָּנָיו אֲדֻמּוֹת וְיוֹצֵא לוֹ קִיטוֹר מֵהָאָזְנַיִם!'],
+ ['מִי בַּשֻּׁלְחָן עוֹד לֹא נָגַע בָּאֹכֶל?',1,{tap:[52,51,4.2]},'נוֹעָה – שְׁתֵּי חֲתִיכוֹת שְׁלֵמוֹת בַּצַּלַּחַת שֶׁלָּהּ.'],
+ ['מָה הַשָּׁעָה? וְאֵיךְ יוֹדְעִים שֶׁזֶּה עֶרֶב?',2,{opts:['שֶׁבַע בָּעֶרֶב – בַּחַלּוֹן יָרֵחַ וְכוֹכָבִים','שֶׁבַע בַּבֹּקֶר – כֻּלָּם אוֹכְלִים','שְׁתֵּים עֶשְׂרֵה בַּצָּהֳרַיִם']},'שֶׁבַע בָּעֶרֶב: הַשָּׁעוֹן עַל 7, וּבַחַלּוֹן יָרֵחַ וְכוֹכָבִים.',[22,23]],
+ ['לָמָּה נוֹעָה לֹא אוֹכֶלֶת?',2,{opts:['הִיא לְחוּצָה מֵהַהַרְצָאָה שֶׁל מָחָר','הִיא לֹא אוֹהֶבֶת פִּיצָה','הִיא כְּבָר אָכְלָה']},'בּוּעַת הַמַּחְשָׁבָה מְגַלָּה: הִיא דּוֹאֶגֶת מֵהַהַרְצָאָה מוּל הַכִּתָּה.',[52,42]],
+ ['לְאֵיזֶה שֻׁלְחָן הוֹלֵךְ הַמֶּלְצַר עִם הָעוּגָה?',3,{tap:[23.5,68,3]},'שֻׁלְחָן 12 – יֵשׁ שָׁם שֶׁלֶט, וּבָלוֹנִים עַל הַכִּסֵּא שֶׁל סַבָּא.'],
+ ['בֶּן כַּמָּה סַבָּא? (רֶמֶז: הַנֵּרוֹת)',3,{opts:['70 – כָּל נֵר הוּא 10 שָׁנִים','7','17']},'7 נֵרוֹת × 10 = 70!',[33,35]],
+ ['מִי בַּמִּשְׁפָּחָה לֹא יָכוֹל לֶאֱכֹל גְּלוּטֵן (קֶמַח)?',3,{tap:[12,45,4.5]},'אַבָּא – הוּא מַרְחִיק אֶת סַל הַלֶּחֶם, וְאֵין לוֹ פִּיצָה.'],
+ ['אֵיזוֹ מָנָה מַתְאִימָה לְאַבָּא: שַׁקְשׁוּקָה אוֹ פַּסְטָה?',3,{opts:['שַׁקְשׁוּקָה','פַּסְטָה']},'שַׁקְשׁוּקָה – בְּפַסְטָה יֵשׁ קֶמַח.',[12,50]],
+ ['הַכִּסֵּא לְיַד סַבָּא רֵיק. מִי יָשַׁב עָלָיו קֹדֶם?',3,{tap:[68,48,4.5]},'אִמָּא! הַתִּיק הָאָדֹם בְּצֶבַע הַשִּׂמְלָה שֶׁלָּהּ – הִיא עָבְרָה לְיַד נוֹעָה כְּדֵי לַעֲזֹר לָהּ.'],
+ ['מִי גָּנַב חֲתִיכַת פִּיצָה מֵהַמַּגָּשׁ?',3,{tap:[33,81,3.6]},'חֲתוּל הַמִּסְעָדָה – יֵשׁ לוֹ רֹטֶב עַל הַשָּׂפָם!'],
+ ['לְמִי שַׁיָּכִים הַמִּשְׁקָפַיִם שֶׁעַל הַשֻּׁלְחָן?',3,{tap:[40,48,4]},'לְסַבָּא – הוּא מְקָרֵב אֶת הַתַּפְרִיט עַד הָאַף.'],
+ ['מָה כִּמְעַט קָרָה לַתַּבְשִׁיל בַּסִּיר הַסָּגוּר?',3,{opts:['כִּמְעַט נִשְׂרַף – צָרִיךְ לִפְתֹּחַ וּלְעַרְבֵּב','הוּא הִתְקָרֵר','הוּא נִשְׁפַּךְ']},'גַּם רֶגֶשׁ שֶׁסּוֹגְרִים בִּפְנִים "רוֹתֵחַ" – צָרִיךְ לִפְתֹּחַ וּלְשַׁתֵּף.',[89,40]]];
+City.start({
+  n:8, place:'הַמִּסְעָדָה', title:'מִסְעֶדֶת הַלֵּב: לֹא שׁוֹמְרִים בַּבֶּטֶן!', pano:'pano08', ratio:2600/1585, start:[50,50,1],
+  hand:{img:'hand08',w:'30vw',maxw:'280px',side:'left',off:'0'},
+  mine:'לִפְתֹּחַ אֶת הַסִּיר – וּלְשַׁתֵּף.',
+  intro:'אַתֶּם עוֹזְרֵי הַטַּבָּח! מֵהַמִּטְבָּח רוֹאִים מִשְׁפָּחָה שֶׁחוֹגֶגֶת לְסַבָּא יוֹם הוּלֶדֶת. כְּשֶׁמְּבַשְּׁלִים בְּסִיר סָגוּר צָרִיךְ לִפְתֹּחַ אֶת הַמִּכְסֶה, אַחֶרֶת הַתַּבְשִׁיל נִשְׂרָף. כָּךְ גַּם רֶגֶשׁ שֶׁשּׁוֹמְרִים בַּבֶּטֶן.',
+  why:['לָמָּה מִסְעָדָה?','כְּשֶׁמְּבַשְּׁלִים תַּבְשִׁיל בְּסִיר סָגוּר, צָרִיךְ לִפְתֹּחַ אֶת הַמִּכְסֶה וּלְעַרְבֵּב, אַחֶרֶת הוּא נִשְׂרָף. כָּךְ גַּם רֶגֶשׁ שֶׁשּׁוֹמְרִים בַּבֶּטֶן: הוּא מַכְבִּיד. כְּשֶׁמְּשַׁתְּפִים מִישֶׁהוּ, נַעֲשֶׂה קַל יוֹתֵר.'],
+  quote:['דְּאָגָה בְלֶב אִישׁ יַשְׁחֶנָּה, וְדָבָר טוֹב יְשַׂמְּחֶנָּה','סֵפֶר מִשְׁלֵי · וַחֲזַ"ל: "יְשִׂיחֶנָּה לַאֲחֵרִים"'],
+  ours:'כְּשֶׁיֵּשׁ דְּאָגָה בַּלֵּב, כְּדַאי לְסַפֵּר עָלֶיהָ לְמִישֶׁהוּ, וּמִלָּה טוֹבָה תְּשַׂמֵּחַ אוֹתָנוּ.',
+  english:[['I feel worried.','אֲנִי מַרְגִּישׁ/ה דְּאָגָה.'],['Tell someone.','סַפְּרוּ לְמִישֶׁהוּ.']],
+  declaration:'כְּשֶׁיִּהְיֶה לִי קָשֶׁה בַּלֵּב, לֹא אֶשְׁמֹר בַּבֶּטֶן – אֲסַפֵּר לְמִישֶׁהוּ.',
+  nitz:[84,23,2],
+  game: async function(g){
+    await g.say('סַבָּא: "נוֹעָה, לָמָּה אַתְּ לֹא אוֹכֶלֶת?" 🤔 הִסְתַּכְּלוּ הֵיטֵב בַּתְּמוּנָה – כָּל הַתְּשׁוּבוֹת מִסְתַּתְּרוֹת בָּהּ. 12 חִידוֹת לַבַּלָּשִׁים!','בּוֹאוּ נִבְלֹשׁ');
+    var stars=0;
+    for(var i=0;i<Q.length;i++){var q=Q[i],st='⭐'.repeat(q[1]);
+      if(q[2].tap){await g.focus(50,50,1);
+        await new Promise(function(res){g.say('<b>חִידָה '+(i+1)+'/12</b> '+st+'<br>'+q[0]+' <small>(הַקִּישׁוּ בַּתְּמוּנָה)</small>');
+          var t=q[2].tap,miss=0,cover=g.el('div','');cover.style.cssText='position:absolute;inset:0';g.world.appendChild(cover);
+          cover.onclick=function(e){var w=g.camera.toWorld(e.clientX,e.clientY);if(Math.hypot(w.x-t[0],(w.y-t[1])*.62)<t[2]){cover.remove();res()}else{g.sfx.soft();miss++;
+            if(miss===2){var h=g.hot(t[0],t[1],t[2],null,true);h.style.pointerEvents='none';setTimeout(function(){h.remove()},2500)}}}});
+        var p=g.camera.toScreen(q[2].tap[0],q[2].tap[1]);g.sparks(p.x,p.y,12);
+      } else {await g.focus(q[4][0],q[4][1],1.6);
+        g.say('<b>חִידָה '+(i+1)+'/12</b> '+st+'<br>'+q[0]);
+        await g.choose(g.shuffle(q[2].opts.map(function(o,k){return {html:o,ok:k===0,hint:'הִסְתַּכְּלוּ שׁוּב בַּתְּמוּנָה...'}})));}
+      g.sfx.chime();stars+=q[1];
+      await g.say('✔ '+q[3],i<Q.length-1?'לַחִידָה הַבָּאָה':'סִיַּמְנוּ!');
+    }
+    g.store.set(function(s){s.detective=stars});
+    /* הסיר */
+    await g.focus(89,42,1.8);
+    await g.say('הַסִּיר רוֹתֵחַ וְעָשָׁן שָׁחֹר יוֹצֵא מִתַּחַת לַמִּכְסֶה! מָה עוֹשִׂים? פּוֹתְחִים וּמְעַרְבְּבִים – כְּמוֹ שֶׁמְּשַׁתְּפִים רֶגֶשׁ.','פּוֹתְחִים אֶת הַסִּיר');
+    g.hush();await pot(g);
+    await g.focus(57,50,1.7);
+    var nb=g.bubble('אִמָּא, אֲנִי קְצָת לְחוּצָה מֵהַהַרְצָאָה.',52,36);
+    await g.say('נוֹעָה פָּתְחָה אֶת "הַסִּיר" שֶׁלָּהּ וְשִׁתְּפָה. אִמָּא: "טוֹב שֶׁסִּפַּרְתְּ! בּוֹאִי נִתְאַמֵּן – אֲנִי אֶהְיֶה הַקָּהָל!"','וְאֵיךְ נוֹעָה עַכְשָׁיו?');nb.remove();
+    g.bubble('עַכְשָׁיו קַל לִי יוֹתֵר! 😊',52,36);g.tag('אַחֲרֵי',52,58,'pink');g.sfx.sticker();
+    await g.say('<span class="en">I feel worried. Tell someone.</span> – לֹא שׁוֹמְרִים בַּבֶּטֶן!','לַחֲתִימָה');
+    g.finish();
+  }
+});
+/* הסיר: מסובבים את המכסה (גרירה במעגל) – והאדים הופכים לשורות כתיבה */
+function pot(g){return new Promise(function(done){
+  var v=g.scroll('<h2>הַסִּיר שֶׁלִּי</h2><div class="body"><p>עַרְבְּבוּ בְּתְנוּעָה סִבּוּבִית עַל הַסִּיר כְּדֵי לְשַׁחְרֵר אֶת הָאֵדִים:</p>'+
+    '<div class="pt" style="position:relative;height:200px;touch-action:none;display:grid;place-items:center"><img src="'+g.A('album/hand08b.webp')+'" style="height:190px;pointer-events:none;transition:transform .1s">'+
+    '<div class="stm" style="position:absolute;top:0;left:0;right:0;text-align:center;font-size:2em;opacity:0;transition:opacity .4s">♨ ♨ ♨</div></div>'+
+    '<div class="wr" style="display:none"><p>לְמִי אֲנִי יָכוֹל/ה לְסַפֵּר כְּשֶׁקָּשֶׁה לִי? כִּתְבוּ עַל הָאֵדִים:</p>'+
+    [1,2,3].map(function(i){return '<input maxlength="30" style="display:block;width:'+(100-i*12)+'%;margin:.3em auto;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45);font:inherit;text-align:center;border-radius:20px">'}).join('')+
+    '<div class="btns"><button class="go" data-ok>אֲנִי שִׁתַּפְתִּי!</button></div></div></div>',{noclose:true});
+  var pt=v.querySelector('.pt'),img=pt.querySelector('img'),ang=0,last=null,turn=0;
+  pt.onpointerdown=function(e){pt.setPointerCapture(e.pointerId);last=null};
+  pt.onpointermove=function(e){if(e.buttons===0&&e.pointerType==='mouse')return;var r=pt.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);
+    if(last!=null){var d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;turn+=Math.abs(d);ang+=d*57.3;img.style.transform='rotate('+ang+'deg)';
+      v.querySelector('.stm').style.opacity=Math.min(1,turn/12);if(Math.random()<.08)g.sfx.tick();
+      if(turn>12&&!pt.dataset.ok){pt.dataset.ok=1;g.sfx.chime();v.querySelector('.wr').style.display='block'}}last=a};
+  pt.onpointerup=function(){last=null};
+  v.querySelector('[data-ok]').onclick=function(){var vals=[].map.call(v.querySelectorAll('input'),function(i){return i.value.trim()}).filter(Boolean);
+    if(!vals.length){g.toast('כִּתְבוּ לְפָחוֹת שֵׁם אֶחָד');return}g.store.set(function(s){s.share=vals});g.sfx.sticker();g.toast('אֲנִי שִׁתַּפְתִּי! ✓');v.close();done()};
+})}
+})();

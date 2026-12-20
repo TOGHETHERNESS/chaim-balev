@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#2f7d5c">
+<title>חיים בלב · בית המשפט</title>
+<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="assets/core/city.css">
+<script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<style>
+.lens{position:fixed;width:min(46vw,210px);aspect-ratio:1;border-radius:50%;border:10px solid #6b3f1d;box-shadow:0 0 0 3px #3a210d,0 10px 24px rgba(0,0,0,.4),inset 0 0 30px rgba(255,255,255,.5);
+  transform:translate(-50%,-50%);pointer-events:none;background-repeat:no-repeat;z-index:27}
+.lens::after{content:"";position:absolute;width:22px;height:90px;background:linear-gradient(90deg,#5a3214,#8a5426,#5a3214);border-radius:10px;
+  left:50%;top:100%;transform:translate(-50%,4px) rotate(-35deg);transform-origin:50% 0}
+.truth{position:absolute;transform:translate(-50%,-50%);width:19%;aspect-ratio:640/457;border-radius:.8em;background:#fff;box-shadow:0 0 0 .4em #fff,0 .5em 1em rgba(0,0,0,.35);
+  display:grid;place-items:center;overflow:hidden;font-size:1em}
+.truth img{width:100%;height:100%;object-fit:cover}
+.truth .emo{font-size:7em}
+.case-n{position:absolute;transform:translate(-50%,-50%);width:2em;height:2em;border-radius:50%;background:var(--green);color:#fff;font-family:Oliver;font-size:calc(22px / var(--z,1));
+  display:grid;place-items:center;box-shadow:0 0 0 .2em #fff}
+</style></head><body>
+<script src="assets/core/city.js"></script>
+<script>
+City.start({
+  n:5, place:'בֵּית הַמִּשְׁפָּט', title:'בֵּית הַמִּשְׁפָּט שֶׁל הַלֵּב', pano:'pano05', ratio:2600/1325, start:[50,45,1],
+  hand:{img:'hand05',w:'100vw',maxw:'1100px',side:'right'},
+  mine:'לָדוּן לְכַף זְכוּת.',
+  intro:'אַתֶּם הַשּׁוֹפְטִים! שְׁלוֹשָׁה תִּיקִים מְחַכִּים לְפִסְקֵי דִּין. לִפְעָמִים נִדְמֶה שֶׁמִּישֶׁהוּ פָּגַע בְּכַוָּנָה, אֲבָל כְּשֶׁרוֹאִים אֶת כָּל הַתְּמוּנָה מִתְבָּרֵר שֶׁקָּרָה מַשֶּׁהוּ אַחֵר לְגַמְרֵי.',
+  why:['לָמָּה בֵּית מִשְׁפָּט?','כִּי שׁוֹפֵט טוֹב לֹא מַחְלִיט לִפְנֵי שֶׁהוּא בּוֹדֵק אֶת כָּל הָרְאָיוֹת (הַסִּימָנִים). כָּךְ גַּם אֲנַחְנוּ: לִפְנֵי שֶׁכּוֹעֲסִים, מְחַפְּשִׂים מָה עוֹד לֹא רָאִינוּ. וְאִם פּוֹגְעִים בִּי שׁוּב וָשׁוּב – לֹא שׁוֹתְקִים, מְסַפְּרִים לִמְבֻגָּר.'],
+  quote:['וֶהֱוֵי דָן אֶת כָּל הָאָדָם לְכַף זְכוּת','מַסֶּכֶת אָבוֹת'],
+  ours:'כְּדַאי לִשְׁפֹּט כָּל אָדָם לְטוֹבָה – אוּלַי יֵשׁ סִבָּה שֶׁלֹּא יָדַעְנוּ.',
+  english:[['Maybe it was a mistake.','אוּלַי זֶה הָיָה בְּטָעוּת.'],['It\'s OK.','זֶה בְּסֵדֶר.']],
+  declaration:'אֲנִי לֹא אֶשְׁפֹּט מַהֵר. אֶבְדֹּק מָה קָרָה בֶּאֱמֶת, וְאָדוּן כָּל אֶחָד לְכַף זְכוּת.',
+  nitz:[66.6,13.5,2.4],
+  game: async function(g){
+    var cases=[
+      {n:1,at:[24,45],who:[28,36],bubble:'הִיא הִתְעַלְּמָה מִמֶּנִּי!',clue:[19.5,34],truth:'סְלִיחָה, לֹא שָׁמַעְתִּי!',img:34,tp:[11,52]},
+      {n:2,at:[41,28],who:[44,17],bubble:'הוּא דָּחַף אוֹתִי!',clue:[38,43],truth:'אוּפְּס, הֶחְלַקְתִּי! סְלִיחָה!',img:33,tp:[33,46]},
+      {n:3,at:[65,47],who:[69,30],bubble:'הוּא צוֹחֵק עָלַי!',clue:[76,40],truth:'תִּרְאֶה אֵיזֶה יֹפִי! – וָאוּ!',img:32,tp:[80,42]}
+    ];
+    cases.forEach(function(c){g.put('<div class="case-n">'+c.n+'</div>',c.at[0],c.at[1]+20)});
+    await g.say('שְׁלוֹשָׁה תִּיקִים עַל הַשֻּׁלְחָן. כָּל אֶחָד בָּא לְהִתְלוֹנֵן. בּוֹאוּ נִשְׁמַע אוֹתָם, תִּיק אַחֲרֵי תִּיק.','לְתִיק 1');
+    for(var i=0;i<cases.length;i++){var c=cases[i];
+      await g.focus(c.at[0],c.at[1],1.7);
+      var b=g.bubble(c.bubble,c.who[0],c.who[1]);
+      await g.say('תִּיק '+c.n+': "'+c.bubble+'" מָה פְּסַק הַדִּין, כְּבוֹד הַשּׁוֹפֵט/ת?');
+      await g.choose([{html:'🔨 אָשֵׁם!',ok:false,hint:'רֶגַע... שׁוֹפֵט טוֹב לֹא מַחְלִיט לִפְנֵי שֶׁהוּא בּוֹדֵק אֶת כָּל הָרְאָיוֹת. אוּלַי יֵשׁ פֹּה מַשֶּׁהוּ שֶׁלֹּא רָאִינוּ?'},
+                      {html:'🔍 קֹדֶם בּוֹדְקִים רְאָיוֹת'}]);
+      await g.say('קַחוּ אֶת זְכוּכִית הַמַּגְדֶּלֶת וְחַפְּשׂוּ בַּתְּמוּנָה: מָה עוֹד קָרָה כָּאן?');
+      await magnify(g,c);
+      g.sfx.chime();g.focus((c.tp[0]+c.at[0])/2,c.at[1],1.5);
+      var t=g.el('div','truth');t.innerHTML='<img src="assets/stickers/s'+c.img+'.webp" alt="מַדְבֵּקָה '+c.img+'">';
+      t.style.left=c.tp[0]+'%';t.style.top=c.tp[1]+'%';t.classList.add('peel');g.world.appendChild(t);g.sfx.sticker();
+      var tb={remove:function(){}};
+      b.style.opacity=.35;
+      await g.say('נִמְצְאָה רְאָיָה! "'+c.truth+'" עַכְשָׁיו מָה פְּסַק הַדִּין?');
+      await g.choose([{html:'⚖️ לְכַף זְכוּת!'},{html:'🔨 אָשֵׁם!',ok:false,hint:'הִסְתַּכְּלוּ שׁוּב עַל הָרְאָיָה... זֶה קָרָה בְּכַוָּנָה?'}]);
+      g.sfx.thud();setTimeout(g.sfx.thud,180);
+      g.tag('לְכַף זְכוּת ✓',c.at[0],c.at[1]+12);
+      var p=g.camera.toScreen(c.at[0],c.at[1]);g.sparks(p.x,p.y,18);
+      await g.wait(900);tb.remove();
+    }
+    await g.focus(50,45,1);
+    await g.say('כָּל הַכָּבוֹד, כְּבוֹד הַשּׁוֹפֵט/ת! בְּכָל שְׁלוֹשֶׁת הַתִּיקִים קָרָה מַשֶּׁהוּ אַחֵר מִמָּה שֶׁנִּדְמָה. <span class="en">Maybe it was a mistake.</span>','לַחֲתִימָה');
+    g.finish();
+  }
+});
+
+/* זכוכית מגדלת אמיתית: מגדילה את הציור שמתחתיה, ומגלה את הרמז כשעוברים עליו */
+function magnify(g,c){return new Promise(function(done){
+  var layer=g.el('div','tool-layer');layer.setAttribute('data-nodrag','');var lens=g.el('div','lens');document.body.appendChild(layer);document.body.appendChild(lens);
+  var bg=g.A('album/pano05.webp'),found=false,hold=0,t0=Date.now();
+  var cp=g.camera.toScreen(c.at[0],c.at[1]);move(cp.x,cp.y);
+  function move(x,y){lens.style.left=x+'px';lens.style.top=y+'px';var s=g.camera.size(),k=2.1,L=lens.offsetWidth;
+    var w=g.camera.toWorld(x,y);lens.style.backgroundImage='url('+bg+')';lens.style.backgroundSize=(s.bw*s.z*k)+'px '+(s.bh*s.z*k)+'px';
+    lens.style.backgroundPosition=(L/2-s.bw*s.z*k*w.x/100)+'px '+(L/2-s.bh*s.z*k*w.y/100)+'px';
+    var d=Math.hypot((w.x-c.clue[0]),(w.y-c.clue[1])*0.55);
+    if(d<5.5){hold++;if(hold%6===0)g.sfx.tick();if(hold>22&&!found){found=true;fin()}}else hold=Math.max(0,hold-2);
+    if(!found&&Date.now()-t0>9000&&d>8)lens.style.boxShadow='0 0 0 3px #3a210d,0 0 30px 10px rgba(255,214,90,.9)'}
+  layer.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
+  layer.addEventListener('pointerdown',function(e){move(e.clientX,e.clientY)});
+  /* רמז אחרי 9 שניות: ניצוצי מצביעה */
+  var hint=setTimeout(function(){if(!found)g.say('רֶמֶז: חַפְּשׂוּ קָרוֹב לַדְּמוּיוֹת... אוּלַי לְיַד הָרֹאשׁ, הָרַגְלַיִם אוֹ מֵאֲחוֹרָה?')},9000);
+  function fin(){clearTimeout(hint);var p=g.camera.toScreen(c.clue[0],c.clue[1]);g.sparks(p.x,p.y,20);
+    setTimeout(function(){layer.remove();lens.remove();done()},350)}
+})}
+</script>
+</body></html>

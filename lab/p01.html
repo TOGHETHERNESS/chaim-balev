@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#2f7d5c">
+<title>חיים בלב · מגדל התצפית</title>
+<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="assets/core/city.css">
+<script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<style>
+.binoc{position:fixed;inset:0;z-index:14;touch-action:none;cursor:none;background:rgba(18,38,48,.74);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.eye{position:fixed;z-index:14;border-radius:50%;border:7px solid #23262b;box-shadow:inset 0 0 26px rgba(0,0,0,.55);pointer-events:none;transform:translate(-50%,-50%)}
+.eye::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 8px 8px 0 rgba(255,255,255,.12)}
+.peek{position:fixed;z-index:14;transform:translate(-50%,0);font-family:Oliver;color:#fff;font-size:clamp(18px,4.6vw,26px);text-shadow:0 2px 6px #000;pointer-events:none;white-space:nowrap}
+.dwell{position:fixed;z-index:14;transform:translate(-50%,-50%);pointer-events:none}
+.place-n{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:var(--green);margin-inline-start:.3em;font-size:.8em}
+.avatar{width:clamp(110px,30vw,150px);border-radius:14px;overflow:hidden;padding:0}
+.avatar img{width:100%;display:block}
+.avatar span{display:block;padding:.3em}
+</style></head><body>
+<script src="assets/core/city.js"></script>
+<script>
+var PL=[[1,'מִגְדַּל הַתַּצְפִּית',26,17],[2,'שַׁעַר הָעִיר',50.5,15],[3,'תַּחֲנַת הָאוֹטוֹבּוּס',39.5,22],[4,'הַגַּלְגַּל הָעֲנָק',66,13],[5,'בֵּית הַמִּשְׁפָּט',83,24],
+ [6,'גַּן הַסַּבְלָנוּת',68,32],[7,'שׁוּק הָעִיר',77.5,52],[8,'הַמִּסְעָדָה',61,57],[9,'תַּחֲנַת הַשִּׁדּוּר',18.5,37],[10,'הַמִּגְדַּלּוֹר',28.5,60],[11,'גֶּשֶׁר הַסְּלִיחָה',42,63],[12,'כִּכַּר הַמִּסְדָּר',52.5,37]];
+City.start({
+  n:1, place:'מִגְדַּל הַתַּצְפִּית', title:'בְּרוּכִים הַבָּאִים לְעִיר הַלֵּב!', pano:'pano01', ratio:2600/1438, start:[50,40,1],
+  hand:{img:'hand01',w:'100vw',maxw:'1200px'},
+  mine:'לְהִסְתַּכֵּל עַל הַלֵּב שֶׁלִּי וּלְהָבִין מָה קוֹרֶה בּוֹ.',
+  intro:'עֲלוּ לְמִגְדַּל הַתַּצְפִּית וְהַבִּיטוּ לְמַטָּה: חוֹמָה, שַׁעַר, שׁוּק, מִסְעָדָה, גֶּשֶׁר וְכִכָּר. זוֹ לֹא סְתָם עִיר – זֶה הַלֵּב שֶׁלָּכֶם! גָּרִים בָּהּ הָרְגָשׁוֹת. מִי יִשְׁלֹט בָּהּ? אַתֶּם!',
+  why:['לָמָּה מִגְדַּל תַּצְפִּית?','מִלְּמַעְלָה רוֹאִים אֶת כָּל הָעִיר בְּבַת אַחַת. כָּךְ גַּם עִם הָרְגָשׁוֹת: כְּשֶׁעוֹצְרִים וּמִסְתַּכְּלִים "מִלְּמַעְלָה", מְבִינִים מָה קוֹרֶה בַּלֵּב.'],
+  quote:['כִּי הַגּוּף נִקְרָא עִיר קְטַנָּה... וּכְמוֹ שֶׁשְּׁנֵי מְלָכִים נִלְחָמִים עַל עִיר אַחַת, שֶׁכָּל אֶחָד רוֹצֶה לְכָבְשָׁהּ וְלִמְלֹךְ עָלֶיהָ','סֵפֶר הַתַּנְיָא'],
+  ours:'יֵשׁ בַּלֵּב כֹּחַ טוֹב וְכֹחַ פָּחוֹת טוֹב, כְּמוֹ שְׁנֵי מְלָכִים. וַאֲנַחְנוּ מַחְלִיטִים מִי יִמְלֹךְ בָּעִיר.',
+  english:[['Welcome to Heart City!','בְּרוּכִים הַבָּאִים לְעִיר הַלֵּב!'],['This is my heart.','זֶה הַלֵּב שֶׁלִּי.']],
+  declaration:'אֲנִי אַכִּיר אֶת הָרְגָשׁוֹת שֶׁלִּי, אַקְשִׁיב לָהֶם וְאוֹבִיל אוֹתָם לְטוֹב.',
+  nitz:[90.5,30,2.2],
+  game: async function(g){
+    await g.say('זוֹ הַמַּשְׁקֶפֶת שֶׁל הַתַּצְפִּיתָן. הַזִּיזוּ אוֹתָהּ עַל הָעִיר (בָּאֶצְבַּע אוֹ בָּעַכְבָּר) וְהַחֲזִיקוּ אוֹתָהּ רֶגַע עַל הַמָּקוֹם שֶׁאֲנִי מְבַקֶּשֶׁת.','אֲנִי מוּכָן/ה!');
+    var order=g.shuffle(PL);
+    var layer=g.el('div','binoc');layer.setAttribute('data-nodrag','');document.body.appendChild(layer);
+    var e1=g.el('div','eye'),e2=g.el('div','eye'),peek=g.el('div','peek'),ring=g.el('div','dwell');[e1,e2,peek,ring].forEach(function(e){document.body.appendChild(e)});
+    ring.innerHTML='<svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="#ffd65a" stroke-width="6" stroke-dasharray="188" stroke-dashoffset="188" stroke-linecap="round" transform="rotate(-90 35 35)"/></svg>';
+    var arc=ring.querySelector('circle');
+    var cur=0,hold=0,lastHit=null,pos={x:innerWidth/2,y:innerHeight*.45},busy=false;
+    function R(){return Math.min(innerWidth,innerHeight)*.2}
+    function draw(){var r=R(),x=pos.x,y=pos.y,dx=r*.92;
+      var m='radial-gradient(circle '+r+'px at '+(x-dx)+'px '+y+'px,transparent 98%,#000 100%),radial-gradient(circle '+r+'px at '+(x+dx)+'px '+y+'px,transparent 98%,#000 100%)';
+      layer.style.webkitMaskImage=layer.style.maskImage=m;
+      [[e1,x-dx],[e2,x+dx]].forEach(function(a){a[0].style.left=a[1]+'px';a[0].style.top=y+'px';a[0].style.width=a[0].style.height=(2*r+10)+'px'});
+      peek.style.left=x+'px';peek.style.top=(y+r+8)+'px';ring.style.left=x+'px';ring.style.top=y+'px'}
+    draw();
+    function nextTask(){if(cur>=order.length)return;g.say('מִצְאוּ בַּמַּשְׁקֶפֶת: <b style="color:#e2357b;font-size:1.15em">'+order[cur][1]+'</b>')}
+    nextTask();
+    var done=new Promise(function(fin){
+      function check(){var w=g.camera.toWorld(pos.x,pos.y),hit=null,best=99;
+        PL.forEach(function(p){var d=Math.hypot(w.x-p[2],(w.y-p[3])*.8);if(d<6.5&&d<best){best=d;hit=p}});
+        peek.textContent=hit?hit[1]:'';
+        if(busy)return;
+        if(hit&&hit===lastHit){hold++}else{hold=0;lastHit=hit}
+        arc.setAttribute('stroke-dashoffset',188-188*Math.min(1,hold/45));
+        if(hold>=45&&hit){hold=0;
+          if(hit===order[cur]){busy=true;g.sfx.chime();g.sparks(pos.x,pos.y,18);
+            g.tag(hit[1]+'<span class="place-n">'+hit[0]+'</span>',hit[2],hit[3]-5);
+            cur++;if(cur>=order.length){setTimeout(fin,600)}else{g.toast(['מְצֻיָּן!','יֵשׁ!','בְּדִיּוּק!','תַּצְפִּיתָן/ית אַלּוּף!'][cur%4]);setTimeout(function(){busy=false;nextTask()},700)}}
+          else{g.sfx.soft();g.say('זֶה <b>'+hit[1]+'</b>. נַמְשִׁיךְ לְחַפֵּשׂ אֶת: <b style="color:#e2357b">'+order[cur][1]+'</b>')}}
+      }
+      (function loop(){if(cur<order.length){check();requestAnimationFrame(loop)}})();
+      var drag=null;
+      layer.addEventListener('pointerdown',function(e){layer.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,px:pos.x,py:pos.y}});
+      layer.addEventListener('pointermove',function(e){
+        if(e.pointerType==='mouse'){pos={x:e.clientX,y:e.clientY};edge(e.clientX,e.clientY)}
+        else if(drag){pos={x:Math.max(0,Math.min(innerWidth,drag.px+(e.clientX-drag.x))),y:Math.max(0,Math.min(innerHeight,drag.py+(e.clientY-drag.y)))};edge(pos.x,pos.y)}
+        draw()});
+      layer.addEventListener('pointerup',function(){drag=null});
+      /* כשהמשקפת מגיעה לקצה המסך – העיר זזה (מבט מסביב) */
+      var lastEdge=0;function edge(x,y){var now=Date.now();if(now-lastEdge<500)return;var s=g.camera.size(),c=g.camera.toWorld(innerWidth/2,innerHeight/2),m=60,dx=0,dy=0;
+        if(x<m)dx=-12;if(x>innerWidth-m)dx=12;if(y<m+60)dy=-10;if(y>innerHeight-m)dy=10;if(dx||dy){lastEdge=now;g.focus(c.x+dx,c.y+dy,1)}}
+    });
+    await done;
+    [layer,e1,e2,peek,ring].forEach(function(e){e.remove()});
+    await g.focus(50,40,1);
+    await g.say('כָּל 12 הַמְּקוֹמוֹת נִמְצְאוּ! זוֹ הָעִיר שֶׁלָּכֶם – הַלֵּב שֶׁלָּכֶם. בְּכָל מָקוֹם בָּהּ מְחַכָּה לָכֶם מְשִׂימָה. מִי יוֹבִיל אֶת הָעִיר?');
+    var pick=g.choose([{html:'<img src="'+g.A('album/cover.webp')+'" style="width:100%;height:110px;object-fit:cover;object-position:18% 70%"><span>חַיַּל אוֹר</span>',v:'boy'},
+                            {html:'<img src="'+g.A('album/cover.webp')+'" style="width:100%;height:110px;object-fit:cover;object-position:66% 72%"><span>חַיֶּלֶת אוֹר</span>',v:'girl'}]);
+    document.querySelectorAll('.cb-tray .stk').forEach(function(b){b.classList.add('avatar')});var who=await pick;
+    g.store.set(function(s){s.avatar=who.v});
+    await g.say(who.v==='girl'?'חַיֶּלֶת הָאוֹר – הָעִיר מְחַכָּה לָךְ!':'חַיַּל הָאוֹר – הָעִיר מְחַכָּה לְךָ!','לַחֲתִימָה');
+    g.finish();
+  }
+});
+</script>
+</body></html>

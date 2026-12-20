@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#8fd3e0">
+<title>חיים בלב · עיר הלב</title>
+<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="assets/core/city.css">
+<script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<style>
+html,body{overflow:auto;height:auto;min-height:100%}
+body{background:linear-gradient(180deg,#86cfdd 0,#9fdbe6 600px,#c6ebf1 1400px,#e6f6f8)}
+main{position:relative;max-width:1100px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 12px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{height:clamp(60px,15vw,110px)}
+h1{margin:0;text-align:center;font-family:Oliver;font-weight:400;line-height:.95;flex:1}
+h1 .t{display:block;color:#e2357b;font-size:clamp(58px,15vw,130px);text-shadow:0 4px 0 #fff}
+h1 .s{display:block;color:#3d2f6b;font-size:clamp(18px,4.6vw,34px);margin-top:.25em}
+.bh{position:absolute;top:6px;right:12px;font-size:14px;opacity:.7}
+.hello{text-align:center;font-size:clamp(17px,4.4vw,23px);margin:.6em 0}
+.hello b{font-family:Oliver;font-weight:400;color:#2f7d5c;font-size:1.3em}
+.bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:.4em 0 1em}
+/* המפה: עדשת משקפת */
+.lens{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 0 0 8px #fff,0 0 0 14px #23262b,0 16px 40px rgba(0,0,0,.3);margin:10px 4px 26px;aspect-ratio:2600/1438}
+.lens img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lens .gray{filter:grayscale(1) contrast(.9) brightness(1.12) sepia(.15)}
+.lens .color{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .6s}
+.pin{position:absolute;transform:translate(-50%,-40%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;font-family:Oliver;
+  font-size:clamp(11px,1.9vw,19px);white-space:nowrap;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.pin .n{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:#2f7d5c;border:3px solid #fff;font-size:1.05em}
+.pin .l{background:rgba(47,125,92,.92);padding:.05em .5em .15em;border-radius:.4em;margin-top:2px}
+.pin.done .n{background:#e2357b}.pin.done .l{background:rgba(226,53,123,.92)}
+.pin.next .n{animation:ring 1.6s ease-in-out infinite}
+.pin:hover{transform:translate(-50%,-40%) scale(1.08)}
+h2.sec{font-family:Oliver;font-weight:400;color:#fff;font-size:clamp(30px,7vw,52px);text-align:center;margin:30px 0 8px;position:relative}
+h2.sec span{position:relative;padding:.05em .6em .15em;z-index:0}h2.sec span::before{content:"";position:absolute;inset:0;background:#2f7d5c;filter:url(#cb-brush);z-index:-1}
+/* חדר המפקד */
+.wall{position:relative;aspect-ratio:2600/1302;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.wall>img{width:100%;height:100%;display:block}
+.frame{position:absolute;transform:translate(-50%,-50%);width:13.4%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#3d2f6b;text-align:center}
+.frame b{font-family:Oliver;font-weight:400;font-size:clamp(9px,1.7vw,18px);color:#2f7d5c;line-height:1}
+.frame img{max-width:92%;max-height:55%;margin-top:2px}
+.frame .lock{font-size:clamp(9px,1.4vw,14px);opacity:.55}
+.frame.done::after{content:"✓";position:absolute;top:-4%;left:6%;font-size:clamp(10px,2vw,20px);color:#fff;background:#e2357b;border-radius:50%;width:1.4em;height:1.4em;display:grid;place-items:center}
+.stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:clamp(15px,3.8vw,19px)}
+.stats .stk{gap:2px}
+#album .pl{background:rgba(255,253,246,.8);border-radius:18px;padding:10px 12px 14px;margin:12px 0;box-shadow:0 4px 0 rgba(61,47,107,.12)}
+#album h3{margin:0 0 8px;font-family:Oliver;font-weight:400;color:#2f7d5c;font-size:clamp(20px,5vw,28px)}
+#album h3 a{color:inherit;text-decoration:none}
+#album .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,26vw,150px),1fr));gap:10px}
+.slot{aspect-ratio:640/457;border-radius:10px;border:3px dashed rgba(61,47,107,.35);display:grid;place-items:center;font-family:Oliver;font-size:clamp(22px,6vw,34px);color:rgba(61,47,107,.45);background:rgba(255,255,255,.5)}
+.slot.got{border:0;padding:0;cursor:zoom-in;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.25);overflow:hidden}
+.slot.got img{width:100%;height:100%;object-fit:cover;display:block}
+.zoomv{position:fixed;inset:0;z-index:60;background:rgba(30,25,60,.7);display:grid;place-items:center}
+.zoomv img{width:min(92vw,720px);border-radius:14px;box-shadow:0 0 0 6px #fff}
+footer{text-align:center;margin-top:40px;opacity:.85}
+footer img{height:70px;margin:0 8px}
+.fly{position:absolute;width:clamp(56px,10vw,90px);pointer-events:none;z-index:3;filter:drop-shadow(0 0 12px rgba(255,214,90,.85))}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cb-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main>
+  <span class="bh">ב"ה</span>
+  <header>
+    <img src="assets/album/logo-soldiers.webp" alt="חיילי האור">
+    <h1><span class="t">חַיִּים בַּלֵּב</span><span class="s">חַיָּלֵי הָאוֹר כּוֹבְשִׁים אֶת עִיר הַלֵּב</span></h1>
+    <img src="assets/album/logo-hands.webp" alt="זה בידיים שלי">
+  </header>
+  <img class="fly" id="fly" src="img/firefly.png" alt="">
+  <p class="hello" id="hello"></p>
+  <div class="bar" id="bar"></div>
+  <div class="lens" id="map">
+    <img class="gray" src="assets/album/pano01.webp" alt="מפת עיר הלב">
+    <img class="color" id="color" src="assets/album/pano01.webp" alt="">
+  </div>
+  <h2 class="sec"><span>חֶדֶר הַמְּפַקֵּד</span></h2>
+  <div class="stats" id="stats"></div>
+  <div class="wall" id="wall"><img src="assets/album/wall.webp" alt="קיר התעודות"></div>
+  <div class="bar" style="margin-top:16px"><button class="go pink" id="cert">🎖 הַתְּעוּדָה שֶׁלִּי</button></div>
+  <h2 class="sec"><span>אַלְבּוֹם הַמַּדְבֵּקוֹת</span></h2>
+  <p class="hello" id="stkc"></p>
+  <div id="album"></div>
+  <footer><p>"טוֹב אֶרֶךְ אַפַּיִם מִגִּבּוֹר, וּמֹשֵׁל בְּרוּחוֹ מִלֹּכֵד עִיר" (סֵפֶר מִשְׁלֵי)</p>
+    <img src="assets/album/logo-soldiers.webp" alt=""><img src="assets/album/logo-hands.webp" alt=""></footer>
+</main>
+<script src="assets/core/city.js"></script>
+<script src="assets/core/cert.js"></script>
+<script>
+(function(){
+var P=City.places,S=City.store,PIN=[[26,17],[50.5,15],[39.5,22],[66,13],[83,24],[68,32],[77.5,52],[61,57],[18.5,37],[28.5,60],[42,63],[52.5,37]];
+var FR=[[78,22.5],[61.5,22.5],[38,22.5],[21.5,22.5],[78,45],[61.5,45],[38,45],[21.5,45],[78,68],[61.5,68],[38,68],[21.5,68]];
+function pg(i){return 'p'+String(i+1).padStart(2,'0')+'.html'}
+function render(){
+  var s=S.get(),done=s.done||{},n=Object.keys(done).length,next=-1;
+  for(var i=0;i<12;i++)if(!done[i+1]){next=i;break}
+  /* ברכה */
+  var h=document.getElementById('hello');
+  h.innerHTML=s.name?'שָׁלוֹם, הַמְּפַקֵּד/ת <b>'+s.name+'</b>! '+(n>=12?'כָּל הָעִיר כְּבוּשָׁה – כָּל הַכָּבוֹד!':'כְּבַשְׁתֶּם '+n+' מִתּוֹךְ 12 מְקוֹמוֹת.')
+    :'עֲלוּ לְמִגְדַּל הַתַּצְפִּית וְהַבִּיטוּ לְמַטָּה: זוֹ לֹא סְתָם עִיר – זֶה הַלֵּב שֶׁלָּכֶם!';
+  var bar=document.getElementById('bar');bar.innerHTML='';
+  var go=document.createElement('a');go.className='go';go.href=pg(next<0?0:next);go.textContent=next<0?'לְטַיֵּל שׁוּב בָּעִיר':(n?'הַמְשִׁיכוּ אֶל '+P[next]+' ←':'מַתְחִילִים בְּמִגְדַּל הַתַּצְפִּית ←');bar.appendChild(go);
+  if(!s.name){var nm=document.createElement('button');nm.className='go pink';nm.textContent='שֵׁם הַמְּפַקֵּד/ת';nm.onclick=askName;bar.appendChild(nm)}
+  /* מפה: מקומות שנכבשו נצבעים */
+  var map=document.getElementById('map');map.querySelectorAll('.pin').forEach(function(e){e.remove()});
+  var masks=[];PIN.forEach(function(p,i){var a=document.createElement('a');a.className='pin'+(done[i+1]?' done':'')+(i===next?' next':'');a.href=pg(i);
+    a.style.left=p[0]+'%';a.style.top=p[1]+'%';a.innerHTML='<span class="n">'+(done[i+1]?'✓':i+1)+'</span><span class="l">'+P[i]+'</span>';map.appendChild(a);
+    if(done[i+1])masks.push('radial-gradient(circle at '+p[0]+'% '+(p[1]+3)+'%,#000 0,#000 6.5%,transparent 10%)')});
+  var c=document.getElementById('color');if(masks.length){c.style.opacity=1;c.style.webkitMaskImage=c.style.maskImage=masks.join(',')}else c.style.opacity=0;
+  if(n>=12){c.style.webkitMaskImage=c.style.maskImage='none'}
+  /* חדר המפקד */
+  var wall=document.getElementById('wall');wall.querySelectorAll('.frame').forEach(function(e){e.remove()});
+  FR.forEach(function(f,i){var d=done[i+1],a=document.createElement('a');a.className='frame'+(d?' done':'');a.href=pg(i);a.style.left=f[0]+'%';a.style.top=f[1]+'%';
+    a.innerHTML='<b>'+(i+1)+'. '+P[i]+'</b>'+(d?'<img src="'+d.sig+'" alt="חתימה">':'<span class="lock">מְחַכֶּה לַכִּבּוּשׁ</span>');wall.appendChild(a)});
+  var nz=Object.keys(s.nitz||{}).length;
+  document.getElementById('stats').innerHTML='<span class="stk">🏰 נִכְבְּשׁוּ: '+n+'/12</span><span class="stk">✨ נִיצוֹצִי נִמְצְאָה: '+nz+'/12</span><span class="stk">🇬🇧 EngliShalhevot: '+Object.keys(s.eng||{}).length+'/12</span>';
+}
+function askName(){var s=S.get(),v=document.createElement('div');v.className='cb-veil';
+  v.innerHTML='<div class="scroll"><h2>שֵׁם הַמְּפַקֵּד/ת</h2><div class="body"><input class="nm" maxlength="24" value="'+(s.name||'').replace(/"/g,'')+'" style="width:100%;font:inherit;font-size:1.3em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
+   '<p>כִּתָּה:</p><input class="cl" maxlength="8" value="'+(s.cls||'').replace(/"/g,'')+'" style="width:50%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div><div class="btns"><button class="go">שָׁמַרְתִּי</button></div></div>';
+  document.body.appendChild(v);v.querySelector('.nm').focus();
+  v.querySelector('.go').onclick=function(){var nm=v.querySelector('.nm').value.trim();if(!nm)return;S.set(function(x){x.name=nm;x.cls=v.querySelector('.cl').value.trim()});v.remove();render()}}
+document.getElementById('cert').onclick=function(){var v=document.createElement('div');v.className='cb-veil';
+  v.innerHTML='<div class="scroll" style="width:min(96vw,760px)"><button class="x">✕</button><h2>הַתְּעוּדָה שֶׁלִּי</h2><div class="body"><canvas style="width:100%;border-radius:8px"></canvas></div><div class="btns"><button class="go dl">⬇ הוֹרָדָה</button><button class="go pink pr">🖨 הַדְפָּסָה</button></div></div>';
+  document.body.appendChild(v);var cv=v.querySelector('canvas');drawCertificate(cv);
+  v.querySelector('.x').onclick=function(){v.remove()};
+  v.querySelector('.dl').onclick=function(){var a=document.createElement('a');a.download='תעודת-מפקד-עיר-הלב.png';a.href=cv.toDataURL('image/png');a.click()};
+  v.querySelector('.pr').onclick=function(){var w=open('');if(!w)return;w.document.write('<img src="'+cv.toDataURL()+'" style="width:100%" onload="print()">')}};
+/* ניצוצי מרחפת מעל הכותרת */
+var fly=document.getElementById('fly'),t0=performance.now();
+(function f(t){var k=(t-t0)/1000,W=document.querySelector('main').clientWidth;fly.style.left=(W/2+Math.cos(k*.5)*W*.32-30)+'px';fly.style.top=(70+Math.sin(k*.9)*40)+'px';
+  fly.style.transform='scaleX('+(Math.sin(k*.5)>0?-1:1)+') rotate('+(Math.sin(k*2)*6)+'deg)';requestAnimationFrame(f)})(t0);
+function album(){var s=S.get(),got=s.stk||{},A=document.getElementById('album');A.innerHTML='';var cnt=Object.keys(got).length;
+  document.getElementById('stkc').innerHTML='אָסַפְתֶּם <b>'+cnt+'</b> מִתּוֹךְ 82 מַדְבֵּקוֹת. כָּל מָקוֹם שֶׁכּוֹבְשִׁים – מְמַלֵּא עוֹד דַּף!';
+  City.stickers.forEach(function(list,i){var all=list.concat([71+i]),d=document.createElement('section');d.className='pl';
+    d.innerHTML='<h3><a href="'+pg(i)+'">'+(i+1)+'. '+P[i]+'</a></h3><div class="row"></div>';var row=d.querySelector('.row');
+    all.forEach(function(k){var b=document.createElement(got[k]?'button':'div');b.className='slot'+(got[k]?' got':'');
+      if(got[k]){b.innerHTML='<img loading="lazy" src="assets/stickers/s'+String(k).padStart(2,'0')+'.webp" alt="מַדְבֵּקָה '+k+'">';
+        b.onclick=function(){var z=document.createElement('div');z.className='zoomv';z.innerHTML=b.innerHTML;z.onclick=function(){z.remove()};document.body.appendChild(z);City.sfx.paper()}}
+      else b.textContent=k;row.appendChild(b)});A.appendChild(d)})}
+render();album();addEventListener('pageshow',function(){render();album()});
+})();
+</script>
+</body></html>
