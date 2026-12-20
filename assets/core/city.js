@@ -176,7 +176,7 @@ function start(cfg){
   var hc=null;hImg.addEventListener('load',function(){try{hc=document.createElement('canvas');hc.width=hImg.naturalWidth;hc.height=hImg.naturalHeight;hc.getContext('2d').drawImage(hImg,0,0)}catch(e){hc=null}});
   function onHand(x,y){var b=hImg.getBoundingClientRect();if(x<b.left||x>b.right||y<b.top||y>b.bottom)return false;if(!hc)return true;
     try{return hc.getContext('2d').getImageData((x-b.left)/b.width*hc.width|0,(y-b.top)/b.height*hc.height|0,1,1).data[3]>40}catch(e){return true}}
-  addEventListener('click',function(e){if(document.querySelector('.cb-veil,.cb-intro')||document.body.classList.contains('hand-lock'))return;var t=e.target;if(t.closest&&t.closest('.cb-tray,.cb-guide,.cb-title,.cb-why,.cb-eng,.cb-home,.tool-layer,.cb-ribbon'))return;if(onHand(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();useHand()}},true);hImg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();useHand()}});
+  addEventListener('click',function(e){if(document.querySelector('.cb-veil,.cb-intro')||document.body.classList.contains('hand-lock'))return;var t=e.target;if(t.closest&&t.closest('.cb-tray,.cb-guide,.cb-title,.cb-why,.cb-eng,.cb-home,.tool-layer,.cb-ribbon,[data-nodrag],.cb-mute'))return;if(onHand(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();useHand()}},true);hImg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();useHand()}});
   setTimeout(function(){hand.classList.add('nudge')},6000);
   var ribbon=el('div','cb-ribbon','זֶה בַּיָּדַיִם שֶׁלִּי: <b>'+cfg.mine+'</b>');document.body.appendChild(ribbon);
   /* ניצוצי המדריכה */

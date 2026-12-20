@@ -16,13 +16,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 #all{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:20}
 .L{position:absolute;inset:0;will-change:transform}
 .L>img.bg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
-.sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent 91%);mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent 91%)}
 .far>img.bg{top:-44%}
 .front{pointer-events:none}
 .front>img.bg{left:-8%;width:116%;top:-6%;height:112%}
 .front{transition:opacity .8s}
 .ov .front{opacity:0}
 #guide.mini .cb-bubble{display:none}
+/* הבועה של ניצוצי לא חוסמת את המקומות שמתחתיה – רק הכפתור שבה נלחץ */
+#guide{top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);right:8px;align-items:flex-end}
+#guide .cb-bubble{pointer-events:none}#guide .cb-bubble .go,#guide .nz{pointer-events:auto}
+/* הרחבות הנוף משני צדי המפה – כדי שלא יראו שוליים */
+.ext{position:absolute;top:0;width:50%;height:100%;pointer-events:none;object-fit:cover}
+.ext.l{left:-49.6%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.ext.r{right:-49.6%;-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
 #guide.mini .nz{pointer-events:auto;cursor:pointer;width:clamp(54px,13vw,76px)}
 .cloud{position:absolute;left:0;pointer-events:none;opacity:.95;animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-120%)}to{transform:translateX(var(--to))}}
@@ -122,7 +129,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
   <div class="L sky"><img class="bg" src="assets/city/sky.webp" alt=""></div>
   <div class="L clouds" id="clouds"></div>
   <div class="L far"><img class="bg" src="assets/city/far.webp" alt=""></div>
-  <div class="L main" id="main"><img class="bg" src="assets/city/heart.webp" alt="עִיר הַלֵּב – עִיר בְּצוּרַת לֵב">
+  <div class="L main" id="main"><img class="ext l" src="assets/city/ext-left.webp" alt=""><img class="ext r" src="assets/city/ext-right.webp" alt=""><img class="bg" src="assets/city/heart.webp" alt="עִיר הַלֵּב – עִיר בְּצוּרַת לֵב">
     <div class="wheel"><img src="assets/city/wheel.webp" alt=""></div>
     <div class="beam"></div>
     <button class="hq" id="hq" aria-label="חֶדֶר הַמְּפַקֵּד"><img src="assets/city/hq.webp" alt=""><span class="lbl">חֶדֶר הַמְּפַקֵּד</span></button>
@@ -166,7 +173,7 @@ var view=document.getElementById('view'),stage=document.getElementById('stage'),
 var SW,SH,ox=0,oy=0,cx=0,cy=0,tx=0,ty=0,z=1,zmin=1;
 function fit(){var w=innerWidth,h=innerHeight;SW=Math.max(w*1.06,h*1.5);SH=SW/1.5;if(SH<h*1.04){SH=h*1.04;SW=SH*1.5}
   stage.style.width=SW+'px';stage.style.height=SH+'px';cx=(w-SW)/2;cy=(h-SH)/2;zmin=Math.min(1,w/(SW*.92),h/(SH*.94));z=Math.max(z,zmin);document.getElementById('all').style.display=zmin<.97?'':'none';clamp();apply()}
-function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13)):Math.min(0,Math.max(innerHeight-H,oy))}
+function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?(innerHeight>innerWidth?Math.min((innerHeight-H)/2,Math.max(64,(innerHeight-H)*.32)):Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13))):Math.min(0,Math.max(innerHeight-H,oy))}
 function apply(){var ov=z<.97;view.classList.toggle('ov',ov);var dx=ov?tx:ox-cx+tx,dy=ov?ty:oy-cy+ty;stage.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';stage.style.setProperty('--zi',z);
   sky.style.transform='translate('+(-dx*.75)+'px,'+(-dy*.75)+'px)';clouds.style.transform='translate('+(-dx*.6)+'px,'+(-dy*.6)+'px)';
   far.style.transform='translate('+(-dx*.4)+'px,'+(-dy*.4)+'px)';front.style.transform='translate('+(dx*.25)+'px,'+(dy*.25)+'px)'}
@@ -190,8 +197,9 @@ function birds(){main.querySelectorAll('.bird').forEach(function(e){e.remove()})
   bd.style.setProperty('--dx',SW*.9+'px');bd.style.setProperty('--dy',-SH*.04+'px');bd.style.animationDuration=(30+b*4)+'s';bd.style.animationDelay=(-b*3)+'s';main.appendChild(bd)}}
 /* ---------- המקומות ---------- */
 var nz=document.getElementById('nz'),said=document.getElementById('say'),guide=document.getElementById('guide');
-function say(h){guide.classList.remove('off');guide.classList.remove('mini');said.innerHTML=h}
+function say(h){guide.classList.remove('off');guide.classList.remove('mini');said.innerHTML=h;if(typeof autoMini==='function')autoMini()}
 guide.querySelector('.nz').onclick=function(){guide.classList.toggle('mini');X.tick()};
+var miniT=0;function autoMini(){clearTimeout(miniT);miniT=setTimeout(function(){guide.classList.add('mini')},12000)}
 function renderCity(){
   main.querySelectorAll('.spot,.fog,.flag,.lbl.pl,.ring2').forEach(function(e){e.remove()});
   var s=S.get(),done=s.done||{},n=Object.keys(done).length,next=-1;for(var i=0;i<12;i++)if(!done[i+1]){next=i;break}

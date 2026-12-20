@@ -414,3 +414,11 @@ body:has(.cb-veil) .cb-mute,body:has(.panel) .cb-mute,body:has(.cb-intro) .cb-mu
 @keyframes sparkBob{0%,100%{transform:translate(-50%,-60%) rotate(-8deg) scale(.9)}50%{transform:translate(-50%,-95%) rotate(8deg) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.hot.ring,.hot.ring::after{animation:none}}
 .flymedal{position:fixed;width:54px;z-index:40;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+
+/* טלפון לאורך: מגש עננים בשתי שורות (בלי גלילה הצידה), והשעון מעל המגש ולא על הכותרת */
+@media (max-aspect-ratio:1/1){
+ .goldtray{flex-wrap:wrap;justify-content:center;overflow:visible;gap:2px 4px;max-width:98vw}
+ .goldtray .gc{width:min(31vw,150px)}
+ .stormhud{top:auto;bottom:calc(env(safe-area-inset-bottom) + min(31vw,150px)*1.45 + 22px)}
+ .stormhud.solo{bottom:calc(env(safe-area-inset-bottom) + 120px)}
+}

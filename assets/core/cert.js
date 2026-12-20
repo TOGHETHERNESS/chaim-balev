@@ -4,7 +4,7 @@ function load(src){return new Promise(function(r){var i=new Image();i.onload=fun
 window.drawCertificate=async function(cv){
   var B=City.base,s=City.store.get(),W=1600,H=1130;cv.width=W;cv.height=H;var x=cv.getContext('2d');
   try{await document.fonts.load('60px Oliver');await document.fonts.load('30px Tamlil')}catch(e){}
-  var [rank,logo,logo2,nz]=await Promise.all([load(B+'images/rank-gold.webp'),load(B+'assets/album/logo-soldiers.webp'),load(B+'assets/album/logo-hands.webp'),load(B+'img/firefly.png')]);
+  var [rank,logo,logo2,nz]=await Promise.all([load(B+'assets/ic/rank.webp'),load(B+'assets/album/logo-soldiers.webp'),load(B+'assets/album/logo-hands.webp'),load(B+'img/firefly.png')]);
   /* נייר */
   var gr=x.createRadialGradient(W/2,H/2,200,W/2,H/2,900);gr.addColorStop(0,'#fffaf0');gr.addColorStop(1,'#efe0bd');x.fillStyle=gr;x.fillRect(0,0,W,H);
   x.strokeStyle='#d4a72c';x.lineWidth=26;x.strokeRect(30,30,W-60,H-60);x.strokeStyle='#8a6a14';x.lineWidth=4;x.strokeRect(58,58,W-116,H-116);

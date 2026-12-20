@@ -19,7 +19,7 @@ City.start({
     /* מדליות התפקיד: לכל רגש יש תפקיד – והמפקד/ת מעניק/ה לו מדליה. נגד השעון */
     await g.say('כָּל רֶגֶשׁ הוּא חַיָּל עִם <b>תַּפְקִיד</b> חָשׁוּב! אֲנִי אֲתָאֵר תַּפְקִיד – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ שֶׁעוֹשֶׂה אוֹתוֹ, וְהוּא יְקַבֵּל מֵדַלְיָה. יֵשׁ לָכֶם 90 שְׁנִיּוֹת!','מַתְחִילִים '+g.ic('medal'));
     var order=g.shuffle(F),TIME=90,t0=Date.now(),miss=0;
-    var hud=g.el('div','stormhud','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/9 '+g.ic('medal')+'</span>');document.body.appendChild(hud);
+    var hud=g.el('div','stormhud solo','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/9 '+g.ic('medal')+'</span>');document.body.appendChild(hud);
     var tk=setInterval(function(){var q=Math.max(0,TIME-(Date.now()-t0)/1000);hud.querySelector('b').textContent=Math.ceil(q);hud.querySelector('.r').style.strokeDashoffset=113*(1-q/TIME);hud.classList.toggle('low',q<15);if(q<=0)hud.classList.add('out')},250);
     for(var i=0;i<order.length;i++){var f=order[i];
       await g.focus(f[0]<55?32:78,66,1.5);
@@ -50,7 +50,7 @@ City.start({
         g.store.set(function(s){s.name=nm;s.cls=v.querySelector('.cl').value.trim();s.fav=v.querySelector('.pl').value;s.lead=v.querySelector('.fe').value.trim()});v.close();r()}});
     /* מסמנים את המקום הזה כחתום כבר עכשיו? לא – חותמים בסוף. מציגים תעודה עם דרגה וחותמת */
     await new Promise(function(r){var v=g.scroll('<h2>טֶקֶס הַדַּרְגּוֹת</h2><div class="body"><canvas class="ct" style="width:100%;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25)"></canvas>'+
-      '<div style="display:flex;gap:10px;justify-content:center;margin-top:.6em;flex-wrap:wrap"><button class="stk rk"><img src="images/rank-gold.webp" style="width:56px;display:block;margin:auto">הַדַּרְגָּה</button>'+
+      '<div style="display:flex;gap:10px;justify-content:center;margin-top:.6em;flex-wrap:wrap"><button class="stk rk"><img src="'+g.A('ic/rank.webp')+'" style="width:56px;display:block;margin:auto">הַדַּרְגָּה</button>'+
       '<button class="stk sp"><span style="font-size:2em;color:#c0392b">◉</span><br>הַחוֹתֶמֶת</button></div></div>'+
       '<div class="btns"><button class="go dl" style="display:none">'+g.ic('down')+' הוֹרָדַת הַתְּעוּדָה</button><button class="go pink nx" style="display:none">לַחֲתִימָה</button></div>',{noclose:true});
       var cv=v.querySelector('.ct');function rd(){return window.drawCertificate?window.drawCertificate(cv):Promise.resolve()}
