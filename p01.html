@@ -54,6 +54,7 @@ City.start({
       function check(){var w=g.camera.toWorld(pos.x,pos.y),hit=null,best=99;
         PL.forEach(function(p){var d=Math.hypot(w.x-p[2],(w.y-p[3])*.8);if(d<6.5&&d<best){best=d;hit=p}});
         peek.textContent=hit?hit[1]:'';
+        if(hit&&order.indexOf(hit)>-1&&order.indexOf(hit)<cur)hit=null;
         if(busy)return;
         if(hit&&hit===lastHit){if(hit!==wrong)hold++}else{hold=0;lastHit=hit;wrong=null}
         arc.setAttribute('stroke-dashoffset',188-188*Math.min(1,hold/45));

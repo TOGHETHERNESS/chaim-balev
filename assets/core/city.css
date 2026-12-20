@@ -274,3 +274,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-size:max(16
 .cb-hand img{pointer-events:none;transform-origin:70% 100%;-webkit-tap-highlight-color:transparent}
 .cb-hand.nudge img{animation:nudge 2.8s ease-in-out 3}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-5%) rotate(-3deg)}90%{transform:translateY(-2%) rotate(2deg)}}
+
+/* הלוגו (חזרה לעיר) זמין גם מעל מסך הפתיחה של המקום */
+.cb-home{z-index:61}

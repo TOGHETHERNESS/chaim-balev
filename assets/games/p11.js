@@ -59,7 +59,7 @@ City.start({
   }
 });
 /* קרש: נופל למקומו ודופקים עליו פעמיים בפטיש */
-function plank(g,text,x){return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
+function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
   var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם 🔨');p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
     if(hits===2){p.classList.add('nailed');p.onclick=null;setTimeout(r,250)}}})}
 var css=document.createElement('style');css.textContent='.plank{width:7.6%;min-height:3.4em;background:linear-gradient(#e7c08a,#c9965a);border:.15em solid #7a4f22;border-radius:.3em;color:#3d2410;'+

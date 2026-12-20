@@ -93,7 +93,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .tabs .go.sel{transform:scale(1.08)}
 .tabs .go:not(.sel){opacity:.78}
 .pane{width:min(100%,1100px);display:none}.pane.on{display:block}
-.wall{position:relative;aspect-ratio:2600/1302;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wall{position:relative;aspect-ratio:2600/1302;width:min(100%,calc((100dvh - 230px) * 2));margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .wall>img{width:100%;height:100%;display:block}
 .frame{position:absolute;transform:translate(-50%,-50%);width:13.4%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 .frame b{font-family:Oliver;font-weight:400;font-size:clamp(9px,1.7vw,18px);color:#2f7d5c;line-height:1}
@@ -101,7 +101,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .frame .lock{font-size:clamp(8px,1.4vw,14px);color:#3d2f6b;opacity:.65}
 .frame.done::after{content:"✓";position:absolute;top:-4%;left:6%;font-size:clamp(10px,2vw,20px);color:#fff;background:#e2357b;border-radius:50%;width:1.4em;height:1.4em;display:grid;place-items:center}
 .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
-.book{position:relative;aspect-ratio:1536/1024;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.book{position:relative;aspect-ratio:1536/1024;width:min(100%,calc((100dvh - 170px) * 1.5));margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .book>img{width:100%;height:100%;display:block}
 .book .sl{position:absolute;width:10.6%;height:17%;transform:translate(-50%,-50%);display:grid;place-items:center;font-family:Oliver;color:rgba(110,80,40,.55);font-size:clamp(14px,3vw,30px)}
 .book .sl img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 0 0 2px #fff,0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--r));cursor:zoom-in}
@@ -111,7 +111,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .zoomv{position:fixed;inset:0;z-index:70;background:rgba(30,25,60,.7);display:grid;place-items:center}
 .zoomv img{width:min(92vw,720px);border-radius:14px;box-shadow:0 0 0 6px #fff}
 .certw{background:rgba(255,253,246,.92);border-radius:14px;padding:10px;text-align:center}
-.certw canvas{width:100%;border-radius:8px}
+.certw canvas{width:min(100%,calc((100dvh - 240px) * 1.414));border-radius:8px}
 .x{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:41}
 @media (prefers-reduced-motion:reduce){.cloud,.bird,.beam,.wheel img,.fog,.flag,.lbl.next{animation:none!important}}
 </style></head><body>
@@ -227,7 +227,9 @@ var gate=document.getElementById('gate');
 function openGate(){if(gate.classList.contains('open'))return;X.paper();setTimeout(X.thud,250);gate.classList.add('open');try{sessionStorage.setItem('cb-gate',1)}catch(e){}
   look(50,45,zmin*1.25);requestAnimationFrame(function(){requestAnimationFrame(function(){glide(50,45,zmin)})});
   setTimeout(function(){gate.remove();X.chime();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},3200)},1900)}
-document.getElementById('all').onclick=function(){X.tick();if(z>zmin+.02)glide(50,45,zmin);else{var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)}};
+document.getElementById('all').onclick=function(){X.tick();if(z>zmin+.02)glide(50,45,zmin);else{var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-2,1)}setTimeout(allLbl,60)};
+function allLbl(){var b=document.getElementById('all');b.textContent=z>zmin+.02?'🔭 כָּל הָעִיר':'🔍 לַמָּקוֹם הַבָּא'}
+setInterval(allLbl,800);
 view.addEventListener('wheel',function(e){e.preventDefault();var o=z;z=Math.max(zmin,Math.min(1.6,z*(e.deltaY<0?1.1:.9)));var k=z/o;ox=e.clientX-(e.clientX-ox)*k;oy=e.clientY-(e.clientY-oy)*k;clamp();apply()},{passive:false});
 gate.onclick=openGate;gate.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate()}};
 /* ---------- חדר המפקד ---------- */
@@ -259,10 +261,11 @@ function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.
 document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.download='תעודת-מפקד-עיר-הלב.png';a.href=document.getElementById('cv').toDataURL('image/png');a.click()};
 document.getElementById('pr').onclick=function(){var w=open('');if(!w)return;var im=w.document.createElement('img');im.src=document.getElementById('cv').toDataURL();im.style.width='100%';im.onload=function(){w.print()};w.document.body.appendChild(im)};
 document.getElementById('nm').onclick=function(){var s=S.get(),v=document.createElement('div');v.className='cb-veil';
-  v.innerHTML='<div class="scroll"><h2>שֵׁם הַמְּפַקֵּד/ת</h2><div class="body"><input class="n1" maxlength="24" style="width:100%;font:inherit;font-size:1.3em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
+  v.innerHTML='<div class="scroll"><button class="x" aria-label="סְגִירָה">✕</button><h2>שֵׁם הַמְּפַקֵּד/ת</h2><div class="body"><input class="n1" maxlength="24" style="width:100%;font:inherit;font-size:1.3em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
    '<p>כִּתָּה:</p><input class="n2" maxlength="8" style="width:50%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div><div class="btns"><button class="go">שָׁמַרְתִּי</button></div></div>';
   document.body.appendChild(v);v.style.zIndex=80;v.querySelector('.n1').value=s.name||'';v.querySelector('.n2').value=s.cls||'';v.querySelector('.n1').focus();
-  v.querySelector('.go').onclick=function(){var a=v.querySelector('.n1').value.trim();if(!a)return;S.set(function(x){x.name=a;x.cls=v.querySelector('.n2').value.trim()});v.remove();X.ok();openHQ(hqv.querySelector('.pane.on').id)}};
+  v.querySelector('.x').onclick=function(){v.remove()};v.addEventListener('click',function(e){if(e.target===v)v.remove()});
+  v.querySelector('.go').onclick=function(){var a=v.querySelector('.n1').value.trim();if(!a){var i=v.querySelector('.n1');i.placeholder='כִּתְבוּ כָּאן אֶת הַשֵּׁם';i.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});i.focus();return}S.set(function(x){x.name=a;x.cls=v.querySelector('.n2').value.trim()});v.remove();X.ok();openHQ(hqv.querySelector('.pane.on').id)}};
 document.getElementById('newp').onclick=function(){var v=document.createElement('div');v.className='cb-veil';v.style.zIndex=80;
   v.innerHTML='<div class="scroll"><h2>שַׂחְקָן/ית חָדָשׁ?</h2><div class="body"><p>מַתְחִילִים אֶת עִיר הַלֵּב מֵהַהַתְחָלָה: הַכִּבּוּשִׁים, הַמַּדְבֵּקוֹת, הַחֲתִימוֹת וְהַשֵּׁם יִמָּחֲקוּ מֵהַמַּכְשִׁיר הַזֶּה.</p></div><div class="btns"><button class="go pink" data-y>כֵּן, מַתְחִילִים מֵחָדָשׁ</button><button class="go" data-n>לֹא, חֲזָרָה</button></div></div>';
   document.body.appendChild(v);v.querySelector('[data-n]').onclick=function(){v.remove()};
