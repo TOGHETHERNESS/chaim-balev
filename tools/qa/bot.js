@@ -149,6 +149,7 @@ async function run(file, devName) {
 
   async function step() {
     if (await page.$('.scroll .stamp')) return 'DONE';
+    { const vx = await vis('.cb-video .btns [data-x]'); if (vx) { await tap(vx, 'video-close'); await sleep(500); return 'video'; } }
     let b = await vis('.cb-intro button.go'); if (b) { await tap(b, 'intro'); await sleep(900); await snap('start'); return 'intro'; }
     const s = await special(); if (s) return s;
     /* חתימה */

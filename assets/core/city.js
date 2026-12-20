@@ -58,6 +58,8 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random(
 function sparks(x,y,n){for(var i=0;i<(n||14);i++){var s=el('i','spark');s.style.left=x+'px';s.style.top=y+'px';
   var a=Math.random()*6.28,r=40+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');
   document.body.appendChild(s);setTimeout(s.remove.bind(s),1400)}}
+/* כפולות שיש להן סרטון ב-videos/pNN.mp4 – להוסיף מספר כשמעלים קובץ */
+var VIDEOS=[];
 function ic(n){var f=n.indexOf('feel:')==0?'feel/'+n.slice(5):'ic/'+n;return '<img class="ic" src="'+A(f+'.webp')+'" alt="">'}
 /* שמירת תמונה (תעודה): הורדה רגילה, ובדפדפנים פנימיים (וואטסאפ/אינסטגרם) – תצוגה ללחיצה ארוכה */
 function saveImage(url,name){var inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\//.test(navigator.userAgent);var a=document.createElement('a');
@@ -276,6 +278,17 @@ function start(cfg){
     '<p class="intro-p">'+cfg.intro+'</p>'+
     '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button><br><a class="tocity" href="'+BASE+'index.html">'+ic('tower')+' לְכָל עִיר הַלֵּב</a></div>');
   document.body.appendChild(intro);
+  /* סרטון פתיחה לכפולה: videos/pNN.mp4 – רק לכפולות שברשימה VIDEOS (בראש הקובץ) */
+  (function(){var src=BASE+'videos/p'+String(n).padStart(2,'0')+'.mp4';
+    function show(){var v=el('div','cb-veil cb-video','<div class="scroll"><div class="vt">'+ic('binoculars')+' צְפוּ לִפְנֵי שֶׁיּוֹצְאִים</div>'+
+      '<video src="'+src+'" controls playsinline preload="metadata"></video><div class="btns"><button class="go pink" data-x>סְגִירָה וּמַתְחִילִים ←</button></div>'+
+      '<button class="vx" data-x aria-label="סְגִירַת הַסִּרְטוֹן">✕</button></div>');
+      v.setAttribute('data-nodrag','');document.body.appendChild(v);var vd=v.querySelector('video');
+      vd.addEventListener('error',function(){v.remove()});
+      var p=vd.play();if(p&&p.catch)p.catch(function(){});
+      [].forEach.call(v.querySelectorAll('[data-x]'),function(b){b.onclick=function(){try{vd.pause()}catch(x){}v.style.transition='opacity .3s';v.style.opacity=0;setTimeout(v.remove.bind(v),300)}});
+      var w=el('button','vagain',ic('binoculars')+' לַסִּרְטוֹן');w.onclick=show;var c=intro.querySelector('.tocity');if(c&&!intro.querySelector('.vagain'))c.parentNode.insertBefore(w,c)}
+    if(VIDEOS.indexOf(n)>=0)setTimeout(show,250)})();
   intro.querySelector('button').onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
     setTimeout(function(){intro.remove();
       if(innerWidth/innerHeight<cfg.ratio*.8){var h=el('div','cb-drag',ic('point')+'<br>גִּרְרוּ כְּדֵי לְהִסְתַּכֵּל מִסָּבִיב');document.body.appendChild(h);setTimeout(h.remove.bind(h),7400)}
