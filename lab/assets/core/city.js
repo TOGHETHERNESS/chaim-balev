@@ -130,18 +130,40 @@ function start(cfg){
     v.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){speak(cfg.english[+b.dataset.say][0]);
       Store.set(function(s){s.eng=s.eng||{};s.eng[n]=1})}})};
   /* היד והחפץ */
-  var hand=el('div','cb-hand','<img src="'+A('album/'+cfg.hand.img+'.webp')+'" alt="">');
-  hand.style.width=cfg.hand.w||'60vw';hand.style[cfg.hand.side||'right']=cfg.hand.off||'0';if(cfg.hand.maxw)hand.style.maxWidth=cfg.hand.maxw;
+  var hand=el('div','cb-hand','<div class="hb"><img src="'+A('album/'+cfg.hand.img+'.webp')+'" alt=""></div>');
+  hand.style.width=cfg.hand.w||'30vw';if(cfg.hand.origin)hand.querySelector('img').style.transformOrigin=cfg.hand.origin;hand.style[cfg.hand.side||'right']=cfg.hand.off||'0';if(cfg.hand.maxw)hand.style.maxWidth=cfg.hand.maxw;
   document.body.appendChild(hand);
   /* הידיים חיות: לחיצה מניעה את היד ומפעילה את הכפולה */
   var hImg=hand.querySelector('img');hImg.setAttribute('role','button');hImg.setAttribute('tabindex','0');hImg.setAttribute('aria-label','זֶה בַּיָּדַיִם שֶׁלִּי: '+cfg.mine);
-  var MOV={lift:[{transform:'none'},{transform:'translateY(-14%) rotate(-4deg)',offset:.4},{transform:'translateY(-10%) rotate(3deg)',offset:.7},{transform:'none'}],
-    turn:[{transform:'none'},{transform:'rotate(-22deg)',offset:.35},{transform:'rotate(14deg)',offset:.7},{transform:'none'}],
+  var MOV={
+    lift:[{transform:'none'},{transform:'translateY(-14%) rotate(-4deg)',offset:.4},{transform:'translateY(-10%) rotate(3deg)',offset:.7},{transform:'none'}],
+    peek:[{transform:'none'},{transform:'translateY(-22%) scale(1.06)',offset:.35},{transform:'translateY(-20%) scale(1.06)',offset:.75},{transform:'none'}],
+    turn:[{transform:'none'},{transform:'rotate(-24deg)',offset:.35},{transform:'rotate(12deg)',offset:.7},{transform:'none'}],
+    twirl:[{transform:'none'},{transform:'translateY(-8%) rotate(-12deg)',offset:.3},{transform:'translateY(-10%) rotate(10deg)',offset:.65},{transform:'none'}],
+    pull:[{transform:'none'},{transform:'translateY(10%) rotate(14deg)',offset:.4},{transform:'translateY(8%) rotate(12deg)',offset:.6},{transform:'none'}],
+    pour:[{transform:'none'},{transform:'rotate(-28deg) translateY(-6%)',offset:.35},{transform:'rotate(-30deg) translateY(-6%)',offset:.75},{transform:'none'}],
+    strike:[{transform:'none'},{transform:'translateY(-10%) rotate(18deg)',offset:.3},{transform:'translateY(6%) rotate(-16deg)',offset:.45},{transform:'translateY(2%) rotate(-6deg)',offset:.6},{transform:'none'}],
+    stir:[{transform:'none'},{transform:'translate(-6%,-3%) rotate(-8deg)',offset:.25},{transform:'translate(6%,-6%) rotate(8deg)',offset:.5},{transform:'translate(-4%,-3%) rotate(-5deg)',offset:.75},{transform:'none'}],
+    slide:[{transform:'none'},{transform:'translateX(-3%) translateY(-4%)',offset:.25},{transform:'translateX(3%) translateY(-4%)',offset:.5},{transform:'translateX(-2%) translateY(-3%)',offset:.75},{transform:'none'}],
+    raise:[{transform:'none'},{transform:'translateY(-18%) rotate(-3deg)',offset:.4},{transform:'translateY(-16%) rotate(3deg)',offset:.7},{transform:'none'}],
     press:[{transform:'none'},{transform:'translateY(6%) scale(.97)',offset:.3},{transform:'translateY(-4%)',offset:.6},{transform:'none'}],
     wave:[{transform:'none'},{transform:'rotate(-10deg)',offset:.25},{transform:'rotate(9deg)',offset:.5},{transform:'rotate(-6deg)',offset:.75},{transform:'none'}]};
-  function useHand(e){hand.classList.remove('nudge');hImg.animate(MOV[cfg.hand.move||'lift'],{duration:760,easing:'ease-in-out'});Sfx.ok();
-    var b=hImg.getBoundingClientRect();sparks(b.left+b.width*(cfg.hand.tip?cfg.hand.tip[0]:.5),b.top+b.height*(cfg.hand.tip?cfg.hand.tip[1]:.2),14);
-    if(cfg.hand.act)cfg.hand.act(api);else if(lastSay){guide.classList.remove('off');guide.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'none'}],{duration:400})}}
+  /* אפקט בתוך הכפולה – החפץ שבידיים "מפעיל" את המקום */
+  function fxLayer(cls,ms){var d=el('div','hfx '+cls);document.body.appendChild(d);setTimeout(function(){d.remove()},ms||1800);return d}
+  var FX={
+    peek:function(){fxLayer('hfx-peek',1900)},
+    glow:function(x,y){var d=fxLayer('hfx-glow',1600);d.style.left=x+'px';d.style.top=y+'px'},
+    drops:function(x,y,spread){for(var i=0;i<22;i++){var d=fxLayer('hfx-drop',1500);d.style.left=(x+(Math.random()-.5)*(spread||260))+'px';d.style.top=(y+Math.random()*40)+'px';d.style.animationDelay=(Math.random()*.5)+'s'}},
+    rain:function(){for(var i=0;i<34;i++){var d=fxLayer('hfx-drop',1700);d.style.left=(Math.random()*innerWidth)+'px';d.style.top='-20px';d.style.animationDuration=(1+Math.random()*.5)+'s';d.style.animationDelay=(Math.random()*.6)+'s'}},
+    beam:function(x,y){var d=fxLayer('hfx-beam',1700);d.style.left=x+'px';d.style.top=y+'px'},
+    ring:function(x,y){var d=fxLayer('hfx-ring',900);d.style.left=x+'px';d.style.top=y+'px';document.body.animate([{transform:'none'},{transform:'translate(3px,-2px)'},{transform:'translate(-3px,2px)'},{transform:'none'}],{duration:260,delay:250})},
+    notes:function(x,y){var c=['#e8b23a','#3f9e8f','#d45a7a','#5b7fd1'];for(var i=0;i<9;i++){var d=fxLayer('hfx-note',1800);d.textContent=i%2?'\u266A':'\u266B';d.style.color=c[i%4];d.style.left=(x+(Math.random()-.5)*200)+'px';d.style.top=y+'px';d.style.animationDelay=(i*.08)+'s'}},
+    swirl:function(x,y){for(var i=0;i<12;i++){var d=fxLayer('hfx-swirl',1500);d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--a',(i*30)+'deg');d.style.animationDelay=(i*.04)+'s'}},
+    pulse:function(){fxLayer('hfx-pulse',1200)}};
+  function useHand(e){var H=cfg.hand;hand.classList.remove('nudge');hImg.animate(MOV[H.move||'lift'],{duration:H.dur||900,easing:'cubic-bezier(.45,.05,.35,1)'});Sfx.ok();
+    setTimeout(function(){var b=hImg.getBoundingClientRect(),x=b.left+b.width*(H.tip?H.tip[0]:.5),y=b.top+b.height*(H.tip?H.tip[1]:.2);sparks(x,y,12);
+      if(H.fx&&FX[H.fx])FX[H.fx](x,y)},(H.dur||900)*.35);
+    if(H.act)H.act(api);else if(lastSay){guide.classList.remove('off');guide.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'none'}],{duration:400})}}
   /* פגיעה רק בחלק המצויר של היד (לא בשקיפות) – כדי לא לחסום את הכפולה */
   var hc=null;hImg.addEventListener('load',function(){try{hc=document.createElement('canvas');hc.width=hImg.naturalWidth;hc.height=hImg.naturalHeight;hc.getContext('2d').drawImage(hImg,0,0)}catch(e){hc=null}});
   function onHand(x,y){var b=hImg.getBoundingClientRect();if(x<b.left||x>b.right||y<b.top||y>b.bottom)return false;if(!hc)return true;
