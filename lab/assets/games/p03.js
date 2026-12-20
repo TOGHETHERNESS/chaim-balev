@@ -58,7 +58,7 @@ function myHeart(g){return new Promise(function(done){
   function dh(){ht.innerHTML=heart(col,lvl)}dh();
   FE.forEach(function(f){var b=g.el('button','stk',f[0]);b.style.borderBottom='4px solid '+f[1];b.onclick=function(){v.querySelectorAll('.fe .stk').forEach(function(x){x.classList.remove('ok')});b.classList.add('ok');col=f[1];fe=f[0];dh();g.sfx.ok()};v.querySelector('.fe').appendChild(b)});
   ht.onclick=function(){lvl=lvl>=1?.2:Math.round((lvl+.2)*10)/10;dh();g.sfx.note(300+lvl*500)};
-  bd.onclick=function(e){var r=bd.getBoundingClientRect();if(!star){star=g.el('div','','⭐');star.style.cssText='position:absolute;font-size:26px;transform:translate(-50%,-50%);pointer-events:none';bd.appendChild(star)}
+  bd.onclick=function(e){var r=bd.getBoundingClientRect();if(!star){star=g.el('div','',g.ic('star'));star.style.cssText='position:absolute;font-size:26px;transform:translate(-50%,-50%);pointer-events:none';bd.appendChild(star)}
     star.style.left=(e.clientX-r.left)+'px';star.style.top=(e.clientY-r.top)+'px';g.sfx.sticker()};
   v.querySelector('[data-ok]').onclick=function(){if(!fe){g.toast('בַּחֲרוּ רֶגֶשׁ');return}if(!lvl){g.toast('מַלְּאוּ אֶת הַלֵּב');return}if(!star){g.toast('סַמְּנוּ כּוֹכָב בַּגּוּף');return}
     g.store.set(function(s){s.heart3={fe:fe,lvl:lvl,t:Date.now()}});g.sfx.chime();v.close();done()};

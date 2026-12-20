@@ -28,7 +28,7 @@ City.start({
       await g.focus((s[0]+s[2])/2,s[1]+4,1.8);
       var num=g.tag(''+(i+1),s[0]-4,s[1]-10);
       var mh=g.el('div','w',heart('#e53935',(i+1)/5));mh.style.left=(s[0]+3)+'%';mh.style.top=(s[1]-9)+'%';mh.style.width='2.6%';g.world.appendChild(mh);
-      var b=g.bubble('😤',s[0],s[1]-12);
+      var b=g.bubble(g.ic('feel:anger').replace('class="ic"','class="ic big"'),s[0],s[1]-12);
       await g.say('<b>תַּחֲנָה '+(i+1)+' – '+s[4]+':</b> '+s[5],'וּמָה הִלֵּל?');b.remove();
       if(s[6]){
         g.say('הָאִישׁ צוֹעֵק וְהַכַּעַס שֶׁלּוֹ הוֹלֵךְ וְגָדֵל. מָה עוֹנֶה הִלֵּל?');
@@ -36,7 +36,7 @@ City.start({
           {html:'סוֹגֵר אֶת הַדֶּלֶת בִּטְרִיקָה',ok:false,hint:'הִלֵּל לֹא מְאַבֵּד אֶת הַסַּבְלָנוּת. נַסּוּ שׁוּב.'}]));
         var hb=g.bubble(i===4?'בְּנִי, לָמָּה אַתָּה כּוֹעֵס?':'בְּנִי, מָה אַתָּה צָרִיךְ?',s[2],s[3]-13);g.sfx.chime();
         await g.say('הִלֵּל: '+s[6],'הַמְשֵׁךְ');hb.remove();
-      } else {var bag=g.el('div','w peel','<div class="zs" style="font-size:calc(34px / var(--z,1))">💰</div>');bag.style.left=(s[0]+5)+'%';bag.style.top=(s[1]+4)+'%';g.world.appendChild(bag);g.sfx.sticker()}
+      } else {var bag=g.el('div','w peel','<div class="zs" style="font-size:calc(34px / var(--z,1))">'+g.ic('moneybag')+'</div>');bag.style.left=(s[0]+5)+'%';bag.style.top=(s[1]+4)+'%';g.world.appendChild(bag);g.sfx.sticker()}
       /* השקיה סבלנית */
       await g.focus(50.9,66,1.5);
       await water(g,i);
@@ -61,7 +61,7 @@ City.start({
 function water(g,i){return new Promise(function(done){
   g.say('הַשְׁקוּ אֶת הָעֵץ: לַחֲצוּ וְהַחֲזִיקוּ עַל הַמַּזְלֵף עַד שֶׁהַטַּבַּעַת מִתְמַלֵּאת. אִם מְמַהֲרִים – הַמַּיִם נִשְׁפָּכִים!');
   var tray=g.el('div','cb-tray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
-  var b=g.el('button','stk','<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#e8eef0" stroke-width="8"/><circle class="pr" cx="42" cy="42" r="36" fill="none" stroke="#3cbfd4" stroke-width="8" stroke-dasharray="226" stroke-dashoffset="226" stroke-linecap="round" transform="rotate(-90 42 42)"/><text x="42" y="52" text-anchor="middle" font-size="30">🚿</text></svg><span>מַשְׁקִים בְּסַבְלָנוּת</span>');
+  var b=g.el('button','stk','<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#e8eef0" stroke-width="8"/><circle class="pr" cx="42" cy="42" r="36" fill="none" stroke="#3cbfd4" stroke-width="8" stroke-dasharray="226" stroke-dashoffset="226" stroke-linecap="round" transform="rotate(-90 42 42)"/><image href="'+g.A('ic/wateringcan.webp')+'" x="22" y="22" width="40" height="40"/></svg><span>מַשְׁקִים בְּסַבְלָנוּת</span>');
   b.style.touchAction='none';tray.appendChild(b);var pr=b.querySelector('.pr'),t0=0,raf,drops;
   function tick(){var k=Math.min(1,(Date.now()-t0)/3000);pr.setAttribute('stroke-dashoffset',226-226*k);if(k>=1){end(true)}else raf=requestAnimationFrame(tick)}
   function end(ok){cancelAnimationFrame(raf);clearInterval(drops);if(ok){t0=-1;tray.remove();done()}}

@@ -59,7 +59,7 @@ function afrat(g,s){return new Promise(function(done){
     '<div class="afcol"><h3>אַחֲרֵי</h3><div class="afimg q">?</div>'+col('p','פַּרְשָׁנוּת','?','new')+col('r','רֶגֶשׁ','?','new')+col('t','תְּגוּבָה','?','new')+'</div></div>'+
     '<p class="ask" style="margin-top:.5em;font-family:Oliver;color:#e2357b"></p><div class="opts" style="display:flex;flex-direction:column;gap:8px"></div></div>',{noclose:true});
   var steps=[['p','אֵיזוֹ פַּרְשָׁנוּת חֲדָשָׁה אֶפְשָׁר לָתֵת?'],['r','וְעַכְשָׁיו – מָה הָרֶגֶשׁ?'],['t','וּמָה הַתְּגוּבָה הַחֲדָשָׁה?']],i=0;
-  function step(){if(i>=steps.length){v.querySelector('.afimg.q').innerHTML='☀';v.querySelector('.afimg.q').classList.add('sun');g.sfx.chime();
+  function step(){if(i>=steps.length){v.querySelector('.afimg.q').innerHTML=g.ic('sun');v.querySelector('.afimg.q').classList.add('sun');g.sfx.chime();
       var o=v.querySelector('.opts');o.innerHTML='<div class="btns"><button class="go">הַקִּנְאָה הָפְכָה לְאוֹר!</button></div>';o.querySelector('button').onclick=function(){v.close();done()};return}
     var st=steps[i];v.querySelector('.ask').textContent=st[1];var o=v.querySelector('.opts');o.innerHTML='';setTimeout(function(){var a=v.querySelector('.ask');a.scrollIntoView({block:'start',behavior:'smooth'})},i?500:900);
     g.shuffle(s[st[0]]).forEach(function(c){var b=g.el('button','stk',c[0]);b.onclick=function(){if(!c[1]){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();return}

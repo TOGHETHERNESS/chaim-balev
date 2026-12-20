@@ -29,18 +29,18 @@ City.start({
       var h=g.hot(s[0],s[1],9,null,true);h.style.borderRadius='8%';h.style.height='15em';h.style.pointerEvents='none';
       g.say('<b>מָסָךְ '+(i+1)+':</b> '+s[2]+'<br>אֵיךְ מְשַׁתְּפִים נָכוֹן?');
       var wrong=g.shuffle(R.filter(function(r,k){return k!==s[3]})).slice(0,2);
-      await g.choose(g.shuffle([R[s[3]]].concat(wrong)).map(function(r){return {html:'📻 '+r[0],ok:r===R[s[3]],hint:'הַתֶּדֶר לֹא מְכֻוָּן... חִשְׁבוּ: מָה הַבְּעָיָה בַּשִּׁדּוּר הַזֶּה?'}}));
+      await g.choose(g.shuffle([R[s[3]]].concat(wrong)).map(function(r){return {html:g.ic('radio')+' '+r[0],ok:r===R[s[3]],hint:'הַתֶּדֶר לֹא מְכֻוָּן... חִשְׁבוּ: מָה הַבְּעָיָה בַּשִּׁדּוּר הַזֶּה?'}}));
       h.remove();air.classList.add('lit');g.sfx.chime();
       g.tag('✓ '+R[s[3]][0]+'<br><span class="en" style="font-size:.8em">'+R[s[3]][1]+'</span>',s[0],s[1]+10);
       await g.wait(1200);
     }
     await g.focus(50,40,1);
-    await g.say('כָּל הַמָּסַכִּים מְשַׁדְּרִים נָכוֹן! עַכְשָׁיו תּוֹרְכֶם לָשֶׁבֶת מוּל הַמִּיקְרוֹפוֹן.','לַמִּיקְרוֹפוֹן 🎙');
+    await g.say('כָּל הַמָּסַכִּים מְשַׁדְּרִים נָכוֹן! עַכְשָׁיו תּוֹרְכֶם לָשֶׁבֶת מוּל הַמִּיקְרוֹפוֹן.','לַמִּיקְרוֹפוֹן '+g.ic('mic'));
     g.hush();
     await new Promise(function(r){var FE=['שָׂמֵחַ/ה','עָצוּב/ה','כּוֹעֵס/ת','דּוֹאֵג/ת','מְאֻכְזָב/ת','נִרְגָּשׁ/ת'];
       var v=g.scroll('<h2>הַשִּׁדּוּר שֶׁלִּי</h2><div class="body"><p style="font-size:1.2em">"אֲנִי מַרְגִּישׁ/ה <b class="f" style="color:#e2357b">___</b> כִּי <input class="c" maxlength="40" style="border:0;border-bottom:2px dashed #3d2f6b;background:transparent;font:inherit;width:9em" placeholder="...">"</p>'+
         '<div class="fe" style="display:flex;flex-wrap:wrap;gap:8px;margin:.5em 0"></div><p><b>לְמִי</b> אֲשַׁדֵּר?</p><div class="to" style="display:flex;flex-wrap:wrap;gap:8px"></div>'+
-        '<p class="en" style="text-align:left;margin-top:.5em;color:#b8326b">I feel ___ because ___.</p></div><div class="btns"><button class="go" data-ok>🔴 מְשַׁדְּרִים!</button></div>',{noclose:true});
+        '<p class="en" style="text-align:left;margin-top:.5em;color:#b8326b">I feel ___ because ___.</p></div><div class="btns"><button class="go" data-ok>'+g.ic('onair')+' מְשַׁדְּרִים!</button></div>',{noclose:true});
       var fe=null,to=null;FE.forEach(function(f){var b=g.el('button','stk',f);b.onclick=function(){fe=f;v.querySelector('.f').textContent=f;v.querySelectorAll('.fe .stk').forEach(function(x){x.classList.toggle('ok',x===b)});g.sfx.ok()};v.querySelector('.fe').appendChild(b)});
       ['אַבָּא','אִמָּא','הַמּוֹרָה','חָבֵר/ה טוֹב/ה'].forEach(function(f){var b=g.el('button','stk',f);b.onclick=function(){to=f;v.querySelectorAll('.to .stk').forEach(function(x){x.classList.toggle('ok',x===b)});g.sfx.ok()};v.querySelector('.to').appendChild(b)});
       v.querySelector('[data-ok]').onclick=function(){var c=v.querySelector('.c').value.trim();if(!fe||!c||!to){g.toast('הַשְׁלִימוּ אֶת הַמִּשְׁפָּט');return}

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#2f7d5c">
 <title>חיים בלב · בית המשפט</title>
 <link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="assets/core/city.css">
@@ -41,8 +42,8 @@ City.start({
       await g.focus(c.at[0],c.at[1],1.7);
       var b=g.bubble(c.bubble,c.who[0],c.who[1]);
       await g.say('תִּיק '+c.n+': "'+c.bubble+'" מָה פְּסַק הַדִּין, כְּבוֹד הַשּׁוֹפֵט/ת?');
-      await g.choose([{html:'🔨 אָשֵׁם!',ok:false,hint:'רֶגַע... שׁוֹפֵט טוֹב לֹא מַחְלִיט לִפְנֵי שֶׁהוּא בּוֹדֵק אֶת כָּל הָרְאָיוֹת. אוּלַי יֵשׁ פֹּה מַשֶּׁהוּ שֶׁלֹּא רָאִינוּ?'},
-                      {html:'🔍 קֹדֶם בּוֹדְקִים רְאָיוֹת'}]);
+      await g.choose([{html:g.ic('gavel')+' אָשֵׁם!',ok:false,hint:'רֶגַע... שׁוֹפֵט טוֹב לֹא מַחְלִיט לִפְנֵי שֶׁהוּא בּוֹדֵק אֶת כָּל הָרְאָיוֹת. אוּלַי יֵשׁ פֹּה מַשֶּׁהוּ שֶׁלֹּא רָאִינוּ?'},
+                      {html:g.ic('magnifier')+' קֹדֶם בּוֹדְקִים רְאָיוֹת'}]);
       await g.say('קַחוּ אֶת זְכוּכִית הַמַּגְדֶּלֶת וְחַפְּשׂוּ בַּתְּמוּנָה: מָה עוֹד קָרָה כָּאן?');
       await magnify(g,c);
       g.sfx.chime();g.focus((c.tp[0]+c.at[0])/2,c.at[1],1.5);
@@ -51,7 +52,7 @@ City.start({
       var tb={remove:function(){}};
       b.style.opacity=.35;
       await g.say('נִמְצְאָה רְאָיָה! "'+c.truth+'" עַכְשָׁיו מָה פְּסַק הַדִּין?');
-      await g.choose([{html:'⚖️ לְכַף זְכוּת!'},{html:'🔨 אָשֵׁם!',ok:false,hint:'הִסְתַּכְּלוּ שׁוּב עַל הָרְאָיָה... זֶה קָרָה בְּכַוָּנָה?'}]);
+      await g.choose([{html:g.ic('scales')+' לְכַף זְכוּת!'},{html:g.ic('gavel')+' אָשֵׁם!',ok:false,hint:'הִסְתַּכְּלוּ שׁוּב עַל הָרְאָיָה... זֶה קָרָה בְּכַוָּנָה?'}]);
       g.sfx.thud();setTimeout(g.sfx.thud,180);
       g.tag('לְכַף זְכוּת ✓',c.at[0],c.at[1]+12);
       var p=g.camera.toScreen(c.at[0],c.at[1]);g.sparks(p.x,p.y,18);
