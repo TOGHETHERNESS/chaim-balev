@@ -13,7 +13,7 @@ var PLACES=['מִגְדַּל הַתַּצְפִּית','שַׁעַר הָעִי
 /* ---------- שמירת התקדמות (בדפדפן בלבד) ---------- */
 var KEY='chaimbalev.v1'+(/\/lab\//.test(location.pathname)?'.lab':'');
 /* טקסט חופשי שהילד כותב לא נשמר במכשיר – רק סימון שהמשימה בוצעה */
-var PRIVATE=['patience','kudos','share','broadcast','light','flex','heart3'];
+var PRIVATE=['patience','kudos','share','broadcast','light','flex','heart3','judge','today'];
 function norm(s){if(!s||typeof s!=='object'||Array.isArray(s))s={};['done','stk','nitz','eng'].forEach(function(k){if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]={}});
   ['name','cls','fav','lead','calm','avatar'].forEach(function(k){if(s[k]!=null&&typeof s[k]!=='string')delete s[k]});
   Object.keys(s.done).forEach(function(k){var d=s.done[k];if(!d||typeof d!=='object')s.done[k]={t:0};else if(typeof d.sig!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(d.sig))delete d.sig});
@@ -231,6 +231,13 @@ function start(cfg){
       return new Promise(function(res){options.forEach(function(o,i){var b=el('button','stk',o.html);if(opt.nums)b.insertAdjacentHTML('afterbegin','<span class="num">'+(i+1)+'</span>');
         b.onclick=function(){if(o.ok===false){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');Sfx.soft();if(o.hint)api.say(o.hint);return}
           b.classList.add('ok');Sfx.ok();setTimeout(function(){tray.remove();res(o)},opt.keep||380)};tray.appendChild(b)})})},
+    /* שעון משחק (לא חוסם): מחזיר {stop()→שניות, over, add(n)} */
+    timer:function(sec,icon){var hud=el('div','stormhud solo','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+sec+'</b></span>'+(icon?'<span class="ct"></span>':''));
+      hud.setAttribute('data-nodrag','');document.body.appendChild(hud);var t0=Date.now(),T={over:false,hud:hud,
+      set:function(h){var c=hud.querySelector('.ct');if(c)c.innerHTML=h},
+      stop:function(){clearInterval(iv);hud.remove();return Math.round((Date.now()-t0)/1000)}};
+      var iv=setInterval(function(){var q=Math.max(0,sec-(Date.now()-t0)/1000);hud.querySelector('b').textContent=Math.ceil(q);hud.querySelector('.r').style.strokeDashoffset=113*(1-q/sec);
+        hud.classList.toggle('low',q<sec*.2);if(q<=0&&!T.over){T.over=true;hud.classList.add('out');toast('הַזְּמַן נִגְמַר – אֲבָל מַמְשִׁיכִים עַד הַסּוֹף!')}},250);return T},
     /* סיום: חתימה על המגילה */
     finish:function(extra){return finish(extra)}
   };

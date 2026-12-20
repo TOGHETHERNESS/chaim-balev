@@ -59,7 +59,10 @@ City.start({
       await g.choose(g.shuffle(PY).map(function(x){return {html:x[0],ok:x===q,hint:'לֹא בְּדִיּוּק... קִרְאוּ שׁוּב אֶת הַתֵּאוּר'}}));
       hh.remove();g.tag(q[0],q[1],q[2],j===3?'pink':'');g.toast(q[3].split('–')[0]);
     }
-    await g.say('רַק הָאָדָם – הַ"מְּדַבֵּר" – יָכוֹל לוֹמַר: "אֲנִי מַרְגִּישׁ/ה..." <span class="en">I feel happy.</span>','לַחֲתִימָה');
+    await g.say('רַק הָאָדָם – הַ"מְּדַבֵּר" – יָכוֹל לוֹמַר: "אֲנִי מַרְגִּישׁ/ה...". וְעַכְשָׁיו הַשַּׁעַר <b>שֶׁלָּכֶם</b>: אֵיזֶה רֶגֶשׁ דָּפַק אֶצְלְכֶם בַּשַּׁעַר הַיּוֹם – בַּכִּתָּה, בַּהַפְסָקָה אוֹ בַּבַּיִת?');
+    var mine=await g.choose(g.shuffle(F).slice(0,7).map(function(x){return {html:'<img class="ic" src="'+g.A('feel/'+x[0]+'.webp')+'" alt="">'+x[1],f:x}}));
+    g.store.set(function(s){s.today=1});
+    await g.say('"מִי אַתָּה?" – "אֲנִי <b>'+mine.f[1]+'</b>!" נְתַתֶּם לוֹ שֵׁם – וְעַכְשָׁיו אַתֶּם הַמְּפַקְּדִים עָלָיו. <span class="en">I feel...</span>','לַחֲתִימָה');
     g.finish();
   }
 });

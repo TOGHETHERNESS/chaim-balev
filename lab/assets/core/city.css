@@ -417,8 +417,9 @@ body:has(.cb-veil) .cb-mute,body:has(.panel) .cb-mute,body:has(.cb-intro) .cb-mu
 
 /* טלפון לאורך: מגש עננים בשתי שורות (בלי גלילה הצידה), והשעון מעל המגש ולא על הכותרת */
 @media (max-aspect-ratio:1/1){
- .goldtray{flex-wrap:wrap;justify-content:center;overflow:visible;gap:2px 4px;max-width:98vw}
+ .goldtray{flex-wrap:wrap;justify-content:center;overflow:visible;gap:2px 4px;width:98vw;max-width:98vw;padding:4px 0}
  .goldtray .gc{width:min(31vw,150px)}
- .stormhud{top:auto;bottom:calc(env(safe-area-inset-bottom) + min(31vw,150px)*1.45 + 22px)}
- .stormhud.solo{bottom:calc(env(safe-area-inset-bottom) + 120px)}
+ .stormhud{top:auto;bottom:calc(env(safe-area-inset-bottom) + min(31vw,150px)*1.5 + 20px)}
+ .stormhud.solo{top:calc(max(8px,env(safe-area-inset-top)) + 250px);bottom:auto;left:6px;transform:none;flex-direction:column;gap:2px;padding:4px;border-radius:26px}
 }
+.stormhud.solo{z-index:60}

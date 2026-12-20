@@ -27,8 +27,8 @@ City.start({
     var hb=g.bubble('שְׁאַל, בְּנִי, שְׁאַל!',48.3,17);g.sfx.chime();
     await g.say('הִלֵּל עָנָה לוֹ כָּל פַּעַם בְּנַחַת וּבְסַבְלָנוּת – וְלֹא כָּעַס אַף פַּעַם. הָאִישׁ הִפְסִיד אֶת הַהִתְעָרְבוּת!','נִשְׂחַק');hb.remove();
     await g.focus(50.9,62,1.3);
-    var tries=await memory(g);
-    await g.say('מְצָאתֶם אֶת כָּל 6 הַזּוּגוֹת ב-'+tries+' נִסְיוֹנוֹת! מִשְׂחַק זִכָּרוֹן דּוֹרֵשׁ סַבְלָנוּת – לְחַכּוֹת, לִזְכֹּר וְלֹא לְמַהֵר. בְּדִיּוּק כְּמוֹ הִלֵּל.','לְהַשְׁקוֹת אֶת הָעֵץ');
+    var mm=await memory(g),tries=mm.tries,stars=tries<=9?3:tries<=13?2:1;
+    await g.say('מְצָאתֶם אֶת כָּל 6 הַזּוּגוֹת ב-'+tries+' נִסְיוֹנוֹת'+(mm.sec<=100?' וְתוֹךְ '+mm.sec+' שְׁנִיּוֹת':'')+'! '+Array(stars+1).join(g.ic('star'))+'<br> מִשְׂחַק זִכָּרוֹן דּוֹרֵשׁ סַבְלָנוּת – לְחַכּוֹת, לִזְכֹּר וְלֹא לְמַהֵר. בְּדִיּוּק כְּמוֹ הִלֵּל.','לְהַשְׁקוֹת אֶת הָעֵץ');
     await water(g);
     FRUIT.forEach(function(f,k){setTimeout(function(){var fr=g.put('<img src="'+g.A('city/fruit/f'+(k+1)+'.webp')+'" alt="" style="width:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))">',f[0],f[1],3.2);fr.classList.add('peel');g.sfx.note(520+k*70)},k*260)});
     await g.wait(1800);g.sparks&&g.sparks(50.9,62);g.toast('עֵץ הַסַּבְלָנוּת נָתַן פֵּרוֹת!');
@@ -50,7 +50,8 @@ var PAIRS=[['אָחִי הָרַס לִי אֶת הַמִּגְדָּל','נוֹ
 function memory(g){return new Promise(function(done){
   var cards=[];PAIRS.forEach(function(p,k){cards.push({k:k,t:p[0],a:1},{k:k,t:p[1],a:0})});cards=g.shuffle(cards);
   var v=g.scroll('<h2>זִכָּרוֹן שֶׁל סַבְלָנוּת</h2><div class="body"><p>הָפְכוּ שְׁנֵי קְלָפִים. מְצָאוּ <b style="color:#c2410c">מַצָּב מַרְגִּיז</b> וְאֶת <b style="color:#2e7d4f">הַתְּגוּבָה הַסַּבְלָנִית</b> שֶׁלּוֹ:</p>'+
-    '<div class="fr6" style="display:flex;justify-content:center;gap:6px;margin:.2em 0 .5em"></div><div class="mem"></div></div>',{noclose:true});
+    '<div class="tmr"><i></i></div><div class="fr6" style="display:flex;justify-content:center;gap:6px;margin:.2em 0 .5em"></div><div class="mem"></div></div>',{noclose:true});
+  var TIME=100,t0=Date.now(),bar=v.querySelector('.tmr i'),tk=setInterval(function(){var q=Math.max(0,1-(Date.now()-t0)/1000/TIME);bar.style.width=q*100+'%';bar.classList.toggle('low',q<.25)},250);
   var box=v.querySelector('.mem'),fr6=v.querySelector('.fr6'),open=[],lock=0,found=0,tries=0;
   for(var i=0;i<6;i++)fr6.innerHTML+='<img src="'+g.A('city/fruit/f'+(i+1)+'.webp')+'" alt="" style="height:30px;opacity:.18;filter:grayscale(1);transition:all .5s">';
   cards.forEach(function(c){var b=g.el('button','mc'+(c.a?' bad':' good'),'<span class="in"><span class="bk" style="background-image:url('+g.A('city/memory-back.webp')+')"></span><span class="fc">'+
@@ -60,7 +61,7 @@ function memory(g){return new Promise(function(done){
       if(open.length<2)return;tries++;var x=open[0],y=open[1];open=[];
       if(x.k===y.k&&x.a!==y.a){x.ok=y.ok=1;setTimeout(function(){x.b.classList.add('ok');y.b.classList.add('ok');g.sfx.chime();
           var f=fr6.children[x.k];f.style.opacity=1;f.style.filter='none';f.style.transform='scale(1.25)';setTimeout(function(){f.style.transform=''},400);
-          if(++found===6)setTimeout(function(){v.close();done(tries)},1200)},350)}
+          if(++found===6){clearInterval(tk);var sec=Math.round((Date.now()-t0)/1000);setTimeout(function(){v.close();done({tries:tries,sec:sec})},1200)}},350)}
       else{lock=1;setTimeout(function(){x.b.classList.remove('on');y.b.classList.remove('on');lock=0;if(tries%4===0)g.toast('סַבְלָנוּת... נַסּוּ לִזְכֹּר אֵיפֹה הָיָה כָּל קְלָף')},1300)}};
     box.appendChild(b)});
 })}
