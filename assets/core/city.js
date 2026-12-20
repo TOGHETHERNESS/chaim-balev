@@ -29,7 +29,8 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 
 /* ---------- צלילים (מסונתזים, רכים) ---------- */
 var ac=null;
-function ctx(){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+var MUTE=false;try{MUTE=localStorage.getItem('chaimbalev.mute')==='1'}catch(e){}
+function ctx(){if(MUTE)return null;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
 function tone(f,d,type,vol,when,slide){var a=ctx();if(!a)return;var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();
   o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -58,7 +59,7 @@ function sparks(x,y,n){for(var i=0;i<(n||14);i++){var s=el('i','spark');s.style.
   document.body.appendChild(s);setTimeout(s.remove.bind(s),1400)}}
 function ic(n){var f=n.indexOf('feel:')==0?'feel/'+n.slice(5):'ic/'+n;return '<img class="ic" src="'+A(f+'.webp')+'" alt="">'}
 function toast(t){var e=el('div','cb-toast',t);document.body.appendChild(e);setTimeout(e.remove.bind(e),1700)}
-function speak(text,lang){try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(text,lang){if(MUTE)return;try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* פילטרים של מכחול/כתם צבעי מים */
 function filters(){
@@ -271,5 +272,11 @@ function start(cfg){
   return api;
 }
 
+(function(){function mk(){if(document.querySelector('.cb-mute'))return;var b=el('button','cb-mute');
+  function upd(){b.innerHTML=ic(MUTE?'mute':'sound');b.setAttribute('aria-label',MUTE?'הַפְעָלַת צְלִילִים':'הַשְׁתָּקָה');b.setAttribute('aria-pressed',MUTE?'true':'false')}
+  b.onclick=function(e){e.stopPropagation();MUTE=!MUTE;try{localStorage.setItem('chaimbalev.mute',MUTE?'1':'0')}catch(x){}
+    if(MUTE){try{speechSynthesis.cancel()}catch(x){}if(ac&&ac.state==='running')ac.suspend()}else{var c=ctx();if(c)c.resume();Sfx.ok()}upd()};
+  upd();document.body.appendChild(b)}
+ if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
 window.City={ic:ic,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
 })();
