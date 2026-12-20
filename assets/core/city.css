@@ -379,3 +379,38 @@ body:has(.cb-veil) .cb-mute,body:has(.panel) .cb-mute,body:has(.cb-intro) .cb-mu
 .chips{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;margin:.4em 0}.chips .chip{min-height:48px}
 .chips .chip[aria-pressed="true"]{background:#2e7d4f;color:#fffdf4}
 @media (max-width:560px){.mc{aspect-ratio:1/1}.mc .fc{font-size:13px;gap:2px;padding:4px}.mc .fc .ic{width:26%}}
+.stormc{cursor:pointer;transition:transform .3s,opacity .5s,filter .3s}.stormc img{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.stormc b{position:absolute;inset:18% 10% 10%;display:grid;place-items:center;text-align:center;color:#fffdf4;font-family:Tamlil;font-weight:400;font-size:calc(19px / var(--z,1));line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.stormc.sel{filter:drop-shadow(0 0 10px rgba(255,214,110,.95));transform:translate(-50%,-50%) scale(1.06);animation:stormSh 2.4s ease-in-out infinite}
+@keyframes stormSh{50%{transform:translate(-50%,-50%) scale(1.06) translateX(4px)}}
+.stormc.gone{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+.goldw{pointer-events:none}.goldw img{width:100%;display:block;filter:drop-shadow(0 0 14px rgba(255,220,100,.85));animation:goldIn .8s cubic-bezier(.3,1.6,.5,1) both}@keyframes goldIn{from{transform:scale(.2);opacity:0}}
+.goldtray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:24;display:flex;gap:6px;max-width:min(96vw,900px);overflow-x:auto;padding:6px 8px;
+ background:rgba(14,24,64,.55);border-radius:18px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.goldtray .gc{flex:0 0 auto;width:clamp(104px,15vw,140px);padding:2px;border:0;background:none;touch-action:manipulation;transition:transform .2s,opacity .4s}
+.goldtray .gc img{width:100%;display:block}.goldtray .gc:active{transform:scale(.94)}.goldtray .gc.used{opacity:.18;filter:grayscale(1)}
+.goldtray .gc.no{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stormhud{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);z-index:24;display:flex;gap:12px;align-items:center;background:rgba(14,24,64,.6);color:#fffdf4;border-radius:30px;padding:4px 14px 4px 6px;font-family:Oliver}
+.stormhud .tm{position:relative;width:44px;height:44px;display:grid;place-items:center}.stormhud svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.stormhud circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:4}.stormhud circle.r{stroke:#ffd66e;stroke-dasharray:113;stroke-linecap:round;transition:stroke-dashoffset .25s}
+.stormhud.low circle.r{stroke:#ff7a8a}.stormhud.out .tm{opacity:.4}.stormhud .ct .ic{width:20px;height:20px;vertical-align:middle}
+.lightning{position:fixed;inset:0;z-index:13;pointer-events:none;background:rgba(235,240,255,.75);opacity:0}.lightning.go{animation:ltn .7s}
+@keyframes ltn{0%,100%{opacity:0}8%{opacity:.8}14%{opacity:.1}22%{opacity:.6}40%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lightning.go{animation:none}}
+.ord{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:480px;margin:.3em auto 0}
+.oc{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:none;box-shadow:0 2px 6px rgba(0,0,0,.3);touch-action:manipulation}
+.oc img{width:100%;display:block;aspect-ratio:300/332;object-fit:cover}.oc .n{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;display:none;place-items:center;background:#2e7d4f;color:#fffdf4;font-family:Oliver;font-size:20px;box-shadow:0 0 0 3px #fffdf4}
+.oc.ok .n{display:grid}.oc.ok img{filter:saturate(.6) brightness(.92)}.oc.no{animation:shake .4s}
+.tmr{height:10px;border-radius:6px;background:rgba(61,47,107,.15);overflow:hidden;margin:.2em 0 .4em}.tmr i{display:block;height:100%;width:100%;background:#ffc83d;transition:width .2s linear}.tmr i.low{background:#ff7a8a}
+.fl{position:relative;width:min(220px,60vw);margin:0 auto}.fl .sc{width:100%;display:block;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.fl .slot{position:absolute;left:-14px;bottom:-10px;width:44%;text-align:center}.fl .slot img{width:100%;display:block;animation:goldIn .6s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.fl .slot b{display:inline-block;background:#e2357b;color:#fffdf4;border-radius:10px;padding:0 .5em;font-weight:400;font-family:Oliver;font-size:.9em}
+.fo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fe2{display:flex;align-items:center;gap:6px;font-size:.95em}.fe2 img{width:42px;height:42px;object-fit:contain}
+/* סימון "כאן לוחצים" – בלי עיגולים: זוהר זהוב רך מבפנים + ניצוץ מצויר שמרחף מעל */
+.hot.ring{border:0!important;box-shadow:none!important;background:radial-gradient(closest-side,rgba(255,226,120,.42),rgba(255,214,110,.18) 55%,rgba(255,214,110,0) 100%);animation:hotGlow 2.6s ease-in-out infinite}
+.hot.ring::after{content:'';position:absolute;inset:auto;left:50%;top:-4px;width:clamp(22px,22%,40px);aspect-ratio:1;border:0;border-radius:0;transform:translate(-50%,-60%);opacity:1;
+ background:var(--spark) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,220,100,.9));animation:sparkBob 1.6s ease-in-out infinite}
+@keyframes hotGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes sparkBob{0%,100%{transform:translate(-50%,-60%) rotate(-8deg) scale(.9)}50%{transform:translate(-50%,-95%) rotate(8deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hot.ring,.hot.ring::after{animation:none}}
+.flymedal{position:fixed;width:54px;z-index:40;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}

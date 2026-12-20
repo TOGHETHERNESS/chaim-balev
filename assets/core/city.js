@@ -4,6 +4,7 @@
 'use strict';
 var BASE=(function(){var s=document.currentScript.src;return s.slice(0,s.indexOf('assets/core/'));})();
 var A=function(p){return BASE+'assets/'+p;};
+document.documentElement.style.setProperty('--spark','url('+A('ic/sparkle.webp')+')');
 /* מדבקות האלבום (המספר המודפס על המדבקה) לפי כפולה; 71–82 = "סיימתי שבוע" */
 function rng(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r}
 var STK=[rng(1,5),rng(6,14),rng(15,21),rng(22,29),rng(30,34),rng(35,39),rng(40,44),rng(45,48),rng(49,54),rng(55,60),rng(61,65),rng(66,70)];
@@ -282,7 +283,7 @@ function start(cfg){
   upd();document.body.appendChild(b)}
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
 /* לב מצויר (צבעי מים) שמתמלא בצבע מלמטה לפי level (0..1) */
-function heart(color,level,size){var u=A('city/heart.webp'),y=Math.round(100-100*Math.max(0,Math.min(1,level)));
+function heart(color,level,size){var u=A('city/heart-painted.webp'),y=Math.round(100-100*Math.max(0,Math.min(1,level)));
   return '<span class="ph" style="width:'+(size?size+'px':'100%')+'"><img src="'+u+'" alt=""><i style="background:'+color+';-webkit-mask-image:url('+u+');mask-image:url('+u+');clip-path:inset('+y+'% 0 0 0)"></i></span>'}
 window.City={ic:ic,heart:heart,saveImage:saveImage,start:start,store:Store,places:PLACES,sfx:Sfx,base:BASE,stickers:STK};
 })();

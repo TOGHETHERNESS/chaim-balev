@@ -1,6 +1,8 @@
 /* כפולה 12 · כיכר המסדר – טקס הדרגות: מפקדים על הרגשות, ומקבלים תעודה */
 (function(){
-var F=[[25,79,'פַּחַד'],[30,72,'אֹמֶץ'],[33.5,66,'עֶצֶב'],[36.5,61,'כַּעַס'],[39.5,56,'דְּאָגָה'],[73,57,'קִנְאָה'],[75.5,63,'רֹגַע'],[80,68,'תִּקְוָה'],[83,74,'שִׂמְחָה']];
+var F=[[25,79,'פַּחַד','מִי עוֹזֵר לִי לְהִזָּהֵר מִסַּכָּנָה?'],[30,72,'אֹמֶץ','מִי עוֹזֵר לִי לְנַסּוֹת דָּבָר חָדָשׁ – גַּם כְּשֶׁקָּשֶׁה?'],[33.5,66,'עֶצֶב','מִי מְגַלֶּה לִי שֶׁמַּשֶּׁהוּ הָיָה חָשׁוּב לִי – וְקוֹרֵא לְמִישֶׁהוּ לְחַבֵּק?'],
+ [36.5,61,'כַּעַס','מִי מְסַמֵּן לִי שֶׁמַּשֶּׁהוּ לֹא הוֹגֵן – כְּדֵי שֶׁאֲתַקֵּן בְּנַחַת?'],[39.5,56,'דְּאָגָה','מִי מַזְכִּיר לִי לְהִתְכּוֹנֵן לַמִּבְחָן?'],[73,57,'קִנְאָה','מִי מַרְאֶה לִי מָה אֲנִי רוֹצֶה – כְּדֵי שֶׁאֶשְׁתַּדֵּל בְּעַצְמִי?'],
+ [75.5,63,'רֹגַע','מִי עוֹזֵר לִי לַחְשֹׁב בִּבְהִירוּת לִפְנֵי שֶׁאֲנִי מַחְלִיט/ה?'],[80,68,'תִּקְוָה','מִי לוֹחֵשׁ לִי "יִהְיֶה טוֹב" – גַּם בְּיוֹם קָשֶׁה?'],[83,74,'שִׂמְחָה','מִי נוֹתֵן לִי כֹּחַ וְחֵשֶׁק לְשַׂחֵק וּלְשַׁתֵּף?']];
 var s0=document.createElement('script');s0.src='assets/core/cert.js';document.head.appendChild(s0);
 City.start({
   n:12, place:'כִּכַּר הַמִּסְדָּר', title:'מִסְדַּר הַנִּצָּחוֹן', pano:'pano12', ratio:2600/1523, start:[55,50,1],
@@ -14,15 +16,25 @@ City.start({
   declaration:'אֲנִי הַמְּפַקֵּד/ת שֶׁל הַלֵּב שֶׁלִּי, וְאַמְשִׁיךְ לְהוֹבִיל אוֹתוֹ לְטוֹב.',
   nitz:[76.5,10,2],
   game: async function(g){
-    await g.say('הָרְגָשׁוֹת עוֹמְדִים בְּשׁוּרוֹת וּמְחַכִּים לַמְּפַקֵּד/ת. אֲנִי אֶקְרָא בְּשֵׁם – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ הַנָּכוֹן, כְּדֵי שֶׁיִּתְיַצֵּב!','הַמִּסְדָּר מַתְחִיל! '+g.ic('drum'));
-    var order=g.shuffle(F);
+    /* מדליות התפקיד: לכל רגש יש תפקיד – והמפקד/ת מעניק/ה לו מדליה. נגד השעון */
+    await g.say('כָּל רֶגֶשׁ הוּא חַיָּל עִם <b>תַּפְקִיד</b> חָשׁוּב! אֲנִי אֲתָאֵר תַּפְקִיד – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ שֶׁעוֹשֶׂה אוֹתוֹ, וְהוּא יְקַבֵּל מֵדַלְיָה. יֵשׁ לָכֶם 90 שְׁנִיּוֹת!','מַתְחִילִים '+g.ic('medal'));
+    var order=g.shuffle(F),TIME=90,t0=Date.now(),miss=0;
+    var hud=g.el('div','stormhud','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/9 '+g.ic('medal')+'</span>');document.body.appendChild(hud);
+    var tk=setInterval(function(){var q=Math.max(0,TIME-(Date.now()-t0)/1000);hud.querySelector('b').textContent=Math.ceil(q);hud.querySelector('.r').style.strokeDashoffset=113*(1-q/TIME);hud.classList.toggle('low',q<15);if(q<=0)hud.classList.add('out')},250);
     for(var i=0;i<order.length;i++){var f=order[i];
       await g.focus(f[0]<55?32:78,66,1.5);
-      await new Promise(function(res){g.say('<b style="font-family:Oliver;font-size:1.3em;color:#e2357b">'+f[2]+', הִתְיַצֵּב!</b> <small>('+(i+1)+'/'+order.length+')</small>');
+      await new Promise(function(res){var wrongs=0;g.say('<b>'+(i+1)+'/9</b> '+f[3]);
         var hs=F.filter(function(x){return !x.ok}).map(function(x){return g.hot(x[0],x[1],2.8,function(e,h){
-          if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{g.sfx.soft();g.toast('זֶה '+x[2])}},true)})});
-      g.sfx.stamp();g.tag(f[2]+' '+g.ic('hand'),f[0],f[1]+8,'pink');var p=g.camera.toScreen(f[0],f[1]);g.sparks(p.x,p.y,10);
+          if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{wrongs++;miss++;g.sfx.soft();g.toast(wrongs>1?'רֶמֶז: זֶה '+f[2]:'זֶה '+x[2]+' – לֹא הַתַּפְקִיד שֶׁלּוֹ')}})})});
+      /* המדליה עפה מהיד אל הרגש */
+      var hand=document.querySelector('.cb-hand img'),hr=hand?hand.getBoundingClientRect():{left:innerWidth-80,top:innerHeight-120,width:60,height:60},to=g.camera.toScreen(f[0],f[1]);
+      var md=g.el('img','flymedal');md.src=g.A('ic/medal.webp');md.alt='';md.style.left=(hr.left+hr.width*.5)+'px';md.style.top=(hr.top+hr.height*.3)+'px';document.body.appendChild(md);
+      g.sfx.tick();await new Promise(function(ok){md.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate('+(to.x-hr.left-hr.width*.5)+'px,'+(to.y-hr.top-hr.height*.3-60)+'px) translate(-50%,-50%) scale(1.3)',offset:.6},{transform:'translate('+(to.x-hr.left-hr.width*.5)+'px,'+(to.y-hr.top-hr.height*.3)+'px) translate(-50%,-50%) scale(.8)'}],{duration:800,easing:'ease-in-out',fill:'forwards'}).onfinish=ok});
+      md.remove();g.sfx.stamp();var pm=g.put('<img src="'+g.A('ic/medal.webp')+'" alt="מֵדַלְיָה" style="width:100%;display:block">',f[0]+1.2,f[1]+1,2.2);pm.classList.add('peel');
+      g.tag(f[2],f[0],f[1]+8,'pink');g.sparks(to.x,to.y,10);hud.querySelector('.ct').innerHTML=(i+1)+'/9 '+g.ic('medal');
     }
+    clearInterval(tk);var sec=Math.round((Date.now()-t0)/1000);hud.remove();
+    await g.say(sec<=TIME?'<b>מְפַקֵּד/ת מְהִירָה!</b> חִלַּקְתֶּם 9 מֵדַלְיוֹת תּוֹךְ '+sec+' שְׁנִיּוֹת'+(miss?'':' – בְּלִי טָעוּת אַחַת')+'. אֵין רֶגֶשׁ "רַע": לְכָל אֶחָד תַּפְקִיד – וְהַמְּפַקֵּד/ת מַחְלִיט/ה מָה עוֹשִׂים אִתּוֹ.':'<b>כָּל הַכָּבוֹד!</b> לְכָל רֶגֶשׁ יֵשׁ תַּפְקִיד – וְהַמְּפַקֵּד/ת מַחְלִיט/ה מָה עוֹשִׂים אִתּוֹ.','הַמְשֵׁךְ');
     g.toast('כָּל הָרְגָשׁוֹת מַצְדִּיעִים!');g.sfx.chime();
     await g.focus(56,30,1.5);
     await g.say('וְעַכְשָׁיו – חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר מַצְדִּיעִים לָכֶם לְיַד דּוּכַן הַנְּאוּם. הִגִּיעַ הַזְּמַן לִתְעוּדָה!','לַתְּעוּדָה '+g.ic('medal'));

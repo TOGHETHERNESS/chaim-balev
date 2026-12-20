@@ -1,12 +1,12 @@
-/* כפולה 11 · גשר הסליחה – הסיפור של רבי אלעזר, ובניית גשר מקרשי סליחה */
+/* כפולה 11 · גשר הסליחה – סיפור רבי אלעזר מונפש, אתגר סדר הסיפור (עם שעון), רגשות, ובניית גשר מקרשי סליחה */
 (function(){
-var ST=[ // [x,y, סיפור, רגש נכון [key,שם], ...]
- [91,38,'רַבִּי אֶלְעָזָר חוֹזֵר מִבֵּית הַמִּדְרָשׁ, רוֹכֵב עַל חֲמוֹר. הוּא שָׂמֵחַ וּקְצָת גֵּאֶה בְּעַצְמוֹ: "לָמַדְתִּי הַיּוֹם הַרְבֵּה תּוֹרָה!"',['joy','שִׂמְחָה וְגַאֲוָה']],
- [76,38,'אִישׁ אוֹמֵר: "שָׁלוֹם עָלֶיךָ, רַבִּי!" רַבִּי אֶלְעָזָר לֹא עוֹנֶה, וְאוֹמֵר: "כַּמָּה מְכֹעָר הָאִישׁ הַזֶּה!" מָה מַרְגִּישׁ הָאִישׁ?',['lonely','עֶלְבּוֹן']],
- [59,36,'הָאִישׁ עוֹנֶה בְּשֶׁקֶט: "לֵךְ וֶאֱמֹר לָאֻמָּן שֶׁעָשָׂה אוֹתִי: כַּמָּה מְכֹעָר הַכְּלִי שֶׁעָשִׂיתָ!" מָה מַרְגִּישׁ רַבִּי אֶלְעָזָר?',['embarrassment','בּוּשָׁה']],
- [45,38,'רַבִּי אֶלְעָזָר מֵבִין שֶׁפָּגַע, יוֹרֵד מֵהַחֲמוֹר: "סְלַח לִי!" הָאִישׁ: "לֹא אֶסְלַח, עַד שֶׁתֵּלֵךְ לָאֻמָּן שֶׁעָשָׂה אוֹתִי."',['sadness','חֲרָטָה (מִצְטַעֵר)']],
- [32,36,'אַנְשֵׁי הָעִיר מְבַקְּשִׁים: "סְלַח לוֹ, הוּא גָּדוֹל בַּתּוֹרָה." הָאִישׁ: "בִּשְׁבִילְכֶם אֶסְלַח, אִם לֹא יִתְרַגֵּל לְדַבֵּר כָּךְ."',['calm','הֲקָלָה (קַל יוֹתֵר בַּלֵּב)']],
- [17,36,'רַבִּי אֶלְעָזָר נִכְנָס לְבֵית הַמִּדְרָשׁ וּמְלַמֵּד: "לְעוֹלָם יְהֵא אָדָם רַךְ כַּקָּנֶה וְאַל יְהֵא קָשֶׁה כָּאֶרֶז."',['joy','שִׂמְחָה']]];
+var ST=[ // [x,y, קריינות, רגש [key,שם], בועות [[טקסט,x,y]], רמז לסדר, שאלת הרגש]
+ [91,38,'רַבִּי אֶלְעָזָר חוֹזֵר מִבֵּית הַמִּדְרָשׁ, רוֹכֵב עַל חֲמוֹר. הוּא שָׂמֵחַ וּקְצָת גֵּאֶה בְּעַצְמוֹ.',['proud','שִׂמְחָה וְגַאֲוָה'],[['"לָמַדְתִּי הַיּוֹם הַרְבֵּה תּוֹרָה!"',84,26]],'רַבִּי אֶלְעָזָר רוֹכֵב לְבַד עַל הַחֲמוֹר','מָה מַרְגִּישׁ <b>רַבִּי אֶלְעָזָר</b> כְּשֶׁהוּא חוֹזֵר מֵהַלִּמּוּד?'],
+ [76,38,'אִישׁ פָּשׁוּט אוֹמֵר לוֹ שָׁלוֹם. רַבִּי אֶלְעָזָר לֹא עוֹנֶה לְשָׁלוֹמוֹ – וְאוֹמֵר מִלִּים פּוֹגְעוֹת.',['offended','עֶלְבּוֹן'],[['"שָׁלוֹם עָלֶיךָ, רַבִּי!"',80,30],['"כַּמָּה מְכֹעָר הָאִישׁ הַזֶּה!"',68,19]],'הָאִישׁ מְנוֹפֵף לְשָׁלוֹם','מָה מַרְגִּישׁ <b>הָאִישׁ</b> כְּשֶׁאוֹמְרִים עָלָיו "מְכֹעָר"?'],
+ [59,36,'הָאִישׁ עוֹנֶה בְּשֶׁקֶט – וְרַבִּי אֶלְעָזָר מַבִּיט בּוֹ בְּהַפְתָּעָה.',['embarrassment','בּוּשָׁה'],[['"לֵךְ וֶאֱמֹר לָאֻמָּן שֶׁעָשָׂה אוֹתִי: כַּמָּה מְכֹעָר הַכְּלִי שֶׁעָשִׂיתָ!"',62,23]],'הָאִישׁ עוֹנֶה בְּשֶׁקֶט, וְרַבִּי אֶלְעָזָר עוֹד עַל הַחֲמוֹר','מָה מַרְגִּישׁ <b>רַבִּי אֶלְעָזָר</b> כְּשֶׁהוּא מֵבִין מָה אָמַר?'],
+ [45,38,'רַבִּי אֶלְעָזָר יוֹרֵד מֵהַחֲמוֹר, הוֹלֵךְ אַחֲרָיו וּמְבַקֵּשׁ סְלִיחָה – אֲבָל הָאִישׁ עוֹד פָּגוּעַ.',['regret','חֲרָטָה (מִצְטַעֵר)'],[['"סְלַח לִי!"',49,21],['"לֹא אֶסְלַח..."',40,24]],'רַבִּי אֶלְעָזָר הוֹלֵךְ בָּרֶגֶל לְיַד הָאִישׁ','מָה מַרְגִּישׁ <b>רַבִּי אֶלְעָזָר</b> כְּשֶׁהוּא מְבַקֵּשׁ סְלִיחָה?'],
+ [32,36,'בַּשַּׁעַר מְחַכִּים אַנְשֵׁי הָעִיר וּמְבַקְּשִׁים מֵהָאִישׁ לִסְלֹחַ.',['relief','הֲקָלָה (קַל יוֹתֵר בַּלֵּב)'],[['"סְלַח לוֹ – הוּא גָּדוֹל בַּתּוֹרָה!"',23,27],['"בִּשְׁבִילְכֶם – אֶסְלַח."',35,20]],'אַנְשֵׁי הָעִיר מְבַקְּשִׁים','מָה מַרְגִּישׁ <b>רַבִּי אֶלְעָזָר</b> כְּשֶׁהָאִישׁ סוֹלֵחַ?'],
+ [17,36,'רַבִּי אֶלְעָזָר נִכְנָס לְבֵית הַמִּדְרָשׁ וּמְלַמֵּד אֶת כֻּלָּם מָה לָמַד הַיּוֹם.',['joy','שִׂמְחָה'],[['"לְעוֹלָם יְהֵא אָדָם רַךְ כַּקָּנֶה – וְאַל יְהֵא קָשֶׁה כָּאֶרֶז!"',19,21]],'נִכְנָסִים בַּשַּׁעַר לְבֵית הַמִּדְרָשׁ','מָה מַרְגִּישִׁים כֻּלָּם בַּסּוֹף, כְּשֶׁיֵּשׁ שָׁלוֹם?']];
 var ALL=[['proud','שִׂמְחָה וְגַאֲוָה'],['offended','עֶלְבּוֹן'],['embarrassment','בּוּשָׁה'],['regret','חֲרָטָה (מִצְטַעֵר)'],['relief','הֲקָלָה (קַל יוֹתֵר בַּלֵּב)'],['joy','שִׂמְחָה'],['anger','כַּעַס'],['fear','פַּחַד']];
 var ASK=['עוֹצְרִים וְאוֹמְרִים: טָעִיתִי','מְבִינִים מָה הַשֵּׁנִי הִרְגִּישׁ','אוֹמְרִים סְלִיחָה בְּלֵב שָׁלֵם','מְתַקְּנִים מָה שֶׁאֶפְשָׁר','מִשְׁתַּדְּלִים לֹא לַחֲזֹר עַל זֶה'];
 var FORG=['מַקְשִׁיבִים','מְקַבְּלִים אֶת הַסְּלִיחָה','פּוֹתְחִים דַּף חָדָשׁ'];
@@ -22,18 +22,28 @@ City.start({
   declaration:'אֲבַקֵּשׁ סְלִיחָה כְּשֶׁאֶפְגַּע, וְאֶסְלַח כְּשֶׁאֶהְיֶה מוּכָן/ה.',
   nitz:[22,80,2],
   game: async function(g){
-    await g.say('עִקְבוּ אַחֲרֵי הַסִּפּוּר מִ־1 עַד 6, וּבְכָל תַּחֲנָה הַדְבִּיקוּ אֶת הָרֶגֶשׁ הַנָּכוֹן.','לַתַּחֲנָה הָרִאשׁוֹנָה');
+    /* 1. הסיפור המונפש: המצלמה "הולכת" על הגשר מימין לשמאל, והדמויות מדברות בבועות */
+    await g.say('עַל הַגֶּשֶׁר הַזֶּה קָרָה סִפּוּר אֲמִתִּי מֵהַגְּמָרָא. צְפוּ בּוֹ – וְאַחַר כָּךְ יְחַכּוּ לָכֶם שְׁנֵי אֶתְגָּרִים!','▶ לַסִּפּוּר');
     for(var i=0;i<ST.length;i++){var s=ST[i];
-      await g.focus(s[0],s[1]+5,1.7);g.tag(''+(i+1),s[0],s[1]-14);
-      g.say('<b>'+(i+1)+'.</b> '+s[2]+'<br><b>אֵיזֶה רֶגֶשׁ?</b>');
-      var opts=g.shuffle([s[3]].concat(g.shuffle(ALL.filter(function(a){return a[0]!==s[3][0]})).slice(0,2)));
-      await g.choose(opts.map(function(a){return {html:'<img src="'+g.A('feel/'+a[0]+'.webp')+'" style="width:64px;height:64px;object-fit:contain;display:block;margin:0 auto .2em">'+a[1],ok:a===s[3],hint:'קִרְאוּ שׁוּב אֶת הַסִּפּוּר... מָה קוֹרֶה בַּלֵּב שֶׁלּוֹ?'}}));
-      var st=g.sticker(g.A('feel/'+s[3][0]+'.webp'),s[0]+5,s[1]-4,4.4,s[3][1]);
-      g.tag(s[3][1],s[0]+5,s[1]+2,'pink');await g.wait(500);
+      await g.focus(s[0]-3,s[1]+4,1.7);
+      await g.say('<b>'+(i+1)+'/6</b> '+s[2],'▶ צְפוּ');g.hush();
+      var bs=[];for(var k=0;k<s[4].length;k++){var b=s[4][k];await g.wait(k?1600:350);bs.push(g.bubble(b[0],b[1],b[2]));g.sfx.tick()}
+      await g.wait(600);
+      await g.choose([{html:i<ST.length-1?'הַמְשֵׁךְ ▶':'סוֹף הַסִּפּוּר'}]);
+      bs.forEach(function(b){b.remove()});
     }
-    /* בניית הגשר */
+    /* 2. אתגר: סדר הסיפור – נגד השעון */
+    await g.focus(55,45,1);
+    await g.say('<b>אֶתְגָּר 1:</b> הַתְּמוּנוֹת הִתְעַרְבְּבוּ! הַקִּישׁוּ עֲלֵיהֶן לְפִי הַסֵּדֶר – מֵהַהַתְחָלָה וְעַד הַסּוֹף. יֵשׁ לָכֶם 60 שְׁנִיּוֹת!','מַתְחִילִים');
+    g.hush();
+    var res=await order(g);
+    await g.say(res.fast?'<b>מְסֻדָּר וּמָהִיר!</b> סִדַּרְתֶּם אֶת הַסִּפּוּר תּוֹךְ '+res.sec+' שְׁנִיּוֹת.':'<b>יָפֶה!</b> הַסִּפּוּר מְסֻדָּר.','לְאֶתְגָּר 2');
+    /* 3. אתגר: מה הרגיש הלב בכל תמונה */
+    g.hush();
+    await feelings(g);
+    /* 4. בניית הגשר */
     await g.focus(55,57,1);
-    await g.say('עַכְשָׁיו בּוֹנִים אֶת הַגֶּשֶׁר! קֹדֶם 5 קְרָשִׁים מִצַּד <b>מִי שֶׁמְּבַקֵּשׁ סְלִיחָה</b>, אַחַר כָּךְ 3 מִצַּד <b>מִי שֶׁסּוֹלֵחַ</b>. בַּחֲרוּ אֶת הַקֶּרֶשׁ הַבָּא לְפִי הַסֵּדֶר.','לַפַּטִּישׁ '+g.ic('hammer'));
+    await g.say('עַכְשָׁיו בּוֹנִים אֶת הַגֶּשֶׁר! קֹדֶם 5 קְרָשִׁים מִצַּד <b>מִי שֶׁמְּבַקֵּשׁ סְלִיחָה</b>, אַחַר כָּךְ 3 מִצַּד <b>מִי שֶׁסּוֹלֵחַ</b>. בַּחֲרוּ אֶת הַקֶּרֶשׁ הַבָּא לְפִי הַסֵּדֶר.','בּוֹנִים');
     var PX=[88,80,72,64,56],FX=[24,32,40];
     for(var a=0;a<ASK.length;a++){
       g.say('מְבַקֵּשׁ/ת סְלִיחָה – קֶרֶשׁ '+(a+1)+' מִתּוֹךְ 5:');
@@ -47,9 +57,9 @@ City.start({
     }
     await g.say('נִשְׁאַר רַק הָאֶמְצַע... הַדְבִּיקוּ אֶת לֵב הַסְּלִיחָה – וְהַגֶּשֶׁר שָׁלֵם!');
     await g.choose([{html:g.ic('heart')+' סְלִיחָה'}]);
-    var hv=g.tag(g.ic('heart')+' סְלִיחָה',48,57,'pink');hv.style.fontSize='calc(30px / var(--z,1))';g.sfx.chime();var pp=g.camera.toScreen(48,57);g.sparks(pp.x,pp.y,30);
+    var hv=g.put(City.heart('#e2357b',1),48,57,4);g.sfx.chime();var pp=g.camera.toScreen(48,57);g.sparks(pp.x,pp.y,30);
     await g.say('הַגֶּשֶׁר שָׁלֵם! עוֹד שְׁאֵלָה: כְּשֶׁבָּאָה רוּחַ חֲזָקָה – מִי נִשְׁאָר לַעֲמֹד?');
-    await g.choose([{html:g.ic('reed')+' הַקָּנֶה הַגָּמִישׁ – מִתְכּוֹפֵף וְחוֹזֵר לַעֲמֹד'},{html:g.ic('cedar')+' הָאֶרֶז הַקָּשֶׁה',ok:false,hint:'הָאֶרֶז חָזָק וְקָשֶׁה – וּכְשֶׁבָּאָה רוּחַ חֲזָקָה הוּא נִשְׁבָּר...'}]);
+    await g.choose([{html:g.ic('reed')+' הַקָּנֶה הַגָּמִישׁ – מִתְכּוֹפֵף וְחוֹזֵר לַעֲמֹד'},{html:g.ic('cedar')+' הָאֶרֶז הַקָּשֶׁה',ok:false,hint:'הָאֶרֶז חָזָק וְקָשֶׁה – וּכְשֶׁבָּאָה רוּחַ חֲזָקָה הוּא נִשְׁבָּר. מִי מִתְכּוֹפֵף וְחוֹזֵר?'}]);
     g.hush();
     await new Promise(function(r){var v=g.scroll('<h2>קָנֶה אוֹ אֶרֶז?</h2><div class="body"><p>מָתַי הָיִיתִי גָּמִישׁ/ה וְוִתַּרְתִּי?</p>'+
       '<textarea maxlength="80" style="width:100%;height:80px;border-radius:10px;border:2px dashed #3d2f6b;background:rgba(255,255,255,.45);font:inherit;padding:.4em"></textarea>'+
@@ -58,11 +68,34 @@ City.start({
     g.finish();
   }
 });
+/* אתגר 1: מסדרים את 6 התמונות לפי סדר הסיפור, עם שעון */
+function order(g){return new Promise(function(done){var TIME=60,t0=Date.now(),next=0,wrong=0;
+  var v=g.scroll('<h2>מָה קָרָה קֹדֶם?</h2><div class="body"><p class="oq">הַקִּישׁוּ עַל הַתְּמוּנָה שֶׁל <b>הַהַתְחָלָה</b>:</p><div class="tmr"><i></i></div><div class="ord"></div></div>',{noclose:true});
+  var box=v.querySelector('.ord'),bar=v.querySelector('.tmr i');
+  g.shuffle(ST.map(function(s,i){return i})).forEach(function(i){var b=g.el('button','oc','<img src="'+g.A('city/p11/scene'+(i+1)+'.webp')+'" alt=""><span class="n"></span>');b.dataset.i=i;
+    b.onclick=function(){if(b.classList.contains('ok'))return;
+      if(i!==next){wrong++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();if(wrong%2===0)g.toast('רֶמֶז: '+ST[next][5]);return}
+      b.classList.add('ok');b.querySelector('.n').textContent=next+1;g.sfx.note(400+next*70);next++;
+      if(next===ST.length){clearInterval(tk);var sec=Math.round((Date.now()-t0)/1000);g.sfx.chime();setTimeout(function(){v.close();done({sec:sec,fast:sec<=TIME})},900)}
+      else v.querySelector('.oq').innerHTML='וּמָה קָרָה אַחַר כָּךְ? <b>תְּמוּנָה '+(next+1)+'</b>'};box.appendChild(b)});
+  var tk=setInterval(function(){var s=Math.max(0,1-(Date.now()-t0)/1000/TIME);bar.style.width=s*100+'%';bar.classList.toggle('low',s<.25)},200);
+})}
+/* אתגר 2: לכל תמונה – מדביקים את הרגש */
+function feelings(g){return new Promise(function(done){var k=0;
+  var v=g.scroll('<h2>מָה הִרְגִּישׁ הַלֵּב?</h2><div class="body"><div class="fl"><img class="sc" alt=""><div class="slot"></div></div><p class="fq"></p><div class="fo"></div></div>',{noclose:true});
+  var sc=v.querySelector('.sc'),fq=v.querySelector('.fq'),fo=v.querySelector('.fo'),slot=v.querySelector('.slot');
+  function show(){var s=ST[k];sc.src=g.A('city/p11/scene'+(k+1)+'.webp');slot.innerHTML='';fq.innerHTML='<b>'+(k+1)+'/6</b> '+s[6];fo.innerHTML='';
+    g.shuffle([s[3]].concat(g.shuffle(ALL.filter(function(a){return a[0]!==s[3][0]})).slice(0,3))).forEach(function(a){var b=g.el('button','stk fe2','<img src="'+g.A('feel/'+a[0]+'.webp')+'" alt="">'+a[1]);
+      b.onclick=function(){if(a!==s[3]){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');g.sfx.soft();g.toast('הִסְתַּכְּלוּ עַל הַפָּנִים בַּתְּמוּנָה...');return}
+        slot.innerHTML='<img src="'+g.A('feel/'+a[0]+'.webp')+'" alt=""><b>'+a[1]+'</b>';g.sfx.sticker();k++;setTimeout(function(){if(k<ST.length)show();else{v.close();done()}},1100)};fo.appendChild(b)})}
+  show();
+})}
 /* קרש: נופל למקומו ודופקים עליו פעמיים בפטיש */
 function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
   var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם '+g.ic('hammer'));p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
     if(hits===2){p.classList.add('nailed');p.onclick=null;setTimeout(r,250)}}})}
-var css=document.createElement('style');css.textContent='.plank{width:7.6%;min-height:3.4em;background:linear-gradient(#e7c08a,#c9965a);border:.15em solid #7a4f22;border-radius:.3em;color:#3d2410;'+
- 'font-size:calc(12px / var(--z,1));line-height:1.15;padding:.3em;animation:pop2 .4s both;box-shadow:0 0 0 .25em rgba(255,220,90,.8)}.plank.nailed{box-shadow:none}';
+var css=document.createElement('style');css.textContent='.plank{width:9.5%;aspect-ratio:420/150;background:url('+City.base+'assets/city/plank.webp) center/100% 100% no-repeat;border:0;color:#4a2a10;font-family:Tamlil;'+
+ 'font-size:calc(13px / var(--z,1));line-height:1.1;padding:.2em .9em;display:grid;place-items:center;text-align:center;text-shadow:0 1px 0 rgba(255,230,180,.6);animation:plankIn .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 0 .5em rgba(255,220,90,.9))}'+
+ '.plank.nailed{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}@keyframes plankIn{from{transform:translate(-50%,-160%) rotate(-8deg);opacity:0}}';
 document.head.appendChild(css);
 })();
