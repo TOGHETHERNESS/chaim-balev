@@ -33,7 +33,7 @@ City.start({
     await g.say('עַל כָּל מָסָךְ מִישֶׁהוּ מְשַׁתֵּף – אֲבָל לֹא בַּדֶּרֶךְ הַנְּכוֹנָה. כַּוְּנוּ אֶת הַשִּׁדּוּר: בַּחֲרוּ אֶת הַכְּלָל הַנָּכוֹן, וְנוּרַת ON AIR תִּדָּלֵק!','לַמָּסָךְ הָרִאשׁוֹן');
     for(var i=0;i<S.length;i++){var s=S[i];
       var bx=BOX[i];
-      await g.focus((bx[0]+bx[2])/2,(bx[1]+bx[3])/2,1.8);air.classList.remove('lit');
+      await g.focus((bx[0]+bx[2])/2,(bx[1]+bx[3])/2,innerHeight<520?1.25:1.8);air.classList.remove('lit');
       /* מסגרת זוהרת בגודל המסך עצמו (לא עיגול גדול שגולש לכותרת); "הַבְּעָיָה" כתובה בבועה של ניצוצי */
       var h=g.hot((bx[0]+bx[2])/2,(bx[1]+bx[3])/2,1,null,true);h.classList.add('scr9');h.style.width=(bx[2]-bx[0]+1.2)+'%';h.style.height=(bx[3]-bx[1]+2)+'%';h.style.pointerEvents='none';
       var lb={remove:function(){}};
@@ -86,4 +86,11 @@ var css=document.createElement('style');css.textContent=
  '.waves{position:fixed;left:50%;top:55%;width:40px;height:40px;z-index:70;pointer-events:none}.waves::before,.waves::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid #e2357b;animation:wv 1.1s ease-out 2}'+
  '.waves::after{animation-delay:.4s}@keyframes wv{to{transform:scale(12);opacity:0}}';
 document.head.appendChild(css);
+/* תוויות בעולם שנבלעות מתחת לכפתורי המסך: אותו כלל כמו במנוע (cb-tuck), אבל בדיקה תכופה – כדי שלא ייראו לרגע מתחת לכפתור בזמן תנועת המצלמה */
+(function(){var CH='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon,.cb-tray,.goldtray,.stormhud',WT='.world .tag,.world .nz-hide,.world .plank.nailed';
+  function hit(a,b){return a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2}
+  setInterval(function(){var cs=[].slice.call(document.querySelectorAll(CH)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&st.visibility!=='hidden'&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+    [].forEach.call(document.querySelectorAll(WT),function(t){var r=t.getBoundingClientRect(),u=false;for(var i=0;i<cs.length;i++)if(hit(r,cs[i])){u=true;break}t.classList.toggle('cb-tuck',u)})},100)})();
+/* מגש תשובות פתוח: הסרט וכפתור האנגלית מפנים מקום מיד (בלי מעבר), ותוויות שנבלעות נעלמות מיד */
+(function(){var st=document.createElement('style');st.textContent='body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{transition:none!important}.world .cb-tuck{transition:none!important}';document.head.appendChild(st)})();
 })();

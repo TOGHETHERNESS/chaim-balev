@@ -18,6 +18,8 @@ City.start({
   game: async function(g){
     /* סערת המחשבות: מתאימים לכל ענן-פחד את ענן-האור (מהמדבקות) שעונה לו – נגד השעון */
     var narrow=innerWidth<innerHeight*1.2,TIME=75;
+    /* טלפון צר: הכותרת הארוכה עולה על הסמל ועל העננים – מקטינים אותה מיד */
+    if(innerWidth<420){var tt=document.querySelector('.cb-title');if(tt)tt.classList.add('mini')}
     var stg=typeof g.resume==='number'?g.resume:0;
     /* ענן-פחד שנבלע מתחת לכפתורי המסך (צר: "לָמָּה?", צליל, כותרת) – מתעמעם עד שהמצלמה מגיעה אליו; הענן הנבחר תמיד גלוי */
     var CHR='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.stormhud,.goldtray';
@@ -64,6 +66,7 @@ City.start({
 });
 var css=document.createElement('style');css.textContent=
  /* בזמן מגש עננֵי האור: הסרט, כפתור האנגלית וניצוצי המתחבאת מפנים מקום מיד (בלי מעבר איטי) */
+ '.world .cb-tuck{transition:none!important}'+
  'body.p10tray .cb-ribbon,body.p10tray .cb-eng,body.p10tray .nz-hide{opacity:0!important;pointer-events:none!important;transition:none!important}'+
  /* טלפון לרוחב: השעון עובר לצד ימין מתחת לכותרת – לא על העננים שבמרכז השמיים */
  '@media (orientation:landscape) and (max-height:520px){.stormhud.p10hud{top:calc(env(safe-area-inset-top) + 58px);left:auto;right:8px;transform:none;flex-direction:column;gap:2px;padding:4px;border-radius:26px}}'+

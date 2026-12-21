@@ -36,8 +36,8 @@ City.start({
       await g.wait(600);
       var nx=g.choose([{html:i<ST.length-1?'הַמְשֵׁךְ ▶':'סוֹף הַסִּפּוּר'}]);
       /* המגש מזיז את המצלמה – מוודאים שוב שהבועות לא נבלעות מתחת לכפתורי המסך */
-      setTimeout(function(){bs.forEach(function(b){unclip(g,b)})},1250);
-      await nx;
+      var uc=setInterval(function(){bs.forEach(function(b){unclip(g,b)})},250);
+      await nx;clearInterval(uc);
       bs.forEach(function(b){b.remove()});
     }
     g.mark(1)}
@@ -113,14 +113,22 @@ function feelings(g){return new Promise(function(done){var k=0;
   show();
 })}
 /* קרש: נופל למקומו ודופקים עליו פעמיים בפטיש */
-function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1.5);else if(innerHeight<520)g.focus(x,57,2);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
+async function plank(g,text,x){if(innerWidth<innerHeight*1.2)await g.focus(x,57,1.5);else if(innerHeight<520)await g.focus(x,57,2);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
   var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם '+g.ic('hammer'));p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
     if(hits===2){p.classList.add('nailed');p.onclick=null;setTimeout(r,250)}}})}
 var css=document.createElement('style');css.textContent='.plank{width:7.9%;aspect-ratio:420/165;background:url('+City.base+'assets/city/plank.webp) center/100% 100% no-repeat;border:0;color:#4a2a10;font-family:Tamlil;'+
  'font-size:calc(12px / var(--z,1));line-height:1.05;padding:.2em .6em;display:grid;place-items:center;text-align:center;text-shadow:0 1px 0 rgba(255,230,180,.6);animation:plankIn .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 0 .5em rgba(255,220,90,.9))}'+
  '.plank.nailed{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}@keyframes plankIn{from{transform:translate(-50%,-160%) rotate(-8deg);opacity:0}}';
-css.textContent+='@media (orientation:landscape) and (max-height:520px){.cb-veil .ord{grid-template-columns:repeat(6,1fr);max-width:100%;gap:5px}'+
+css.textContent+='.world .wb{white-space:normal;width:max-content;max-width:calc(min(58vw,440px) / var(--z,1));text-align:center}';
+css.textContent+='@media (orientation:landscape) and (max-height:520px){.cb-veil .scroll:has(.ord),.cb-veil .scroll:has(.fl){border-top-width:44px;border-bottom-width:44px}.cb-veil .ord{grid-template-columns:repeat(6,1fr);max-width:100%;gap:5px}'+
  '.cb-veil .body:has(>.fl){display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:4px 14px;align-items:start}'+
  '.cb-veil .body>.fl{grid-row:1/3;width:min(150px,36vh);margin:0}.cb-veil .body>.fq{grid-column:2;margin:0 0 .3em}.cb-veil .body>.fo{grid-column:2}}';
 document.head.appendChild(css);
+/* תוויות בעולם שנבלעות מתחת לכפתורי המסך: אותו כלל כמו במנוע (cb-tuck), אבל בדיקה תכופה – כדי שלא ייראו לרגע מתחת לכפתור בזמן תנועת המצלמה */
+(function(){var CH='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon,.cb-tray,.goldtray,.stormhud',WT='.world .tag,.world .nz-hide,.world .plank.nailed';
+  function hit(a,b){return a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2}
+  setInterval(function(){var cs=[].slice.call(document.querySelectorAll(CH)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&st.visibility!=='hidden'&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+    [].forEach.call(document.querySelectorAll(WT),function(t){var r=t.getBoundingClientRect(),u=false;for(var i=0;i<cs.length;i++)if(hit(r,cs[i])){u=true;break}t.classList.toggle('cb-tuck',u)})},100)})();
+/* מגש תשובות פתוח: הסרט וכפתור האנגלית מפנים מקום מיד (בלי מעבר), ותוויות שנבלעות נעלמות מיד */
+(function(){var st=document.createElement('style');st.textContent='body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{transition:none!important}.world .cb-tuck{transition:none!important}';document.head.appendChild(st)})();
 })();
