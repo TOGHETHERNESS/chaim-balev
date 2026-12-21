@@ -2,3 +2,5 @@
 *.env
 shots/
 tools/qa/shots/
+music/samples/
+music/previews/

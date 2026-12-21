@@ -480,3 +480,4 @@ body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{opa
 .world .wheel4 .cab4 .kid{position:absolute;left:50%;top:44%;width:58%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 3px #fffdf4,0 2px 6px rgba(0,0,0,.3)}
 .world .wheel4 .cab4.pop .kid{animation:kidPop4 .7s cubic-bezier(.3,1.7,.5,1) both}@keyframes kidPop4{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg)}100%{transform:translate(-50%,-50%)}}
 .world .wheel4 .cab4.hot4>img:first-child{filter:drop-shadow(0 0 10px rgba(255,214,110,.95)) drop-shadow(0 0 4px #fff)}
+.cb-intro .cb-credit{display:block;font-size:.62rem;opacity:.55;margin-top:.4em;text-align:center;font-family:system-ui,sans-serif}
