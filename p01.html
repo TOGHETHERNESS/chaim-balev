@@ -42,7 +42,7 @@ City.start({
   game: async function(g){
     var stg=typeof g.resume==='number'?g.resume:0;
     if(stg<1){
-    await g.say('זוֹ הַמַּשְׁקֶפֶת שֶׁל הַתַּצְפִּיתָן. הַזִּיזוּ אוֹתָהּ עַל הָעִיר (בָּאֶצְבַּע אוֹ בָּעַכְבָּר) וְהַחֲזִיקוּ אוֹתָהּ רֶגַע עַל הַמָּקוֹם שֶׁאֲנִי מְבַקֶּשֶׁת.','אֲנִי מוּכָן/ה!');
+    await g.say('זוֹ הַמִּשְׁקֶפֶת שֶׁל הַתַּצְפִּיתָן. הַזִּיזוּ אוֹתָהּ עַל הָעִיר (בָּאֶצְבַּע אוֹ בָּעַכְבָּר) וְהַחֲזִיקוּ אוֹתָהּ רֶגַע עַל הַמָּקוֹם שֶׁאֲנִי מְבַקֶּשֶׁת.','אֲנִי מוּכָן/ה!');
     var order=g.shuffle(PL).slice(0,6),T=g.timer(90,1);T.set('0/6');
     document.body.classList.add('binoc-on');var layer=g.el('div','binoc');layer.setAttribute('data-nodrag','');document.body.appendChild(layer);
     var e1=g.el('div','eye'),e2=g.el('div','eye'),peek=g.el('div','peek'),ring=g.el('div','dwell');[e1,e2,peek,ring].forEach(function(e){document.body.appendChild(e)});
@@ -56,8 +56,8 @@ City.start({
       [[e1,x-dx],[e2,x+dx]].forEach(function(a){a[0].style.left=a[1]+'px';a[0].style.top=y+'px';a[0].style.width=a[0].style.height=(2*r+10)+'px'});
       peek.style.left=x+'px';peek.style.top=(y+r+8)+'px';ring.style.left=x+'px';ring.style.top=y+'px'}
     draw();
-    var hintT=0,wrong=null;function nextTask(){if(cur>=order.length)return;g.say('מִצְאוּ בַּמַּשְׁקֶפֶת: <b style="color:#e2357b;font-size:1.15em">'+order[cur][1]+'</b>');
-      clearTimeout(hintT);var my=cur;hintT=setTimeout(function(){if(cur!==my)return;var t=order[cur];g.focus(t[2],t[3],1);g.toast('רֶמֶז: הַמָּקוֹם קָרוֹב לְמֶרְכַּז הַמָּסָךְ – הַזִּיזוּ לְשָׁם אֶת הַמַּשְׁקֶפֶת')},12000)}
+    var hintT=0,wrong=null;function nextTask(){if(cur>=order.length)return;g.say('מִצְאוּ בַּמִּשְׁקֶפֶת: <b style="color:#e2357b;font-size:1.15em">'+order[cur][1]+'</b>');
+      clearTimeout(hintT);var my=cur;hintT=setTimeout(function(){if(cur!==my)return;var t=order[cur];g.focus(t[2],t[3],1);g.toast('רֶמֶז: הַמָּקוֹם קָרוֹב לְמֶרְכַּז הַמָּסָךְ – הַזִּיזוּ לְשָׁם אֶת הַמִּשְׁקֶפֶת')},12000)}
     nextTask();
     var done=new Promise(function(fin){
       function check(){var w=g.camera.toWorld(pos.x,pos.y),hit=null,best=99;
