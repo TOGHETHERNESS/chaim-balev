@@ -1,5 +1,7 @@
 /* כפולה 3 · תחנת האוטובוס – עוצמת הרגש: מעט או הרבה, ואיפה בגוף */
 (function(){
+/* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן (קנבס, כפתורים) ייכנס למסך */
+(function(){var s=document.createElement('style');s.textContent='@media (max-height:760px){.ht{width:84px!important}.bd{width:84px!important}.bd svg{width:84px;height:auto}}.det .dq{font-size:1.05em!important;line-height:1.35!important}.det .fo{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.det .fe2{flex-direction:column;gap:2px;padding:.3em .4em;font-size:.9em;min-height:44px}.det .fe2 img{width:36px;height:36px}.det .di{max-height:22vh!important}@media (min-aspect-ratio:1/1){.scroll:has(.det){width:min(94vw,880px)}.det{display:grid;grid-template-columns:42% 1fr;gap:0 .8em;align-items:start}.det .tmr,.det .dn{grid-column:1/-1}.det .di{grid-column:1;grid-row:3/span 3;max-height:60vh!important}.det .dq,.det .da,.det .fo{grid-column:2}}@media (max-width:400px){.det .dq{font-size:.95em!important}.det .di{max-height:17vh!important}.det .fe2{font-size:.78em;padding:.25em .2em}.det .fo{gap:5px}}@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}.world .tag{font-size:calc(14px / var(--z,1))}.det .fe2 img{width:28px;height:28px}.det .dq{font-size:.95em!important}.det .di{max-height:50vh!important}.det .dn,.det .da{margin:0!important;font-size:.9em}.det .dq{margin:.1em 0 .2em!important}}';document.head.appendChild(s)})();
 function heart(c,l,z){return City.heart(c,l,z)}
 var P=[ // [רגש, צבע, מעט[x,y], הרבה[x,y], מה רואים על ה"הרבה"]
  ['פַּחַד','#8e5bd0',[27.5,57],[33,58],'הִיא צוֹעֶקֶת וְנִבְהֶלֶת בְּכָל הַגּוּף'],
@@ -28,7 +30,7 @@ City.start({
       await g.focus((p[2][0]+p[3][0])/2,(p[2][1]+p[3][1])/2,1.9);
       var resolve;var picked=new Promise(function(r){resolve=r});
       g.say('זוּג '+(i+1)+': '+p[0]+'. הַקִּישׁוּ עַל מִי שֶׁמַּרְגִּישׁ <b style="color:'+p[1]+'">הַרְבֵּה '+p[0]+'</b>.');
-      var hs=[p[2],p[3]].map(function(xy,k){return g.hot(xy[0],xy[1],3,function(){if(k===1){resolve()}else{g.sfx.soft();g.say('הוּא/הִיא מַרְגִּישׁ/ה רַק מְעַט. חַפְּשׂוּ אֶת מִי שֶׁרוֹאִים עָלָיו אֶת הָרֶגֶשׁ בְּכָל הַגּוּף.')}},true,'דְּמוּת '+(k+1)+' בַּזּוּג')});
+      var hs=[p[2],p[3]].map(function(xy,k){return g.hot(xy[0],xy[1],2.6,function(){if(k===1){resolve()}else{g.sfx.soft();g.say('הוּא/הִיא מַרְגִּישׁ/ה רַק מְעַט. חַפְּשׂוּ אֶת מִי שֶׁרוֹאִים עָלָיו אֶת הָרֶגֶשׁ בְּכָל הַגּוּף.')}},true,'דְּמוּת '+(k+1)+' בַּזּוּג')});
       await picked;hs.forEach(function(h){h.remove()});
       [[p[2],.35],[p[3],1]].forEach(function(a){var s=g.el('div','w peel',heart(a[1]>.5?p[1]:p[1],a[1]));s.style.left=a[0][0]+'%';s.style.top=(a[0][1]-13)+'%';s.style.width='3.6%';g.world.appendChild(s)});
       g.sfx.sticker();g.tag(p[0]+' – מְעַט',p[2][0]-1.5,p[2][1]+11);g.tag('מְאֹד!',p[3][0]+1,p[3][1]+16,'pink');
@@ -55,7 +57,7 @@ var DET=[ // [מצב, רגש נכון, 2 מסיחים, רמת עוצמה 0=מע�
  ['הַמִּגְדָּל שֶׁל אָרִי נָפַל בַּפַּעַם הָעֲשִׂירִית. אָרִי זוֹרֵק אֶת הַקֻּבִּיּוֹת, צוֹעֵק וּפָנָיו אֲדֻמּוֹת.',['frustration','תִּסְכּוּל'],[['calm','רֹגַע'],['surprise','הַפְתָּעָה']],1,'זְרִיקָה, צְעָקָה וּפָנִים אֲדֻמּוֹת – זֶה "הַרְבֵּה".'],
  ['סַבְתָּא בָּאָה לְבַקֵּר בְּהַפְתָּעָה. דָּנִי מְחַיֵּךְ חִיּוּךְ קָטָן וְאוֹמֵר "שָׁלוֹם סַבְתָּא" – וּמַמְשִׁיךְ לִכְתֹּב שִׁעוּרִים.',['joy','שִׂמְחָה'],[['anger','כַּעַס'],['sadness','עֶצֶב']],0,'חִיּוּךְ קָטָן – זֶה "מְעַט". (וְזֶה בְּסֵדֶר גָּמוּר!)']];
 function detect(g){return new Promise(function(done){var TIME=90,t0=Date.now(),k=0,ok=0,miss=0;
-  var v=g.scroll('<h2>גַּלַּאי הָעָצְמָה</h2><div class="body"><div class="tmr"><i></i></div><p class="dn" style="font-family:Oliver;color:#2f7d5c;margin:.1em 0"></p><img class="di" alt="" style="width:100%;max-height:34vh;object-fit:contain;display:block;margin:.1em auto .2em;border-radius:12px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))"><p class="dq" style="font-size:1.1em;line-height:1.45;margin:.2em 0 .5em"></p>'+
+  var v=g.scroll('<h2>גַּלַּאי הָעָצְמָה</h2><div class="body det"><div class="tmr"><i></i></div><p class="dn" style="font-family:Oliver;color:#2f7d5c;margin:.1em 0"></p><img class="di" alt="" style="width:100%;max-height:34vh;object-fit:contain;display:block;margin:.1em auto .2em;border-radius:12px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))"><p class="dq" style="font-size:1.1em;line-height:1.45;margin:.2em 0 .5em"></p>'+
     '<p class="da" style="font-family:Oliver;color:#e2357b;margin:.2em 0"></p><div class="fo do"></div></div>',{noclose:true});
   var bar=v.querySelector('.tmr i'),dq=v.querySelector('.dq'),da=v.querySelector('.da'),dop=v.querySelector('.do'),dn=v.querySelector('.dn');
   var tk=setInterval(function(){var q=Math.max(0,1-(Date.now()-t0)/1000/TIME);bar.style.width=q*100+'%';bar.classList.toggle('low',q<.25)},200);

@@ -16,6 +16,8 @@
 .truth .emo{font-size:7em}
 .case-n{position:absolute;transform:translate(-50%,-50%);width:2em;height:2em;border-radius:50%;background:var(--green);color:#fff;font-family:Oliver;font-size:calc(22px / var(--z,1));
   display:grid;place-items:center;box-shadow:0 0 0 .2em #fff}
+/* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן ייכנס למסך */
+@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}}
 </style></head><body>
 <script src="assets/core/city.js"></script>
 <script>
@@ -29,15 +31,15 @@ City.start({
   ours:'כְּדַאי לִשְׁפֹּט כָּל אָדָם לְטוֹבָה – אוּלַי יֵשׁ סִבָּה שֶׁלֹּא יָדַעְנוּ.',
   english:[['Maybe it was a mistake.','אוּלַי זֶה הָיָה בְּטָעוּת.'],['It\'s OK.','זֶה בְּסֵדֶר.']],
   declaration:'אֲנִי לֹא אֶשְׁפֹּט מַהֵר. אֶבְדֹּק מָה קָרָה בֶּאֱמֶת, וְאָדוּן כָּל אֶחָד לְכַף זְכוּת.',
-  nitz:[66.6,13.5,2.4],
+  nitz:[33.5,25.5,2.4],
   game: async function(g){
     var stg=typeof g.resume==='number'?g.resume:0;
     var cases=[
-      {n:1,at:[24,45],who:[28,36],bubble:'הִיא הִתְעַלְּמָה מִמֶּנִּי!',clue:[19.5,34],truth:'סְלִיחָה, לֹא שָׁמַעְתִּי!',img:34,tp:[11,52],why:[['הִיא לֹא שָׁמְעָה אוֹתִי – לֹא בְּכַוָּנָה',1],['הִיא לֹא רוֹצָה לִהְיוֹת חֲבֵרָה שֶׁלִּי',0],['הִיא כּוֹעֶסֶת עָלַי',0]]},
-      {n:2,at:[41,28],who:[44,17],bubble:'הוּא דָּחַף אוֹתִי!',clue:[38,43],truth:'אוּפְּס, הֶחְלַקְתִּי! סְלִיחָה!',img:33,tp:[33,46],why:[['הוּא הֶחְלִיק – זֶה קָרָה בְּטָעוּת',1],['הוּא רָצָה לְהַפִּיל אוֹתִי',0],['הוּא תָּמִיד מְחַפֵּשׂ מְרִיבוֹת',0]]},
-      {n:3,at:[65,47],who:[69,30],bubble:'הוּא צוֹחֵק עָלַי!',clue:[76,40],truth:'תִּרְאֶה אֵיזֶה יֹפִי! – וָאוּ!',img:32,tp:[80,42],why:[['הוּא צוֹחֵק מִמַּשֶּׁהוּ אַחֵר שֶׁרָאָה',1],['הוּא צוֹחֵק עָלַי',0],['הוּא רוֹצֶה שֶׁכֻּלָּם יִצְחֲקוּ עָלַי',0]]}
+      {n:1,np:[17,50],at:[24,45],who:[28,36],bubble:'הִיא הִתְעַלְּמָה מִמֶּנִּי!',clue:[19.5,34],truth:'סְלִיחָה, לֹא שָׁמַעְתִּי!',img:34,tp:[11,52],why:[['הִיא לֹא שָׁמְעָה אוֹתִי – לֹא בְּכַוָּנָה',1],['הִיא לֹא רוֹצָה לִהְיוֹת חֲבֵרָה שֶׁלִּי',0],['הִיא כּוֹעֶסֶת עָלַי',0]]},
+      {n:2,np:[48.5,36],at:[41,28],who:[44,17],bubble:'הוּא דָּחַף אוֹתִי!',clue:[38,43],truth:'אוּפְּס, הֶחְלַקְתִּי! סְלִיחָה!',img:33,tp:[33,46],why:[['הוּא הֶחְלִיק – זֶה קָרָה בְּטָעוּת',1],['הוּא רָצָה לְהַפִּיל אוֹתִי',0],['הוּא תָּמִיד מְחַפֵּשׂ מְרִיבוֹת',0]]},
+      {n:3,np:[77,51],at:[65,47],who:[69,30],bubble:'הוּא צוֹחֵק עָלַי!',clue:[76,40],truth:'תִּרְאֶה אֵיזֶה יֹפִי! – וָאוּ!',img:32,tp:[80,42],why:[['הוּא צוֹחֵק מִמַּשֶּׁהוּ אַחֵר שֶׁרָאָה',1],['הוּא צוֹחֵק עָלַי',0],['הוּא רוֹצֶה שֶׁכֻּלָּם יִצְחֲקוּ עָלַי',0]]}
     ];
-    cases.forEach(function(c){g.put('<div class="case-n">'+c.n+'</div>',c.at[0],c.at[1]+20)});
+    cases.forEach(function(c){g.put('<div class="case-n">'+c.n+'</div>',c.np[0],c.np[1])});
     if(stg<1){
     await g.say('שְׁלוֹשָׁה תִּיקִים עַל הַשֻּׁלְחָן. כָּל אֶחָד בָּא לְהִתְלוֹנֵן. בּוֹאוּ נִשְׁמַע אוֹתָם, תִּיק אַחֲרֵי תִּיק.','לְתִיק 1');
     for(var i=0;i<cases.length;i++){var c=cases[i];
@@ -62,7 +64,7 @@ City.start({
       g.sfx.thud();setTimeout(g.sfx.thud,180);
       g.tag('לְכַף זְכוּת ✓',c.at[0],c.at[1]+12);
       var p=g.camera.toScreen(c.at[0],c.at[1]);g.sparks(p.x,p.y,18);
-      await g.wait(900);tb.remove();
+      await g.wait(900);b.remove();
     }
     g.mark(1)}else{cases.forEach(function(c){g.tag('לְכַף זְכוּת ✓',c.at[0],c.at[1]+12)});}
     if(stg<2){
