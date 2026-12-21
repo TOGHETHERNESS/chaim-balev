@@ -330,7 +330,7 @@ function start(cfg){
       return '<p class="where">מָקוֹם '+n+' מִתּוֹךְ 12 בְּעִיר הַלֵּב'+(dn?' · כְּבַשְׁתֶּם '+dn:'')+'</p>'+
         (dn?'':'<p class="newbie">עִיר הַלֵּב הִיא הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם. בְּכָל אֶחָד מִ-12 הַמְּקוֹמוֹת מְחַכָּה מְשִׂימָה – וְכָל מְשִׂימָה כּוֹבֶשֶׁת מָקוֹם!</p>')})()+
     '<p class="intro-p">'+cfg.intro+'</p>'+
-    '<button class="cb-listen" type="button">'+ic('sound')+' הַקְשִׁיבוּ</button>'+
+    '<button class="cb-listen" type="button">'+ic('sound')+' הַקְשִׁיבוּ</button><small class="cb-credit" dir="ltr">Music: “Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com) · CC BY 4.0</small>'+
     '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button><br><a class="tocity" href="'+BASE+'index.html">'+ic('tower')+' לְכָל עִיר הַלֵּב</a></div>');
   document.body.appendChild(intro);
   (function(){var l=intro.querySelector('.cb-listen');l.style.visibility='hidden';Voice.load().then(function(m){if(Voice.has(intro.querySelector('.intro-p'),m))l.style.visibility=''});l.onclick=function(){ctx();Voice.play(intro.querySelector('.intro-p'))}})();
@@ -367,7 +367,7 @@ function start(cfg){
 (function(){function mk(){if(document.querySelector('.cb-mute'))return;var b=el('button','cb-mute');
   function upd(){b.innerHTML=ic(MUTE?'mute':'sound');b.setAttribute('aria-label',MUTE?'הַפְעָלַת צְלִילִים':'הַשְׁתָּקָה');b.setAttribute('aria-pressed',MUTE?'true':'false')}
   b.onclick=function(e){e.stopPropagation();MUTE=!MUTE;try{localStorage.setItem('chaimbalev.mute',MUTE?'1':'0')}catch(x){}
-    if(MUTE){Voice.stop();try{speechSynthesis.cancel()}catch(x){}if(ac&&ac.state==='running')ac.suspend()}else{var c=ctx();if(c)c.resume();Sfx.ok()}upd()};
+    if(MUTE){Voice.stop();Music.stop();try{speechSynthesis.cancel()}catch(x){}if(ac&&ac.state==='running')ac.suspend()}else{var c=ctx();if(c)c.resume();Sfx.ok();Music.start()}upd()};
   upd();document.body.appendChild(b)}
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
 /* החזקה בלי אצבע: רווח/Enter על כפתור = לחיצה ממושכת (לנגישות, מקלדת ושלט) */
@@ -378,14 +378,22 @@ function keyHold(b){var on=false;b.addEventListener('keydown',function(e){if((e.
 function heart(color,level,size){var u=A('city/heart-painted.webp'),y=Math.round(100-100*Math.max(0,Math.min(1,level)));
   return '<span class="ph" style="width:'+(size?size+'px':'100%')+'"><img src="'+u+'" alt=""><i style="background:'+color+';-webkit-mask-image:url('+u+');mask-image:url('+u+');clip-path:inset('+y+'% 0 0 0)"></i></span>'}
 /* קריינות: כל משפט בבועה מושמע מהקלטה (narration/audio/<מפתח>.mp3) אם קיימת */
+var Music=(function(){var a=null,on=false;
+  function el(){if(!a){a=new Audio(BASE+'music/bg.mp3');a.loop=true;a.volume=.14;a.preload='none'}return a}
+  function start(){if(MUTE)return;var x=el();on=true;var p=x.play();if(p&&p.catch)p.catch(function(){})}
+  function stop(){on=false;if(a)a.pause()}
+  function duck(d){if(a)a.volume=d?.05:.14}
+  addEventListener('pointerdown',function(){if(!on)start()},{capture:true});addEventListener('keydown',function(){if(!on)start()},{capture:true});
+  document.addEventListener('visibilitychange',function(){if(!a)return;if(document.hidden)a.pause();else if(on&&!MUTE)a.play().catch(function(){})});
+  return {start:start,stop:stop,duck:duck}})();
 var Voice=(function(){var M=null,q=[],au=null,tok=0;
   function key(t){var h=0x811c9dc5;for(var i=0;i<t.length;){var c=t.codePointAt(i);i+=c>0xffff?2:1;h^=c;h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
   function segs(node){var c=node.cloneNode(true);[].forEach.call(c.querySelectorAll('svg,.en,button,script,style'),function(x){x.remove()});[].forEach.call(c.querySelectorAll('br'),function(x){x.replaceWith(' ')});
     var t=(c.textContent||'').replace(/[←→✕✓★♥]/g,' ').replace(/\d+\/\d+:?/g,' ').replace(/\s+/g,' ').replace(/\s+([.,!?:;])/g,'$1').trim();
     return (t.match(/[^.!?]+(?:[.!?]+["”]?|$)/g)||[]).map(function(x){return x.trim()}).filter(function(x){return /[\u0590-\u05FF]/.test(x)})}
   function load(){if(M)return M;M=fetch(BASE+'narration/audio/index.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});return M}
-  function stop(){tok++;q=[];if(au){try{au.pause()}catch(e){}au=null}}
-  function next(t){if(t!==tok||MUTE)return;var f=q.shift();if(!f)return;au=new Audio(BASE+'narration/audio/'+f+'.mp3');au.onended=function(){next(t)};au.onerror=function(){next(t)};var p=au.play();if(p&&p.catch)p.catch(function(){})}
+  function stop(){tok++;q=[];Music.duck(false);if(au){try{au.pause()}catch(e){}au=null}}
+  function next(t){if(t!==tok||MUTE)return;var f=q.shift();if(!f){Music.duck(false);return}Music.duck(true);au=new Audio(BASE+'narration/audio/'+f+'.mp3');au.onended=function(){next(t)};au.onerror=function(){next(t)};var p=au.play();if(p&&p.catch)p.catch(function(){})}
   function play(node){stop();if(MUTE||!node)return;var t=tok,ss=segs(node);load().then(function(m){if(t!==tok)return;var g=(Store.get()||{}).g==='f'?'f':'m';
     q=ss.map(function(s){var k=key(s);return m[k]?k:m[k+g]?k+g:null}).filter(Boolean);next(t)})}
   function has(node,m){return segs(node).some(function(x){var k=key(x);return m[k]||m[k+'m']})}

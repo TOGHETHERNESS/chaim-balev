@@ -1,153 +1,320 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#8fd3e0">
-<title>חיים בלב</title>
-<link rel="preload" href="fonts/skf-oliver.otf" as="font" type="font/otf" crossorigin>
-<style>
-@font-face{font-family:Oliver;src:url(fonts/skf-oliver.otf) format("opentype");font-weight:400;font-display:block}
-html,body{margin:0;height:100%;overflow:hidden}
-body{background:linear-gradient(180deg,#86cfdd 0%,#9fdbe6 45%,#c6ebf1 100%);color:#1d4a52;font-family:Oliver,Arial,sans-serif;font-weight:400}
-
-/* שמיים בצבעי מים */
-.sky{position:fixed;inset:0;pointer-events:none}
-.sky svg{position:absolute;display:block}
-.wash{inset:-10%;width:120%;height:120%;opacity:.55}
-.clouds{top:-5%;left:-30%;width:160%;height:110%;animation:drift 70s linear infinite alternate}
-.clouds2{top:-10%;left:-30%;width:160%;height:120%;opacity:.7;animation:drift2 95s linear infinite alternate}
-.paper{inset:0;width:100%;height:100%;opacity:.35;mix-blend-mode:multiply}
-@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
-@keyframes drift2{from{transform:translateX(5%)}to{transform:translateX(-5%)}}
-.sky{animation:skyin 1.6s ease-out both}
-@keyframes skyin{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
-
-/* כיתוב */
-main{position:relative;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}
-h1{margin:0;font-weight:400;line-height:1.05}
-.l1{display:block;font-size:clamp(44px,10vw,130px)}
-.l2{display:block;font-size:clamp(64px,15vw,190px);color:#e2357b;margin-top:.1em}
-/* כניסה: כל מילה עולה מתוך ערפל */
-.w{display:inline-block;opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.6s + var(--i)*.22s)}
-@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-/* לולאה: המילים קופצות בתורן */
-.h{display:inline-block;animation:hop 3.6s ease-in-out infinite;animation-delay:calc(2.4s + var(--i)*.25s)}
-@keyframes hop{0%,30%,100%{transform:none}10%{transform:translateY(-.16em) rotate(-3deg)}20%{transform:translateY(.02em) rotate(1deg)}}
-/* הנקודות מהבהבות כמו הקלדה */
-.d{display:inline-block;animation:dot 1.5s ease-in-out infinite;animation-delay:calc(1.4s + var(--j)*.2s)}
-@keyframes dot{0%,60%,100%{opacity:1;transform:none}30%{opacity:.15;transform:translateY(-.12em)}}
-/* סבלנות: כל אות נכנסת בקפיצה ואז רוקדת בגל */
-.l2 .s{display:inline-block;animation:sway 5s ease-in-out 3s infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.c{display:inline-block;text-shadow:0 4px 0 #fff;opacity:0;animation:pop .8s cubic-bezier(.3,1.6,.5,1) forwards,wave 2.4s ease-in-out infinite;animation-delay:calc(1.5s + var(--i)*.09s),calc(2.6s + var(--i)*.12s)}
-@keyframes pop{0%{opacity:0;transform:translateY(.6em) scale(.3) rotate(-12deg)}60%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes wave{0%,55%,100%{opacity:1;transform:none}15%{opacity:1;transform:translateY(-.2em) scale(1.08) rotate(-5deg)}30%{opacity:1;transform:translateY(.03em) scale(.97,1.04) rotate(2deg)}}
-.bh{position:fixed;top:12px;right:16px;font-size:16px;z-index:4}
-
-/* הגחלילית */
-main{z-index:2}
-.sky{z-index:0}
-#ff{position:fixed;left:0;top:0;width:clamp(30px,3.4vw,46px);pointer-events:none;will-change:transform;z-index:3;opacity:0;transition:opacity 1.2s ease}
-#ff.on{opacity:1}
-#ff img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 3px rgba(255,225,120,.7))}
-#ff .glow{position:absolute;left:30%;top:45%;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,160,.75),rgba(255,236,150,0) 65%);animation:glow 2.3s ease-in-out infinite;pointer-events:none}
-@keyframes glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
-.spark{position:fixed;left:0;top:0;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#fff6c2;box-shadow:0 0 5px 2px rgba(255,226,110,.75);pointer-events:none;z-index:3;animation:spark 1.5s ease-out forwards}
-@keyframes spark{from{opacity:.9}to{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}}
-
-@media (prefers-reduced-motion:reduce){
-  .clouds,.clouds2,.sky,.w,.h,.d,.s,.c,#ff .glow{animation:none!important;opacity:1;transform:none;filter:none}
-}
-</style>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#cfe9c0">
+<title>חיים בלב · עיר הלב</title>
+<link rel="preload" href="fonts/skf-oliver.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/core/city.css">
+<link rel="preload" href="assets/city/heart-lite.webp" as="image"><link rel="preload" href="assets/city/portrait-v2.webp" as="image">
 <script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
-</head>
-<body>
-<div class="sky" aria-hidden="true">
-  <!-- כתמי צבע כחולים כהים-בהירים, כמו שכבות צבע מים -->
-  <svg class="wash" preserveAspectRatio="none" viewBox="0 0 800 600">
-    <filter id="f-wash" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".004 .007" numOctaves="4" seed="11"/>
-      <feColorMatrix values="0 0 0 0 .38  0 0 0 0 .72  0 0 0 0 .82  0 0 0 2.2 -1.05"/>
-      <feGaussianBlur stdDeviation="2"/>
-    </filter>
-    <rect width="800" height="600" filter="url(#f-wash)"/>
-  </svg>
-  <!-- עננים לבנים רכים -->
-  <svg class="clouds" preserveAspectRatio="none" viewBox="0 0 1200 600">
-    <filter id="f-cl" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".0024 .0055" numOctaves="5" seed="4"/>
-      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.55"/>
-      <feGaussianBlur stdDeviation="1.2"/>
-    </filter>
-    <rect width="1200" height="600" filter="url(#f-cl)"/>
-  </svg>
-  <svg class="clouds2" preserveAspectRatio="none" viewBox="0 0 1200 600">
-    <filter id="f-cl2" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".0035 .008" numOctaves="4" seed="27"/>
-      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -1.45"/>
-    </filter>
-    <rect width="1200" height="600" filter="url(#f-cl2)"/>
-  </svg>
-  <!-- מרקם נייר צבעי מים -->
-  <svg class="paper" preserveAspectRatio="none" viewBox="0 0 600 600">
-    <filter id="f-pp" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2"/>
-      <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .7  0 0 0 0 .75  0 0 0 -.9 .75"/>
-    </filter>
-    <rect width="600" height="600" filter="url(#f-pp)"/>
-  </svg>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:none;-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;overflow:hidden;cursor:grab;background:linear-gradient(180deg,#a9d8ef 0,#d9eef3 38%,#9ccf73 62%,#6fae4f 100%)}
+#view.drag{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#stage.zoom{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#stage.glide{transition:transform 1.4s cubic-bezier(.45,0,.25,1)}
+#all{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:20}
+#hqb{min-height:46px;position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:20;font-size:clamp(15px,3.6vw,19px)}
+#nextp{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 76px + 3.2em);z-index:20;font-size:clamp(13px,3vw,16px)}
+.top .brand{cursor:pointer;transition:opacity .25s}.top .brand.tuck{opacity:0;pointer-events:none}
+.L{position:absolute;inset:0;will-change:transform}
+.L>img.bg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(#000,#000 85%,transparent 91%);mask-image:linear-gradient(#000,#000 85%,transparent 91%)}
+/* הרחבות ציור: שמיים מעל, גבעות מתחת – כך שבכל מסך הציור ממלא הכול */
+.sky>img.skyt{position:absolute;left:-21%;top:-124.7%;width:142%;height:142%;-webkit-mask-image:linear-gradient(#000 70%,transparent 96%);mask-image:linear-gradient(#000 70%,transparent 96%)}
+.ext.b,.ext.b2{left:0;width:100%;height:100%;object-fit:fill;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+.ext.b{top:66.667%}.ext.b2{top:133.333%}
+.far>img.bg{top:-44%}
+.front{pointer-events:none}
+.front>img.bg{left:-8%;width:116%;top:-6%;height:112%}
+.front{transition:opacity .8s}
+.ov .front{opacity:0}
+#guide.mini .cb-bubble{display:none}
+/* הבועה של ניצוצי לא חוסמת את המקומות שמתחתיה – רק הכפתור שבה נלחץ */
+#guide{top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);right:8px;align-items:flex-end}
+#guide .cb-bubble{pointer-events:none}#guide .cb-bubble .go,#guide .nz{pointer-events:auto}
+/* טלפון: הבועה לא מגיעה לטור הכפתורים שמשמאל */
+.cb-mute{top:calc(max(10px,env(safe-area-inset-top)) + clamp(84px,20vw,110px))!important}
+@media (max-width:640px){#guide:not(.mini){width:calc(100vw - 178px)!important;left:auto}#guide:not(.mini) .nz{display:none}#guide .cb-bubble{font-size:15px}}
+/* הרחבות הנוף משני צדי המפה – כדי שלא יראו שוליים */
+.ext{position:absolute;top:0;width:50%;height:100%;pointer-events:none;object-fit:cover}
+.ext.l{left:-49.6%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.ext.r{right:-49.6%;-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
+#guide.mini .nz{pointer-events:auto;cursor:pointer;width:clamp(54px,13vw,76px)}
+.cloud{position:absolute;left:0;pointer-events:none;opacity:.95;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-120%)}to{transform:translateX(var(--to))}}
+.wheel{position:absolute;left:68.2%;top:14.8%;width:10.8%;transform:translate(-50%,-50%);pointer-events:none}
+.wheel img{width:100%;display:block;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beam{position:absolute;left:27.8%;top:48.6%;width:26%;height:6%;transform-origin:0 50%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,240,170,.9),rgba(255,240,170,0));clip-path:polygon(0 45%,100% 0,100% 100%,0 55%);animation:beam 7s linear infinite}
+@keyframes beam{0%{transform:rotate(-200deg);opacity:0}10%{opacity:.85}45%{opacity:.85}55%{transform:rotate(20deg);opacity:0}100%{transform:rotate(20deg);opacity:0}}
+.bird{position:absolute;pointer-events:none;font-size:2.2vmax;color:#4b3b2b;animation:fly linear infinite;line-height:1}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+.spot{position:absolute;transform:translate(-50%,-50%);border-radius:40%;background:none;border:0;padding:0;cursor:pointer}
+.spot:focus-visible{outline:4px solid #fff6a8}
+.fog{position:absolute;transform:translate(-50%,-50%);pointer-events:none;opacity:.72;animation:fogb 7s ease-in-out infinite alternate}
+.fog img{width:100%;display:block}
+@keyframes fogb{to{transform:translate(-46%,-53%) scale(1.06)}}
+.flag{position:absolute;width:2.4%;transform:translate(-20%,-100%);pointer-events:none;transform-origin:20% 100%;animation:wave 2.4s ease-in-out infinite alternate}
+.flag img{width:100%;display:block}
+@keyframes wave{to{transform:translate(-20%,-100%) rotate(4deg) scaleX(.94)}}
+.lbl{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:.25em;white-space:nowrap;pointer-events:none;
+  font-family:Oliver;color:#fff;font-size:clamp(15px,1.25vw,22px);padding:.08em .55em .18em;z-index:4;isolation:isolate}
+.lbl::before{content:"";position:absolute;inset:0;background:#2f7d5c;filter:url(#cb-brush);z-index:-1;border-radius:.2em}
+.lbl b{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:#fff;color:#2f7d5c;font-weight:400;font-size:.85em}
+.lbl.done::before{background:#e2357b}.lbl.done b{color:#e2357b}
+.lbl.next{animation:nudge 1.2s ease-in-out infinite}
+.ov .lbl.pl span{display:none}
+.ov .lbl.pl{font-size:calc(19px / var(--zi,1));padding:.1em .25em .15em}
+.ov .lbl.pl b{width:1.5em;height:1.5em}
+/* מבט־על במסך רחב: יש מקום גם לשמות המקומות, לא רק למספרים */
+.ov.ovn .lbl.pl span{display:inline}.ov.ovn .lbl.pl{font-size:calc(17px / var(--zi,1));padding:.08em .5em .18em}
+@keyframes nudge{50%{transform:translate(-50%,-118%)}}
+.ring2{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff6a8;box-shadow:0 0 20px #ffe066;pointer-events:none;animation:ring 1.6s ease-in-out infinite}
+.hq{position:absolute;left:55%;top:76%;width:9%;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;z-index:3}
+.hq img{width:100%;display:block;filter:drop-shadow(0 8px 6px rgba(60,40,10,.35))}
+.hq .lbl{left:50%;top:6%}
+.top{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;left:10px;display:flex;justify-content:space-between;align-items:flex-start;z-index:20;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{position:relative;padding:.1em .7em .25em;font-family:Oliver;color:#fff;font-size:clamp(26px,6vw,44px);line-height:1;text-align:center;isolation:isolate}
+.brand::before{content:"";position:absolute;inset:0;background:#e2357b;filter:url(#cb-brush);z-index:-1}
+.brand small{display:block;font-size:.38em;opacity:.95}
+.shield{width:clamp(58px,12vw,78px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+#nz{position:absolute;width:4.5%;min-width:40px;pointer-events:none;z-index:5;filter:drop-shadow(0 0 14px rgba(255,214,90,.9));transition:left 2.4s ease-in-out,top 2.4s ease-in-out}
+#nz img{width:100%;animation:hover 2.6s ease-in-out infinite}
+.white{position:fixed;inset:0;background:#fffdf6;opacity:0;pointer-events:none;z-index:50;transition:opacity .5s}
+.white.on{opacity:1}
+#gate{position:fixed;inset:0;z-index:60;perspective:1400px;cursor:pointer;background:#2a1a0c}
+#gate .d{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.6s cubic-bezier(.6,0,.3,1)}
+#gate .d img{position:absolute;top:0;height:100%;width:200%;object-fit:cover}
+#gate .l{left:0;transform-origin:0 50%}#gate .l img{left:0}
+#gate .r{right:0;transform-origin:100% 50%}#gate .r img{right:0}
+#gate.open{background:transparent;pointer-events:none}
+#gate.open .l{transform:rotateY(-105deg)}#gate.open .r{transform:rotateY(105deg)}
+#gate .por{position:absolute;inset:0;overflow:hidden;transition:transform 1.7s cubic-bezier(.6,0,.3,1),opacity 1.4s ease .3s}
+#gate .por img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.06) translate(-1%,-1%)}}
+#gate .por::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(20,40,30,.55) 100%)}
+#gate.open .por{transform:scale(1.35);opacity:0}
+#gate .call{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8vh);transform:translateX(-50%);z-index:2;text-align:center;transition:opacity .4s;width:90%}
+#gate.open .call{opacity:0}
+#gate .call .t{font-family:Oliver;color:#fff;font-size:clamp(38px,10vw,70px);text-shadow:0 3px 0 #7a4a1c,0 0 18px rgba(0,0,0,.5);line-height:1}
+#gate .call p{color:#fff;font-size:clamp(17px,4.4vw,22px);text-shadow:0 2px 6px rgba(0,0,0,.7);margin:.3em 0 .6em}
+.glow{position:absolute;left:50%;top:44%;width:min(30vw,26vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  box-shadow:0 0 70px 36px rgba(255,220,120,.6);animation:ring 1.8s ease-in-out infinite;pointer-events:none;z-index:1}
+#gate.open .glow{opacity:0}
+#hqv{position:fixed;inset:0;z-index:40;background:#3b2a17 url(assets/album/wall.webp) center/cover;display:none;flex-direction:column;align-items:center;overflow:auto;padding:max(10px,env(safe-area-inset-top)) 10px 30px;touch-action:pan-y}
+#hqv.on{display:flex}
+#hqv::before{content:"";position:fixed;inset:0;background:rgba(40,28,10,.45);pointer-events:none}
+#hqv>*{position:relative}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px}
+.tabs .go{font-size:clamp(16px,4vw,22px)}
+.tabs .go.sel{transform:scale(1.08)}
+.tabs .go:not(.sel){opacity:.78}
+.pane{width:min(100%,1100px);display:none}.pane.on{display:block}
+.wall{position:relative;aspect-ratio:2600/1302;width:min(100%,calc((100dvh - 230px) * 2));margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wall>img{width:100%;height:100%;display:block}
+.frame{position:absolute;transform:translate(-50%,-50%);width:13.4%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.frame b{font-family:Oliver;font-weight:400;font-size:clamp(9px,1.7vw,18px);color:#2f7d5c;line-height:1}
+.frame img{max-width:92%;max-height:55%;margin-top:2px}
+.frame .lock{font-size:clamp(8px,1.4vw,14px);color:#3d2f6b;opacity:.65}
+.frame.done::after{content:"✓";position:absolute;top:-4%;left:6%;font-size:clamp(10px,2vw,20px);color:#fff;background:#e2357b;border-radius:50%;width:1.4em;height:1.4em;display:grid;place-items:center}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.book{position:relative;aspect-ratio:1536/1024;width:min(100%,calc((100dvh - 170px) * 1.5));margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.book>img{width:100%;height:100%;display:block}
+.book .sl{position:absolute;width:10.6%;height:17%;transform:translate(-50%,-50%);display:grid;place-items:center;font-family:Oliver;color:rgba(110,80,40,.55);font-size:clamp(14px,3vw,30px)}
+.book .sl img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 0 0 2px #fff,0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--r));cursor:zoom-in}
+.book .pn{left:50%;top:1%;transform:translateX(-50%);font-size:clamp(14px,2.6vw,24px)}
+.book .nav{position:absolute;bottom:2.5%;z-index:2;font-size:clamp(13px,2.6vw,20px)}
+.book .nav.p{right:3%}.book .nav.n{left:3%}
+.zoomv{position:fixed;inset:0;z-index:70;background:rgba(30,25,60,.7);display:grid;place-items:center}
+.zoomv img{width:min(92vw,720px);border-radius:14px;box-shadow:0 0 0 6px #fff}
+.certw{background:rgba(255,253,246,.92);border-radius:14px;padding:10px;text-align:center}
+.certw canvas{width:min(100%,calc((100dvh - 240px) * 1.414));border-radius:8px}
+.x{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:41}
+@media (prefers-reduced-motion:reduce){.cloud,.bird,.beam,.wheel img,.fog,.flag,.lbl.next{animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cb-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<h1 class="sr">חַיִּים בַּלֵּב – עִיר הַלֵּב</h1>
+<div id="view" role="main"><div id="stage">
+  <div class="L sky"><img class="skyt" src="assets/city/sky-top.webp" alt=""><img class="bg" src="assets/city/sky.webp" alt=""></div>
+  <div class="L clouds" id="clouds"></div>
+  <div class="L far"><img class="bg" src="assets/city/far.webp" alt=""></div>
+  <div class="L main" id="main"><img class="ext b" src="assets/city/ext-bottom.webp" alt=""><img class="ext b2" src="assets/city/ext-bottom2.webp" alt=""><img class="ext l" src="assets/city/ext-left.webp" alt=""><img class="ext r" src="assets/city/ext-right.webp" alt=""><img class="bg" src="assets/city/heart-lite.webp" alt="עִיר הַלֵּב – עִיר בְּצוּרַת לֵב">
+    <div class="wheel"><img src="assets/city/wheel.webp" alt=""></div>
+    <div class="beam"></div>
+    <div id="nz"><img src="img/firefly.png" alt=""></div>
+  </div>
+  <div class="L front"><img class="bg" src="assets/city/front.webp" alt=""></div>
+</div></div>
+
+<div class="top"><img class="shield" src="assets/album/logo-hands.webp" alt="זֶה בַּיָּדַיִם שֶׁלִּי"><div class="brand">חַיִּים בַּלֵּב<small>עִיר הַלֵּב</small></div><img class="shield" src="assets/album/logo-soldiers.webp" alt="חַיָּלֵי הָאוֹר"></div>
+<div class="cb-guide" id="guide"><img class="nz" src="img/firefly.png" alt=""><div class="cb-bubble" id="say" aria-live="polite"></div></div>
+<div class="white" id="white"></div>
+<button class="go pink" id="hqb"><img class="ic" src="assets/ic/tower.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button>
+<button class="go" id="nextp" style="display:none">סִיַּמְתִּי – הַשַּׂחְקָן הַבָּא</button>
+<button class="go" id="all"><img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר</button>
+
+<div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב">
+  <div class="por"><img src="assets/city/portrait-v2.webp" alt="חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר"></div>
+  <div class="call"><div class="t">עִיר הַלֵּב</div><p>חַיָּלֵי הָאוֹר, הַשַּׁעַר מְחַכֶּה לָכֶם!</p><button class="go pink">לִפְתֹּחַ אֶת הַשַּׁעַר</button></div>
 </div>
-<span class="bh">ב"ה</span>
-<main>
-<h1 aria-label="האתר טרם נפתח... סבלנות"><span class="l1" aria-hidden="true"><span class="w" style="--i:0"><span class="h" style="--i:0">האתר</span></span> <span class="w" style="--i:1"><span class="h" style="--i:1">טרם</span></span> <span class="w" style="--i:2"><span class="h" style="--i:2">נפתח<span class="d" style="--j:0">.</span><span class="d" style="--j:1">.</span><span class="d" style="--j:2">.</span></span></span></span><span class="l2" aria-hidden="true"><span class="s"><span class="c" style="--i:0">ס</span><span class="c" style="--i:1">ב</span><span class="c" style="--i:2">ל</span><span class="c" style="--i:3">נ</span><span class="c" style="--i:4">ו</span><span class="c" style="--i:5">ת</span></span></span></h1>
-</main>
-<div id="ff" aria-hidden="true"><div class="glow"></div><img src="img/firefly.png" alt="" width="170" height="180"></div>
+
+<div id="hqv"><button class="go pink x" id="hqx">← חֲזָרָה לָעִיר</button>
+  <div class="brand" style="margin-top:50px">חֶדֶר הַמְּפַקֵּד</div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><button class="go sel" data-p="wallp">קִיר הַתְּעוּדוֹת</button><button class="go" data-p="certp">הַתְּעוּדָה שֶׁלִּי</button><button class="go" id="nm">שֵׁם הַמְּפַקֵּד/ת</button><button class="go pink" id="newp">שַׂחְקָן/ית חָדָשׁ</button></div>
+  <div class="pane on" id="wallp"><div class="wall" id="wall"><img src="assets/album/wall.webp" alt="קִיר הַתְּעוּדוֹת"></div></div>
+  
+  <div class="pane" id="certp"><div class="certw"><canvas id="cv"></canvas><div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="go" id="dl"><img class="ic" src="assets/ic/down.webp" alt=""> הוֹרָדָה</button><button class="go pink" id="pr"><img class="ic" src="assets/ic/printer.webp" alt=""> הַדְפָּסָה</button></div></div></div>
+</div>
+
+<script src="assets/core/city.js"></script>
+<script src="assets/core/cert.js"></script>
 <script>
 (function(){
-  var ff=document.getElementById('ff'), h=document.querySelector('h1');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var t0=null, px=null, py=null, flip=1, tilt=0, lastSpark=0;
-  function place(x,y,sx,rot,sc,front){
-    var w=ff.offsetWidth, hh=ff.offsetHeight;
-    ff.style.transform='translate('+(x-w/2)+'px,'+(y-hh/2)+'px) rotate('+rot+'deg) scale('+(sx*sc)+','+sc+')';
-    ff.style.zIndex=front?3:1;
-  }
-  function spark(x,y){
-    var s=document.createElement('i'); s.className='spark';
-    s.style.left=x+'px'; s.style.top=y+'px';
-    s.style.setProperty('--sx',(Math.random()*16-8)+'px'); s.style.setProperty('--sy',(8+Math.random()*16)+'px');
-    document.body.appendChild(s); setTimeout(function(){s.remove()},1600);
-  }
-  function frame(now){
-    if(t0===null) t0=now;
-    var t=(now-t0)/1000, r=h.getBoundingClientRect(), W=innerWidth, H=innerHeight, fw=ff.offsetWidth;
-    var cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var u=Math.max(fw,30)*1.3; var rx=Math.min(r.width/2+u, W/2-fw), ry=Math.min(r.height/2+u*.8, H/2-fw);
-    // מסלול סביב המילים, עם מהירות משתנה וסטיות קטנות כמו מעוף אמיתי
-    var a=t*.38+.45*Math.sin(t*.47)+.2*Math.sin(t*.91);
-    var x=cx+rx*Math.cos(a)+u*(.22*Math.sin(t*1.6)+.1*Math.sin(t*2.7));
-    var y=cy+ry*Math.sin(a)+u*(.16*Math.sin(t*2.2)+.07*Math.sin(t*4.9));
-    if(px!==null){
-      var vx=x-px, vy=y-py;
-      if(vx>.35) flip=-1; else if(vx<-.35) flip=1;     // הציור פונה שמאלה; בתנועה ימינה הופכים (בלי מעיכה)
-      var want=Math.max(-14,Math.min(14,vy*4));
-      tilt+=(want-tilt)*.08;
-    }
-    px=x; py=y;
-    var depth=Math.sin(a);                                // למעלה = מאחורי המילים, למטה = לפניהן
-    place(x,y,flip,tilt+3*Math.sin(t*3.1),.9+.1*depth,depth>0);
-    if(now-lastSpark>150 && !document.hidden){ lastSpark=now; spark(x+fw*.15*flip, y+fw*.3); }
-    requestAnimationFrame(frame);
-  }
-  function start(){
-    ff.classList.add('on');
-    if(reduce){ var r=h.getBoundingClientRect(); place(r.left-ff.offsetWidth*.2, r.top, 1, 0, 1, true); return; }
-    requestAnimationFrame(frame);
-  }
-  setTimeout(start, 2000);
+var S=City.store,X=City.sfx;
+/* 12 המקומות בתוך הלב (x%,y%,רדיוס%) – לפי האיור */
+var SP=[[25,17,6],[50,15,6],[37,25,5.5],[68.2,15,5.5],[81,28,5.5],[66,35,5],[77,55,7],[60,63,7],[18,35,5.5],[27.5,56,5],[42,61,6],[50,40,7]];
+var NAMES=['מִגְדַּל הַתַּצְפִּית','שַׁעַר הָעִיר','תַּחֲנַת הָאוֹטוֹבּוּס','הַגַּלְגַּל הָעֲנָק','בֵּית הַמִּשְׁפָּט','גַּן הַסַּבְלָנוּת','שׁוּק הָעִיר','הַמִּסְעָדָה','תַּחֲנַת הַשִּׁדּוּר','הַמִּגְדַּלּוֹר','גֶּשֶׁר הַסְּלִיחָה','כִּכַּר הַמִּסְדָּר'];
+function pg(i){return 'p'+String(i+1).padStart(2,'0')+'.html'}
+function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+var view=document.getElementById('view'),stage=document.getElementById('stage'),main=document.getElementById('main'),
+    sky=stage.querySelector('.sky'),far=stage.querySelector('.far'),front=stage.querySelector('.front'),clouds=document.getElementById('clouds');
+/* ---------- מצלמה: גרירה + עומק ---------- */
+var SW,SH,ox=0,oy=0,cx=0,cy=0,tx=0,ty=0,z=1,zmin=1;
+function fit(){var w=innerWidth,h=innerHeight;SW=Math.max(w*1.06,h*1.5);SH=SW/1.5;if(SH<h*1.04){SH=h*1.04;SW=SH*1.5}
+  stage.style.width=SW+'px';stage.style.height=SH+'px';cx=(w-SW)/2;cy=(h-SH)/2;zmin=Math.min(1,w/(SW*.92),h/(SH*.94));z=Math.max(z,zmin);document.getElementById('all').style.display=zmin<.97?'':'none';clamp();apply()}
+function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?(innerHeight>innerWidth?Math.min((innerHeight-H)/2,Math.max(64,(innerHeight-H)*.4)):Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13))):Math.min(0,Math.max(innerHeight-H,oy))}
+var brandEl=document.querySelector('.top .brand');function brandDodge(){if(!brandEl)return;var b=brandEl.getBoundingClientRect(),hit=false;
+  document.querySelectorAll('.lbl.pl').forEach(function(l){var r=l.getBoundingClientRect();if(r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom)hit=true});brandEl.classList.toggle('tuck',hit)}
+function apply(){requestAnimationFrame(brandDodge);var ov=z<.97;view.classList.toggle('ov',ov);view.classList.toggle('ovn',ov&&z>=.55);var dx=ov?tx:ox-cx+tx,dy=ov?ty:oy-cy+ty;stage.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';stage.style.setProperty('--zi',z);
+  sky.style.transform='translate('+(-dx*.75)+'px,'+(-dy*.75)+'px)';clouds.style.transform='translate('+(-dx*.6)+'px,'+(-dy*.6)+'px)';
+  far.style.transform='translate('+(-dx*.4)+'px,'+(-dy*.4)+'px)';front.style.transform='translate('+(dx*.25)+'px,'+(dy*.25)+'px)'}
+function look(x,y,zz){if(zz)z=zz;ox=innerWidth/2-SW*z*x/100;oy=innerHeight/2-SH*z*y/100;clamp();apply()}
+function glide(x,y,zz){stage.classList.add('glide');look(x,y,zz);setTimeout(function(){stage.classList.remove('glide')},1450)}
+var drag=null,moved=0;
+view.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,ox,oy];moved=0;guide.classList.add('mini')});
+addEventListener('pointermove',function(e){if(drag){var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+    if(moved>7){view.classList.add('drag');ox=drag[2]+dx;oy=drag[3]+dy;clamp();apply()}}
+  else if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*-24;ty=(e.clientY/innerHeight-.5)*-14;apply()}});
+addEventListener('pointerup',function(){drag=null;view.classList.remove('drag')});
+addEventListener('pointercancel',function(){drag=null;view.classList.remove('drag')});
+addEventListener('deviceorientation',function(e){if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/30))*-22;ty=Math.max(-1,Math.min(1,(e.beta-40)/30))*-12;apply()});
+addEventListener('resize',fit);
+/* ---------- חיים בעיר ---------- */
+[[1,2,.15,80],[2,9,.11,100],[3,0,.18,125],[4,6,.13,90]].forEach(function(c,i){var im=document.createElement('img');im.src='assets/city/cloud'+c[0]+'.webp';im.className='cloud';im.alt='';
+  im.style.top=c[1]+'%';im.style.width=(c[2]*100)+'%';im.style.setProperty('--to',(100/c[2]*100+20)+'%');
+  im.style.animationDuration=c[3]+'s';im.style.animationDelay=(-c[3]*(i+.5)/4)+'s';clouds.appendChild(im)});
+function birds(){main.querySelectorAll('.bird').forEach(function(e){e.remove()});
+  for(var b=0;b<3;b++){var bd=document.createElement('div');bd.className='bird';bd.textContent='︶';bd.style.left=(4+b*3)+'%';bd.style.top=(5+b*2.5)+'%';
+  bd.style.setProperty('--dx',SW*.9+'px');bd.style.setProperty('--dy',-SH*.04+'px');bd.style.animationDuration=(30+b*4)+'s';bd.style.animationDelay=(-b*3)+'s';main.appendChild(bd)}}
+/* ---------- המקומות ---------- */
+var nz=document.getElementById('nz'),said=document.getElementById('say'),guide=document.getElementById('guide');
+function say(h){guide.classList.remove('off');guide.classList.remove('mini');said.innerHTML=h;if(typeof autoMini==='function')autoMini()}
+guide.querySelector('.nz').onclick=function(){guide.classList.toggle('mini');X.tick()};
+var miniT=0;function autoMini(){clearTimeout(miniT);miniT=setTimeout(function(){guide.classList.add('mini')},12000)}
+function renderCity(){
+  main.querySelectorAll('.spot,.fog,.flag,.lbl.pl,.ring2').forEach(function(e){e.remove()});
+  var s=S.get(),done=s.done||{},n=Object.keys(done).length,next=-1;for(var i=0;i<12;i++)if(!done[i+1]){next=i;break}
+  SP.forEach(function(p,i){var d=!!done[i+1];
+    if(!d){var f=document.createElement('div');f.className='fog';f.style.left=p[0]+'%';f.style.top=(p[1]+1)+'%';f.style.width=(p[2]*1.9)+'%';f.style.animationDelay=(-i*.7)+'s';f.innerHTML='<img src="assets/city/fog.webp" alt="">';main.appendChild(f)}
+    else{var fl=document.createElement('div');fl.className='flag';fl.style.left=(p[0]+p[2]*.4)+'%';fl.style.top=(p[1]-p[2]*.15)+'%';fl.innerHTML='<img src="assets/city/flag.webp" alt="">';main.appendChild(fl)}
+    var l=document.createElement('div');l.className='lbl pl'+(d?' done':'')+(i===next?' next':'');var side=p[1]<16&&Math.abs(p[0]-50)<12;l.style.left=(side?p[0]+p[2]*1.35:p[0])+'%';l.style.top=(side?p[1]+p[2]*.2:p[1]-p[2]*1.15)+'%';/* מקום בראש המפה – התווית מתחת, כדי שהכותרת לא תסתיר אותה */
+    l.innerHTML='<b>'+(d?'✓':i+1)+'</b><span>'+NAMES[i]+'</span>';main.appendChild(l);
+    var sp=document.createElement('button');sp.className='spot';sp.setAttribute('aria-label',(i+1)+'. '+NAMES[i]+(d?' – נִכְבַּשׁ':''));sp.style.left=p[0]+'%';sp.style.top=p[1]+'%';sp.style.width=(p[2]*2)+'%';sp.style.height=(p[2]*3)+'%';
+    sp.onclick=function(){if(moved>7)return;enter(i)};main.appendChild(sp);
+    if(i===next){var r=document.createElement('div');r.className='ring2';r.style.left=p[0]+'%';r.style.top=p[1]+'%';r.style.width=(p[2]*1.7)+'%';r.style.height=(p[2]*1.7*1.5)+'%';main.appendChild(r)}
+  });
+  var t=next<0?SP[11]:SP[next];nz.style.left=(t[0]+2.5)+'%';nz.style.top=(t[1]-t[2]*2.2)+'%';
+  var nm=s.name?'<b>'+esc(s.name)+'</b>, ':'';
+  if(next<0)say(nm+'כָּל 12 הַמְּקוֹמוֹת בְּעִיר הַלֵּב כְּבוּשִׁים! הָעִיר שֶׁלָּכֶם – וְהַלֵּב בַּיָּדַיִם שֶׁלָּכֶם. <img class="ic" src="assets/ic/heart-green.webp" alt=""><br><button class="go" id="gostart">לַתְּעוּדָה שֶׁלִּי</button>');
+  else if(!n)say('בָּרוּכִים הַבָּאִים לְעִיר הַלֵּב – הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם! 12 מְקוֹמוֹת מְכֻסִּים בַּעֲרָפֶל וּמְחַכִּים לַכִּבּוּשׁ. גִּרְרוּ כְּדֵי לְטַיֵּל, וְלַחֲצוּ עַל מָקוֹם כְּדֵי לְהִכָּנֵס.<br><button class="go" id="gostart">מַתְחִילִים בְּ'+NAMES[0]+' ←</button>');
+  else say(nm+'כְּבַשְׁתֶּם '+n+' מִתּוֹךְ 12 – הָעֲרָפֶל מִתְפַּזֵּר! הַמָּקוֹם הַבָּא: <b>'+NAMES[next]+'</b>.<br><button class="go" id="gostart">אֶל '+NAMES[next]+' ←</button>');
+  document.getElementById('gostart').onclick=function(){if(next<0)openHQ('certp');else enter(next,1)};
+  return next;
+}
+/* כניסה למקום: המצלמה צוללת פנימה */
+/* חדר המפקד נמצא בתוך מגדל התצפית: הקשה על המגדל – בוחרים משימה או חדר המפקד */
+function tower(){var v=document.createElement('div');v.className='cb-veil';v.style.zIndex=80;
+  v.innerHTML='<div class="scroll"><button class="x" aria-label="סְגִירָה">✕</button><h2>מִגְדַּל הַתַּצְפִּית</h2><div class="body"><p>בְּרֹאשׁ הַמִּגְדָּל מְחַכָּה מְשִׂימָה, וּבְתוֹכוֹ – חֶדֶר הַמְּפַקֵּד.</p></div>'+
+    '<div class="btns"><button class="go" data-m>לַמְּשִׂימָה ←</button><button class="go pink" data-h><img class="ic" src="assets/ic/seal.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button></div></div>';
+  document.body.appendChild(v);X.paper();v.querySelector('.x').onclick=function(){v.remove()};v.addEventListener('click',function(e){if(e.target===v)v.remove()});
+  v.querySelector('[data-m]').onclick=function(){v.remove();enter(0,1)};v.querySelector('[data-h]').onclick=function(){v.remove();openHQ()}}
+function enter(i,go){if(i===0&&!go){tower();return}var p=SP[i];X.chime();guide.classList.add('off');look(p[0],p[1],1);
+  stage.style.transformOrigin=(SW*p[0]/100)+'px '+(SH*p[1]/100)+'px';stage.classList.add('zoom');
+  requestAnimationFrame(function(){stage.style.transform='translate('+ox+'px,'+oy+'px) scale(3.2)';document.getElementById('white').classList.add('on')});
+  try{sessionStorage.setItem('cb-from',i)}catch(e){}setTimeout(function(){location.href=pg(i)},850)}
+/* חזרה ממקום: יוצאים החוצה לרחוב */
+function arrive(){var m=(document.referrer||'').match(/\/p(\d\d)\.html/),i=m?(+m[1]-1):-1;
+  if(i<0||i>11)return false;var p=SP[i];look(p[0],p[1],1);
+  stage.style.transformOrigin=(SW*p[0]/100)+'px '+(SH*p[1]/100)+'px';stage.style.transform='translate('+ox+'px,'+oy+'px) scale(3.2)';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){stage.classList.add('zoom');stage.style.transform='translate('+ox+'px,'+oy+'px)';
+    setTimeout(function(){stage.classList.remove('zoom');stage.style.transformOrigin='0 0'},950)})});return true}
+/* ---------- שער העיר ---------- */
+var gate=document.getElementById('gate');
+function openGate(){if(gate.classList.contains('open'))return;X.paper();setTimeout(X.thud,250);gate.classList.add('open');try{sessionStorage.setItem('cb-gate',1)}catch(e){}
+  look(50,45,zmin*1.25);requestAnimationFrame(function(){requestAnimationFrame(function(){glide(50,45,zmin)})});
+  setTimeout(function(){gate.remove();X.chime();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},3200)},1900)}
+document.getElementById('all').onclick=function(){X.tick();if(z>zmin+.02)glide(50,45,zmin);else{var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-2,1)}setTimeout(allLbl,60)};
+function allLbl(){var b=document.getElementById('all');b.innerHTML=z>zmin+.02?'<img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר':'<img class="ic" src="assets/ic/magnifier.webp" alt=""> לַמָּקוֹם הַבָּא'}
+setInterval(allLbl,800);
+view.addEventListener('wheel',function(e){e.preventDefault();var o=z;z=Math.max(zmin,Math.min(1.6,z*(e.deltaY<0?1.1:.9)));var k=z/o;ox=e.clientX-(e.clientX-ox)*k;oy=e.clientY-(e.clientY-oy)*k;clamp();apply()},{passive:false});
+gate.onclick=openGate;gate.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate()}};
+/* ---------- חדר המפקד ---------- */
+var hqv=document.getElementById('hqv'),FR=[[78,22.5],[61.5,22.5],[38,22.5],[21.5,22.5],[78,45],[61.5,45],[38,45],[21.5,45],[78,68],[61.5,68],[38,68],[21.5,68]];
+var BK=[[18,27],[29.2,25],[40.4,23.3],[19.4,45.7],[30.5,43.9],[41.8,41.9],[20.4,64.7],[31.8,62.8],[43.1,61],[57,20.8],[67.5,19.2],[78,17.9],[58.7,39.2],[69.4,37.5],[79.9,36.2],[60.3,58.1],[71,56.4],[81.7,55.1]];
+var bpage=0;
+function openHQ(tab){X.paper();hqv.classList.add('on');var s=S.get();
+  document.getElementById('stats').innerHTML='<span class="stk"><img class="ic" src="assets/ic/tower.webp" alt=""> נִכְבְּשׁוּ: '+Object.keys(s.done||{}).length+'/12</span><span class="stk"><img class="ic" src="assets/ic/sparkle.webp" alt=""> נִיצוֹצִי נִמְצְאָה: '+Object.keys(s.nitz||{}).length+'/12</span>';
+  var wall=document.getElementById('wall');wall.querySelectorAll('.frame').forEach(function(e){e.remove()});
+  FR.forEach(function(f,i){var d=(s.done||{})[i+1],a=document.createElement('a');a.className='frame'+(d?' done':'');a.href=pg(i);a.style.left=f[0]+'%';a.style.top=f[1]+'%';
+    var sig=d&&typeof d.sig==='string'&&d.sig.indexOf('data:image/png')===0;
+    a.innerHTML='<b>'+(i+1)+'. '+NAMES[i]+'</b>'+(sig?'<img src="'+d.sig+'" alt="חֲתִימָה">':'<span class="lock">'+(d?'נִכְבַּשׁ!':'מְחַכֶּה לַכִּבּוּשׁ')+'</span>');wall.appendChild(a)});
+  tabTo(tab||'wallp')}
+function tabTo(id){hqv.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)});hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.classList.toggle('sel',b.dataset.p===id)});
+  if(id==='certp')drawCertificate(document.getElementById('cv'))}
+hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.onclick=function(){X.tick();tabTo(b.dataset.p)}});
+document.getElementById('hqx').onclick=function(){X.paper();hqv.classList.remove('on');NEXT=renderCity()};
+document.getElementById('hqb').onclick=function(){glide(SP[0][0],SP[0][1],1);setTimeout(function(){openHQ()},700)};
+/* לחיצה על הכותרת – פותחים שוב את שער העיר */
+var br=document.querySelector('.top .brand');br.setAttribute('role','button');br.setAttribute('tabindex','0');br.setAttribute('aria-label','לִפְתֹּחַ שׁוּב אֶת שַׁעַר הָעִיר');
+br.onclick=function(){try{sessionStorage.removeItem('cb-gate')}catch(e){}location.href=location.pathname};
+function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.querySelectorAll('.sl,.pn,.nav').forEach(function(e){e.remove()});
+  var list=City.stickers[bpage].concat([71+bpage]);
+  var pn=document.createElement('div');pn.className='lbl pn';pn.innerHTML='<b>'+(bpage+1)+'</b>'+NAMES[bpage];bk.appendChild(pn);
+  var half=Math.ceil(list.length/2);
+  list.forEach(function(k,j){var p=BK[j<half?j:9+(j-half)],d=document.createElement('div');d.className='sl';d.style.left=p[0]+'%';d.style.top=p[1]+'%';
+    if(got[k]){var im=document.createElement('img');im.src='assets/stickers/s'+String(k).padStart(2,'0')+'.webp';im.alt='מַדְבֵּקָה '+k;im.style.setProperty('--r',((j*37)%7-3)+'deg');
+      im.onclick=function(){var z=document.createElement('div');z.className='zoomv';z.innerHTML='<img src="'+im.src+'" alt="">';z.onclick=function(){z.remove()};document.body.appendChild(z);X.sticker()};d.appendChild(im)}
+    else d.textContent=k;bk.appendChild(d)});
+  [['p','→ הַקּוֹדֵם',-1],['n','הַבָּא ←',1]].forEach(function(c){var b=document.createElement('button');b.className='go nav '+c[0];b.textContent=c[1];
+    b.onclick=function(){bpage=(bpage+c[2]+12)%12;X.paper();book()};bk.appendChild(b)})}
+document.getElementById('dl').onclick=function(){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודת-מפקד-עיר-הלב.png')};
+document.getElementById('pr').onclick=function(){var w=open('');if(!w){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודה.png');return}var d=w.document;d.open();d.write('<!DOCTYPE html><html dir="rtl"><head><title>תעודה</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;height:100%}img{display:block;width:100vw;height:100vh;object-fit:contain}</style></head><body></body></html>');d.close();
+  var im=d.createElement('img');im.src=document.getElementById('cv').toDataURL();im.onload=function(){w.focus();w.print()};d.body.appendChild(im)};
+document.getElementById('nm').onclick=function(){var s=S.get(),v=document.createElement('div');v.className='cb-veil';
+  v.innerHTML='<div class="scroll"><button class="x" aria-label="סְגִירָה">✕</button><h2>שֵׁם הַמְּפַקֵּד/ת</h2><div class="body"><input class="n1" maxlength="24" style="width:100%;font:inherit;font-size:1.3em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
+   '<p>כִּתָּה:</p><input class="n2" maxlength="8" style="width:50%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div><div class="btns"><button class="go">שָׁמַרְתִּי</button></div></div>';
+  document.body.appendChild(v);v.style.zIndex=80;v.querySelector('.n1').value=s.name||'';v.querySelector('.n2').value=s.cls||'';v.querySelector('.n1').focus();
+  v.querySelector('.x').onclick=function(){v.remove()};v.addEventListener('click',function(e){if(e.target===v)v.remove()});
+  v.querySelector('.go').onclick=function(){var a=v.querySelector('.n1').value.trim();if(!a){var i=v.querySelector('.n1');i.placeholder='כִּתְבוּ כָּאן אֶת הַשֵּׁם';i.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});i.focus();return}S.set(function(x){x.name=a;x.cls=v.querySelector('.n2').value.trim()});v.remove();X.ok();openHQ(hqv.querySelector('.pane.on').id)}};
+document.getElementById('newp').onclick=function(){var v=document.createElement('div');v.className='cb-veil';v.style.zIndex=80;
+  v.innerHTML='<div class="scroll"><h2>שַׂחְקָן/ית חָדָשׁ?</h2><div class="body"><p>מַתְחִילִים אֶת עִיר הַלֵּב מֵהַהַתְחָלָה: הַכִּבּוּשִׁים, הַמַּדְבֵּקוֹת, הַחֲתִימוֹת וְהַשֵּׁם יִמָּחֲקוּ מֵהַמַּכְשִׁיר הַזֶּה.</p></div><div class="btns"><button class="go pink" data-y>כֵּן, מַתְחִילִים מֵחָדָשׁ</button><button class="go" data-n>לֹא, חֲזָרָה</button></div></div>';
+  document.body.appendChild(v);v.querySelector('[data-n]').onclick=function(){v.remove()};
+  v.querySelector('[data-y]').onclick=function(){S.reset();try{sessionStorage.clear()}catch(e){}location.href=location.pathname}};
+/* מכשיר משותף בכיתה: כפתור "השחקן הבא" מופיע רק כשיש התקדמות שמורה */
+(function(){var b=document.getElementById('nextp'),st=S.get();if(st.name||Object.keys(st.done).length)b.style.display='';
+  b.onclick=function(){document.getElementById('newp').onclick()}})();
+/* ---------- התחלה ---------- */
+fit();var NEXT=renderCity();look(50,45,zmin);birds();
+var seen=false;try{seen=!!sessionStorage.getItem('cb-gate')}catch(e){}
+if(arrive()||location.hash==='#hq')gate.remove();else if(seen){gate.remove();if(zmin<.97)setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},900)}
+if(location.hash==='#hq')openHQ();
+addEventListener('pageshow',function(e){if(e.persisted){document.getElementById('white').classList.remove('on');stage.classList.remove('zoom');stage.style.transformOrigin='0 0';apply();renderCity()}});
 })();
 </script>
-</body>
-</html>
+</body></html>
