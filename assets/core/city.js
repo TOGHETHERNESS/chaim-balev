@@ -341,6 +341,10 @@ function start(cfg){
     go.classList.remove('pink');go.textContent='מַתְחִילִים מֵהַהַתְחָלָה';
     r.onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
       setTimeout(function(){intro.remove();var c0=cfg.start||[50,50,1];camera.focus(c0[0],c0[1],c0[2]||1);api.say('סִיַּמְתֶּם אֶת הַמְּשִׂימָה כָּאן! נִשְׁאַר רַק לַחְתֹּם בְּיוֹמַן הַמְּפַקֵּד/ת.','לַחֲתִימָה').then(function(){finish()})},400)}})();
+  /* כפתורי הפתיחה בקבוצה אחת (.acts): במסך נמוך לרוחב היא בעמודה משלה, לא מעל הטקסט */
+  (function(){var gs=intro.querySelectorAll('.card>.go');if(!gs.length)return;var a=el('div','acts');gs[0].parentNode.insertBefore(a,gs[0]);
+    [].forEach.call(gs,function(g){a.appendChild(g)});var nx=a.nextSibling;while(nx&&(nx.nodeType!==1||nx.tagName==='BR')){var k=nx.nextSibling;a.appendChild(nx);nx=k}
+    var t=intro.querySelector('.card>.tocity');if(t)a.appendChild(t)})();
   /* סרטון פתיחה לכפולה: videos/pNN.mp4 – רק לכפולות שברשימה VIDEOS (בראש הקובץ) */
   (function(){var src=BASE+'videos/p'+String(n).padStart(2,'0')+'.mp4';
     function show(){var v=el('div','cb-veil cb-video','<div class="scroll"><div class="vt">'+ic('binoculars')+' צְפוּ לִפְנֵי שֶׁיּוֹצְאִים</div>'+

@@ -34,7 +34,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 #guide{top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);right:8px;align-items:flex-end}
 #guide .cb-bubble{pointer-events:none}#guide .cb-bubble .go,#guide .nz{pointer-events:auto}
 /* טלפון: הבועה לא מגיעה לטור הכפתורים שמשמאל */
-.cb-mute{top:calc(max(10px,env(safe-area-inset-top)) + clamp(84px,20vw,110px))!important}
+.cb-mute{top:calc(max(10px,env(safe-area-inset-top)) + clamp(84px,20vw,110px))!important;left:18px!important}
 @media (max-width:640px){#guide:not(.mini){width:calc(100vw - 178px)!important;left:auto}#guide:not(.mini) .nz{display:none}#guide .cb-bubble{font-size:15px}}
 /* הרחבות הנוף משני צדי המפה – כדי שלא יראו שוליים */
 /* מעל הציור, עם מעבר רך פנימה – כך שאין קו תפר בקצה הציור */
@@ -86,6 +86,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .brand{position:relative;padding:.1em .7em .25em;font-family:Oliver;color:#fff;font-size:clamp(26px,6vw,44px);line-height:1;text-align:center;isolation:isolate}
 .brand::before{content:"";position:absolute;inset:0;background:#e2357b;filter:url(#cb-brush);z-index:-1}
 .brand small{display:block;font-size:.38em;opacity:.95}
+/* סרט "האתר לצעירים" – מתחת לכותרת, לא לחיץ; אתר הבוגרים ייפתח בהמשך */
+.age{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%) rotate(-2deg);pointer-events:none;white-space:nowrap;
+  background:#1f3f8a;color:#fff;font-family:Oliver;font-size:clamp(15px,3.6vw,20px);line-height:1.1;padding:.2em 1.1em .3em;text-align:center;
+  clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.age i{display:block;font-style:normal;font-family:Tamlil,sans-serif;font-size:.7em;color:#ffd65a;margin-top:.1em}
+.age.g{position:static;display:inline-block;transform:rotate(-2deg);margin:.35em 0 .1em;font-size:clamp(17px,4.4vw,24px)}
 .shield{width:clamp(58px,12vw,78px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 #nz{position:absolute;width:4.5%;min-width:40px;pointer-events:none;z-index:5;filter:drop-shadow(0 0 14px rgba(255,214,90,.9));transition:left 2.4s ease-in-out,top 2.4s ease-in-out}
 #nz img{width:100%;animation:hover 2.6s ease-in-out infinite}
@@ -150,7 +156,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cb-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<h1 class="sr">חַיִּים בַּלֵּב – עִיר הַלֵּב</h1>
+<h1 class="sr">חַיִּים בַּלֵּב – עִיר הַלֵּב · הָאֲתָר לַצְּעִירִים (אֲתָר לַבּוֹגְרִים יִפָּתַח בְּקָרוֹב)</h1>
 <div id="view" role="main"><div id="stage">
   <div class="L sky"><img class="skyt" src="assets/city/sky-top.webp" alt=""><img class="bg" src="assets/city/sky.webp" alt=""></div>
   <div class="L clouds" id="clouds"></div>
@@ -163,7 +169,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
   <div class="L front"><img class="bg" src="assets/city/front.webp" alt=""></div>
 </div></div>
 
-<div class="top"><img class="shield" src="assets/album/logo-hands.webp" alt="זֶה בַּיָּדַיִם שֶׁלִּי"><div class="brand">חַיִּים בַּלֵּב<small>עִיר הַלֵּב</small></div><img class="shield" src="assets/album/logo-soldiers.webp" alt="חַיָּלֵי הָאוֹר"></div>
+<div class="top"><img class="shield" src="assets/album/logo-hands.webp" alt="זֶה בַּיָּדַיִם שֶׁלִּי"><div class="brand">חַיִּים בַּלֵּב<small>עִיר הַלֵּב</small><span class="age" aria-hidden="true">הָאֲתָר לַצְּעִירִים<i>אֲתָר לַבּוֹגְרִים – יִפָּתַח בְּקָרוֹב</i></span></div><img class="shield" src="assets/album/logo-soldiers.webp" alt="חַיָּלֵי הָאוֹר"></div>
 <div class="cb-guide" id="guide"><img class="nz" src="img/firefly.png" alt=""><div class="cb-bubble" id="say" aria-live="polite"></div></div>
 <div class="white" id="white"></div>
 <button class="go pink" id="hqb"><img class="ic" src="assets/ic/tower.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button>
@@ -172,7 +178,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 
 <div id="gate">
   <div class="por"><img src="assets/city/portrait-v2.webp" alt="חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר"></div>
-  <div class="call"><div class="t">עִיר הַלֵּב</div><p>חַיָּלֵי הָאוֹר, הַשַּׁעַר מְחַכֶּה לָכֶם!</p><button class="go pink">לִפְתֹּחַ אֶת הַשַּׁעַר</button></div>
+  <div class="call"><div class="t">עִיר הַלֵּב</div><div class="age g">הָאֲתָר לַצְּעִירִים<i>אֲתָר לַבּוֹגְרִים – יִפָּתַח בְּקָרוֹב</i></div><p>חַיָּלֵי הָאוֹר, הַשַּׁעַר מְחַכֶּה לָכֶם!</p><button class="go pink">לִפְתֹּחַ אֶת הַשַּׁעַר</button></div>
 </div>
 
 <div id="hqv"><button class="go pink x" id="hqx">← חֲזָרָה לָעִיר</button>
@@ -201,7 +207,8 @@ var SW,SH,ox=0,oy=0,cx=0,cy=0,tx=0,ty=0,z=1,zmin=1;
 function fit(){var w=innerWidth,h=innerHeight;SW=Math.max(w*1.06,h*1.5);SH=SW/1.5;if(SH<h*1.04){SH=h*1.04;SW=SH*1.5}
   stage.style.width=SW+'px';stage.style.height=SH+'px';cx=(w-SW)/2;cy=(h-SH)/2;zmin=Math.min(1,w/(SW*.92),h/(SH*.94));z=Math.max(z,zmin);document.getElementById('all').style.display=zmin<.97?'':'none';clamp();apply()}
 function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?(innerHeight>innerWidth?Math.min((innerHeight-H)/2,Math.max(64,(innerHeight-H)*.4)):Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13))):Math.min(0,Math.max(innerHeight-H,oy))}
-var brandEl=document.querySelector('.top .brand');function brandDodge(){if(!brandEl)return;var b=brandEl.getBoundingClientRect(),hit=false,ov=function(r,q){return r.left<q.right&&q.left<r.right&&r.top<q.bottom&&q.top<r.bottom};
+var brandEl=document.querySelector('.top .brand');function brandDodge(){if(!brandEl)return;var b=brandEl.getBoundingClientRect(),ag=brandEl.querySelector('.age'),hit=false,ov=function(r,q){return r.left<q.right&&q.left<r.right&&r.top<q.bottom&&q.top<r.bottom};
+  if(ag){var a=ag.getBoundingClientRect();b={left:Math.min(b.left,a.left),right:Math.max(b.right,a.right),top:b.top,bottom:Math.max(b.bottom,a.bottom)}}
   var bub=document.getElementById('say'),g=document.getElementById('guide'),q=g&&!g.classList.contains('mini')&&!g.classList.contains('off')&&bub?bub.getBoundingClientRect():null;
   document.querySelectorAll('.lbl.pl').forEach(function(l){var r=l.getBoundingClientRect();if(ov(r,b))hit=true;/* תווית שנמצאת מתחת לבועה של ניצוצי – נעלמת עד שהבועה נסגרת */l.classList.toggle('cb-tuck',!!q&&q.width>0&&ov(r,q))});brandEl.classList.toggle('tuck',hit)}
 function apply(){requestAnimationFrame(brandDodge);var ov=z<.97;view.classList.toggle('ov',ov);view.classList.toggle('ovn',ov&&z>=.55);var dx=ov?tx:ox-cx+tx,dy=ov?ty:oy-cy+ty;stage.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';stage.style.setProperty('--zi',z);
@@ -212,6 +219,7 @@ function glide(x,y,zz){stage.classList.add('glide');look(x,y,zz);follow(1500);se
 /* בזמן תנועת מצלמה – הכותרת מתחבאת ברגע שתווית עוברת מתחתיה */
 var folUntil=0;function follow(ms){var go=!folUntil;folUntil=Math.max(folUntil,Date.now()+ms);if(go)(function f(){brandDodge();if(Date.now()<folUntil)requestAnimationFrame(f);else folUntil=0})()}
 /* מעבר אוטומטי למקום הבא – מתבטל ברגע שהמשתמש נוגע, גולל או לוחץ מקש */
+stage.addEventListener('transitionend',function(){brandDodge();setTimeout(brandDodge,60)});
 var autoT=0;function autoGlide(ms){clearTimeout(autoT);autoT=setTimeout(function(){var t=SP[NEXT<0?11:NEXT];glide(t[0],t[1]-6,1)},ms)}
 function userAct(){clearTimeout(autoT)}['pointerdown','wheel','keydown'].forEach(function(t){addEventListener(t,userAct,true)});
 var drag=null,moved=0;
@@ -224,8 +232,8 @@ addEventListener('pointercancel',function(){drag=null;view.classList.remove('dra
 addEventListener('deviceorientation',function(e){if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/30))*-22;ty=Math.max(-1,Math.min(1,(e.beta-40)/30))*-12;apply()});
 addEventListener('resize',fit);
 view.addEventListener('scroll',function(){view.scrollTop=0;view.scrollLeft=0});
-view.addEventListener('focusin',function(e){var t=e.target;if(!t.classList.contains('spot'))return;view.scrollTop=0;view.scrollLeft=0;var b=t.getBoundingClientRect(),m=60;
-  if(b.left<m||b.top<m||b.right>innerWidth-m||b.bottom>innerHeight-m){var i=[].indexOf.call(main.querySelectorAll('.spot'),t);if(i>=0)glide(SP[i][0],SP[i][1],z)}});
+view.addEventListener('focusin',function(e){var t=e.target;if(!t.classList.contains('spot'))return;var kb=true;try{kb=t.matches(':focus-visible')}catch(x){}if(!kb)return;/* רק מיקוד מקלדת – הקשה לא מזיזה את המצלמה */view.scrollTop=0;view.scrollLeft=0;var b=t.getBoundingClientRect(),m=60;
+  if(b.left<m||b.top<m||b.right>innerWidth-m||b.bottom>innerHeight-m){var i=[].indexOf.call(main.querySelectorAll('.spot'),t);if(i>=0)look(SP[i][0],SP[i][1],z)}});
 /* ---------- חיים בעיר ---------- */
 [[1,2,.15,80],[2,9,.11,100],[3,0,.18,125],[4,6,.13,90]].forEach(function(c,i){var im=document.createElement('img');im.src='assets/city/cloud'+c[0]+'.webp';im.className='cloud';im.alt='';
   im.style.top=c[1]+'%';im.style.width=(c[2]*100)+'%';im.style.setProperty('--to',(100/c[2]*100+20)+'%');
@@ -339,7 +347,7 @@ document.getElementById('newp').onclick=function(){var v=document.createElement(
 fit();var NEXT=renderCity();look(50,45,zmin);birds();
 var seen=false;try{seen=!!sessionStorage.getItem('cb-gate')}catch(e){}
 if(arrive()||location.hash==='#hq')gateDone();else if(seen){gateDone();if(zmin<.97)autoGlide(900)}
-else{gateBlock(true);var gb=gate.querySelector('.go');try{gb.focus({preventScroll:true})}catch(e){}}
+else gateBlock(true);
 if(location.hash==='#hq')openHQ();
 addEventListener('pageshow',function(e){if(e.persisted){document.getElementById('white').classList.remove('on');stage.classList.remove('zoom');stage.style.transformOrigin='0 0';apply();renderCity()}});
 })();
