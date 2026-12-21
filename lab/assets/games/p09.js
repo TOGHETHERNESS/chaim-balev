@@ -26,6 +26,8 @@ City.start({
   nitz:[73,92,2.2],
   game: async function(g){
     var air=g.el('div','w onair');air.style.left='59.5%';air.style.top='12%';air.style.width='9.5%';air.style.height='6%';g.world.appendChild(air);
+    var stg=typeof g.resume==='number'?g.resume:0;
+    if(stg<1){
     await g.say('עַל כָּל מָסָךְ מִישֶׁהוּ מְשַׁתֵּף – אֲבָל לֹא בַּדֶּרֶךְ הַנְּכוֹנָה. כַּוְּנוּ אֶת הַשִּׁדּוּר: בַּחֲרוּ אֶת הַכְּלָל הַנָּכוֹן, וְנוּרַת ON AIR תִּדָּלֵק!','לַמָּסָךְ הָרִאשׁוֹן');
     for(var i=0;i<S.length;i++){var s=S[i];
       await g.focus(s[0],s[1]+6,1.8);air.classList.remove('lit');
@@ -42,6 +44,8 @@ City.start({
       g.tag('✓ '+R[s[3]][0]+'<br><span class="en" style="font-size:.8em">'+R[s[3]][1]+'</span>',(bx[0]+bx[2])/2,bx[3]-1.5);
       await g.say('<b>הַתִּקּוּן:</b> '+FIX[i],i<S.length-1?'לַמָּסָךְ הַבָּא':'הַמְשֵׁךְ');
     }
+    g.mark(1)}else{for(var i=0;i<S.length;i++){var s=S[i],bx=BOX[i];var fx=g.el('div','w fixscr on','<i class="nz"></i><img src="'+g.A('city/p09/fix'+i+'.webp')+'" alt="">');fx.style.left=(bx[0]+bx[2])/2+'%';fx.style.top=(bx[1]+bx[3])/2+'%';fx.style.width=(bx[2]-bx[0])+'%';fx.style.height=(bx[3]-bx[1])+'%';g.world.appendChild(fx);g.tag('✓ '+R[s[3]][0]+'<br><span class="en" style="font-size:.8em">'+R[s[3]][1]+'</span>',(bx[0]+bx[2])/2,bx[3]-1.5)}air.classList.add('lit');}
+    if(stg<2){
     await g.focus(50,40,1);
     await g.say('כָּל הַמָּסַכִּים מְשַׁדְּרִים נָכוֹן! <b>אֶתְגַּר הַשַּׁדָּר הַתּוֹרָן:</b> מָתַי וּלְמִי מְשַׁדְּרִים? 4 מַצָּבִים – 45 שְׁנִיּוֹת!','לַשִּׁדּוּר');
     var WH=[['אִמָּא נוֹהֶגֶת בִּכְבִישׁ עָמוּס, וַאֲנִי רוֹצֶה לְסַפֵּר לָהּ עַל רִיב עִם חָבֵר.',[['מְחַכִּים שֶׁנַּגִּיעַ הַבַּיְתָה – וְאָז מְסַפְּרִים',1],['צוֹעֲקִים עַכְשָׁיו כְּדֵי שֶׁתִּשְׁמַע',0],['לֹא מְסַפְּרִים אַף פַּעַם',0]]],
@@ -53,6 +57,7 @@ City.start({
       await g.choose(g.shuffle(WH[w][1]).map(function(o){return {html:o[0],ok:!!o[1],hint:'חִשְׁבוּ: מָתַי יַקְשִׁיבוּ לִי? וּמִי יָכוֹל לַעֲזֹר?'}}));air.classList.add('lit');setTimeout(function(){air.classList.remove('lit')},700)}
     var wsec=T.stop();
     await g.say((T.over?'כָּל הַכָּבוֹד!':'תּוֹךְ '+wsec+' שְׁנִיּוֹת!')+' דָּבָר דָּחוּף – מִיָּד לִמְבֻגָּר. דָּבָר שֶׁיָּכוֹל לְחַכּוֹת – בַּזְּמַן הַנָּכוֹן וּבְנַחַת.','הַמְשֵׁךְ');
+    g.mark(2)}else{await g.focus(50,40,1);}
     await g.say(' עַכְשָׁיו תּוֹרְכֶם לָשֶׁבֶת מוּל הַמִּיקְרוֹפוֹן.','לַמִּיקְרוֹפוֹן '+g.ic('mic'));
     g.hush();
     await new Promise(function(r){var FE=['שָׂמֵחַ/ה','עָצוּב/ה','כּוֹעֵס/ת','דּוֹאֵג/ת','מְאֻכְזָב/ת','נִרְגָּשׁ/ת'];

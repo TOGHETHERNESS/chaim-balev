@@ -26,6 +26,8 @@ City.start({
   declaration:'כְּשֶׁיִּהְיֶה לִי קָשֶׁה בַּלֵּב, לֹא אֶשְׁמֹר בַּבֶּטֶן – אֲסַפֵּר לְמִישֶׁהוּ.',
   nitz:[84,23,2],
   game: async function(g){
+    var stg=typeof g.resume==='number'?g.resume:0;
+    if(stg<1){
     await g.say('סַבָּא: "נוֹעָה, לָמָּה אַתְּ לֹא אוֹכֶלֶת?" '+g.ic('feel:confusion')+' הַתְּשׁוּבוֹת מִסְתַּתְּרוֹת בַּתְּמוּנָה. 6 חִידוֹת לַבַּלָּשִׁים!','בּוֹאוּ נִבְלֹשׁ');
     var stars=0,T=g.timer(150,1);
     var keep=[1,3],rest=g.shuffle([0,2,4,5,6,7,8,9,10]).slice(0,3),QQ=keep.concat(rest).sort(function(a,b){return a-b}).concat([11]).map(function(k){return Q[k]});
@@ -44,10 +46,13 @@ City.start({
     }
     var dsec=T.stop();g.store.set(function(s){s.detective=stars});
     await g.say(T.over?'בַּלָּשִׁים סַבְלָנִיִּים – פִּצַּחְתֶּם הַכֹּל!':'<b>בַּלָּשִׁים מְהִירִים!</b> 6 חִידוֹת תּוֹךְ '+dsec+' שְׁנִיּוֹת '+g.ic('star')+g.ic('star')+g.ic('star'),'לַסִּיר');
+    g.mark(1)}
+    if(stg<2){
     /* הסיר */
     await g.focus(89,42,1.8);
     await g.say('הַסִּיר רוֹתֵחַ! פּוֹתְחִים וּמְעַרְבְּבִים – כְּמוֹ שֶׁמְּשַׁתְּפִים רֶגֶשׁ.','פּוֹתְחִים אֶת הַסִּיר');
     g.hush();await pot(g);
+    g.mark(2)}
     await g.focus(57,50,1.7);
     var nb=g.bubble('אִמָּא, אֲנִי קְצָת לְחוּצָה מֵהָעֲבוֹדָה מוּל הַכִּתָּה.',52,36);
     await g.say('נוֹעָה פָּתְחָה אֶת "הַסִּיר" שֶׁלָּהּ וְשִׁתְּפָה. אִמָּא: "טוֹב שֶׁסִּפַּרְתְּ! בּוֹאִי נִתְאַמֵּן – אֲנִי אֶהְיֶה הַקָּהָל!"','וְאֵיךְ נוֹעָה עַכְשָׁיו?');nb.remove();

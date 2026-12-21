@@ -18,8 +18,10 @@ City.start({
   game: async function(g){
     /* סערת המחשבות: מתאימים לכל ענן-פחד את ענן-האור (מהמדבקות) שעונה לו – נגד השעון */
     var narrow=innerWidth<innerHeight*1.2,TIME=75;
+    var stg=typeof g.resume==='number'?g.resume:0;
     CL.forEach(function(c,i){var d=g.put('<img src="'+g.A('city/p10/storm.webp')+'" alt=""><b>'+c[2]+'</b>',c[0],c[1],narrow?17:15);d.classList.add('stormc');d.setAttribute('role','button');d.dataset.i=i;c.el=d;
       d.onclick=function(){if(c.lit)return;sel(i)}});
+    if(stg<1){
     await g.say('סְעָרָה מֵעַל הַמִּגְדַּלּוֹר! עַל כָּל עָנָן שָׁחֹר כְּתוּבָה מַחְשָׁבָה מַפְחִידָה. לְמַטָּה יֵשׁ 6 עַנְנֵי אוֹר. <b>מִצְאוּ לְכָל עָנָן שָׁחֹר אֶת עֲנַן הָאוֹר שֶׁעוֹנֶה לוֹ</b> – לִפְנֵי שֶׁהַזְּמַן נִגְמָר!','מַתְחִילִים '+g.ic('flashlight'));
     g.hush();
     var tray=g.el('div','goldtray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
@@ -43,6 +45,7 @@ City.start({
     var lt=setInterval(function(){if(left<=0)return;flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');if(Math.random()<.5)g.sfx.soft()},5200);
     function finish(){clearInterval(tick);clearInterval(lt);var sec=Math.round((Date.now()-t0)/1000);R(sec)}
     var sec=await doneP;tray.remove();hud.remove();flash.remove();
+    g.mark(1)}else{CL.forEach(function(c){c.lit=1;if(c.el)c.el.classList.add('gone');var gw=g.put('<img src="'+g.A('city/p10/gold'+c[4]+'.webp')+'" alt="'+c[3]+'">',c[0],c[1],narrow?22:17);gw.classList.add('goldw')});over=true;}
     await g.focus(50,30,1);
     await g.say('<b>וְעוֹד דָּבָר חָשׁוּב:</b> בִּטָּחוֹן בַּה\' הוֹלֵךְ יַחַד עִם מַעֲשִׂים. מִי שֶׁמְּפַחֵד מִיֶּלֶד שֶׁמַּפְחִיד אוֹתוֹ – בּוֹטֵחַ בַּה\' <b>וְגַם</b> מְסַפֵּר לִמְבֻגָּר.','הַמְשֵׁךְ');
     await g.say('כָּל הָעֲנָנִים הִתְבַּהֲרוּ'+(over?'':' – תּוֹךְ '+sec+' שְׁנִיּוֹת!')+' וְהַסְּפִינָה הַקְּטַנָּה? אוֹר הַמִּגְדַּלּוֹר מוֹבִיל אוֹתָהּ בְּבִטָּחוֹן לַנָּמָל.','מָה נוֹתֵן לִי כֹּחַ?');
