@@ -523,7 +523,8 @@ button.go,a.go{min-height:44px;box-sizing:border-box}
 /* מסך נמוך (טלפון לרוחב): הבועה של ניצוצי יושבת בפינה העליונה – הכותרת מתחבאת בזמן שהבועה פתוחה,
    ואם יש שעון במרכז למעלה – הבועה יורדת מתחתיו */
 @media (max-height:500px){
-  body:has(.cb-guide:not(.mini):not(.off)) .cb-title{opacity:0;pointer-events:none}
+  body:has(.cb-guide:not(.mini):not(.off)) .cb-title{opacity:0;pointer-events:none;transition:none}
+  body:has(.stormhud) .cb-title{font-size:clamp(17px,3.6vw,24px);padding:.3em .8em .35em 1em}body:has(.stormhud) .cb-title small{display:none}
   .cb-title{transition:opacity .2s,font-size .4s,padding .4s}
   body:has(.stormhud:not(.solo)) .cb-guide,body:has(.stormhud.solo) .cb-guide{top:64px!important}
   body:has(.stormhud) .cb-bubble{max-height:calc(100dvh - 150px)}
@@ -537,3 +538,10 @@ button.go,a.go{min-height:44px;box-sizing:border-box}
   .scroll .body{min-height:3em}
   .scroll .sign{height:72px}
 }
+/* הכותרת לא נכנסת מתחת לסמל הבית בטלפון צר */
+.cb-title{max-width:calc(100vw - var(--logo) - 26px)}
+/* טלפון נמוך לאורך עם מגש תשובות: הבועה קצרה יותר (נגללת בפנים) כדי לא לרדת על המגש */
+@media (max-aspect-ratio:1/1) and (max-height:700px){body:has(.cb-tray) .cb-bubble{max-height:min(46vh,30dvh)}}
+/* מגש תשובות במסך נמוך: לרוחב – לא נכנס לעמודת הכפתורים משמאל; לאורך – צפוף יותר כדי לא לעלות לבועה */
+@media (max-height:500px) and (min-aspect-ratio:4/3){.cb-tray{left:112px;right:8px;width:auto;transform:none}}
+@media (max-aspect-ratio:1/1) and (max-height:700px){.cb-tray{gap:8px 10px;bottom:calc(env(safe-area-inset-bottom) + 70px)}.cb-tray .stk{padding:.45em .9em;font-size:16px}}
