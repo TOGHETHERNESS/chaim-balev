@@ -39,14 +39,18 @@ City.start({
     await g.focus(50,70,1);
     var SG=[[17.96,77.81,22.58,88.57,'a'],[41.46,81.40,45.77,89.44,'b'],[91.50,76.61,95.96,87.64,'c']]; // מלבן הלוח באיור + קבצי הגיר
     var left=SG.length,narrow=innerWidth<innerHeight*1.2;
-    function nextSign(){var n=SG.filter(function(x){return !x.done})[0];if(n&&narrow)g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-10,1)}
+    function nextSign(){var n=SG.filter(function(x){return !x.done})[0];if(!n)return;if(narrow)g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-10,1);
+      /* מסך רחב ונמוך: לוח שנבלע מתחת לכפתורי המסך – המצלמה מתקרבת אליו */
+      else if(n.el&&covered(n.el))g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-6,1.5)}
+    function covered(el){var r=el.getBoundingClientRect();return [].some.call(document.querySelectorAll('.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon'),function(c){var q=c.getBoundingClientRect();return q.width&&r.left<q.right&&q.left<r.right&&r.top<q.bottom&&q.top<r.bottom})}
     nextSign();
     await new Promise(function(r){
       g.say('וּבַשּׁוּק? הַמּוֹכְרִים כָּתְבוּ עַל הַלּוּחוֹת מִלִּים שֶׁל תַּחֲרוּת! הַקִּישׁוּ עַל כָּל לוּחַ – וְהַסְּפוֹג יִמְחַק וְיִכְתֹּב מִלִּים שֶׁל שִׁתּוּף פְּעֻלָּה.');
       SG.forEach(function(s){var b=g.el('button','w chalk2','<img class="c1" src="'+g.A('city/chalk/'+s[4]+'1.webp')+'" alt=""><img class="c2" src="'+g.A('city/chalk/'+s[4]+'2.webp')+'" alt=""><i class="sp"></i>');
-        b.setAttribute('aria-label','לוּחַ גִּיר');b.style.left=(s[0]+s[2])/2+'%';b.style.top=(s[1]+s[3])/2+'%';b.style.width=(s[2]-s[0])+'%';b.style.height=(s[3]-s[1])+'%';g.world.appendChild(b);
+        s.el=b;b.setAttribute('aria-label','לוּחַ גִּיר');b.style.left=(s[0]+s[2])/2+'%';b.style.top=(s[1]+s[3])/2+'%';b.style.width=(s[2]-s[0])+'%';b.style.height=(s[3]-s[1])+'%';g.world.appendChild(b);
         b.onclick=function(){if(b.dataset.f)return;b.dataset.f=1;s.done=1;setTimeout(nextSign,1500);b.classList.add('wipe');g.sfx.paper();setTimeout(function(){b.classList.add('good');g.sfx.chime()},700);
           if(--left===0)setTimeout(r,1200)}});
+      nextSign();
     });
     g.mark(3)}
     if(stg<4){

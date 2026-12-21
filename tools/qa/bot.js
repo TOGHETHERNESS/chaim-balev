@@ -49,7 +49,7 @@ async function run(file, devName) {
       const r = el.getBoundingClientRect();
       const desc = e => e ? (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : '')) : 'none';
       function onHand(x, y) {
-        const exempt = el.closest('.cb-tray,.cb-guide,.cb-title,.cb-why,.cb-eng,.cb-home,.tool-layer,.cb-ribbon') || document.querySelector('.cb-veil,.cb-intro') || document.body.classList.contains('hand-lock');
+        const exempt = el.closest('.cb-tray,.goldtray,.cb-guide,.cb-title,.cb-why,.cb-eng,.cb-home,.tool-layer,.cb-ribbon') || document.querySelector('.cb-veil,.cb-intro') || document.body.classList.contains('hand-lock');
         const hi = document.querySelector('.cb-hand img'); if (!hi || exempt) return false;
         const b = hi.getBoundingClientRect(); if (x < b.left || x > b.right || y < b.top || y > b.bottom) return false;
         try { const c = document.createElement('canvas'); c.width = hi.naturalWidth; c.height = hi.naturalHeight; const cx = c.getContext('2d'); cx.drawImage(hi, 0, 0);
@@ -160,7 +160,10 @@ async function run(file, devName) {
   }
 
   async function step() {
-    if (await page.$('.scroll .stamp')) return 'DONE';
+    /* p12: אחרי החתימה ממשיכים לטקס התעודה; הסוף – בועת ניצוצי עם כפתור חזרה לעיר */
+    { const ct = await vis('.cb-veil .cont'); if (ct) { await snap('signed'); await tap(ct, 'p12-cont'); await sleep(600); return 'p12-cont'; } }
+    if (await page.$('.cb-bubble .go .cb-end')) return 'DONE';
+    if (await page.$('.scroll .stamp') && file !== 'p12.html') return 'DONE';
     { const vx = await vis('.cb-video .btns [data-x]'); if (vx) { await tap(vx, 'video-close'); await sleep(500); return 'video'; } }
     let b = await vis('.cb-intro button.go'); if (b) { await tap(b, 'intro'); await sleep(900); await snap('start'); return 'intro'; }
     const s = await special(); if (s) return s;

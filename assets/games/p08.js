@@ -26,10 +26,13 @@ City.start({
   declaration:'כְּשֶׁיִּהְיֶה לִי קָשֶׁה בַּלֵּב, לֹא אֶשְׁמֹר בַּבֶּטֶן – אֲסַפֵּר לְמִישֶׁהוּ.',
   nitz:[84,23,2],
   game: async function(g){
+    /* הכותרת הארוכה של הכפולה: בטלפון צר היא עולה על הסמל – מקטינים אותה מיד (וגם כשהשעון עולה למעלה) */
+    function miniTitle(){var t=document.querySelector('.cb-title');if(t)t.classList.add('mini')}
+    if(innerWidth<420)miniTitle();
     var stg=typeof g.resume==='number'?g.resume:0;
     if(stg<1){
     await g.say('סַבָּא: "נוֹעָה, לָמָּה אַתְּ לֹא אוֹכֶלֶת?" '+g.ic('feel:confusion')+' הַתְּשׁוּבוֹת מִסְתַּתְּרוֹת בַּתְּמוּנָה. 6 חִידוֹת לַבַּלָּשִׁים!','בּוֹאוּ נִבְלֹשׁ');
-    var stars=0,T=g.timer(150,1);
+    var stars=0,T=g.timer(150,1);miniTitle();
     var keep=[1,3],rest=g.shuffle([0,2,4,5,6,7,8,9,10]).slice(0,3),QQ=keep.concat(rest).sort(function(a,b){return a-b}).concat([11]).map(function(k){return Q[k]});
     for(var i=0;i<QQ.length;i++){var q=QQ[i],st=Array(q[1]+1).join(g.ic('star'));
       if(q[2].tap){await g.focus(Math.max(20,Math.min(80,q[2].tap[0]+(q[2].tap[0]>50?-12:12))),q[2].tap[1],1);
@@ -96,4 +99,7 @@ function pot(g){return new Promise(function(done){
   v.querySelector('[data-ok]').onclick=function(){var n=v.querySelectorAll('.chip[aria-pressed="true"]').length;
     if(!n){g.toast('בַּחֲרוּ לְפָחוֹת אֶחָד');return}pm.style.width='0%';g.store.set(function(s){s.share=1});g.sfx.sticker();g.toast('כָּל הַכָּבוֹד – הַסִּיר רָגוּעַ!');setTimeout(function(){v.close();done()},500)};
 })}
+/* טלפון לרוחב: הסיר קטן יותר כדי שכולו (והכף) ייכנס למגילה בלי גלילה */
+var css8=document.createElement('style');css8.textContent='@media (orientation:landscape) and (max-height:520px){.cb-veil .pt{width:min(210px,46vh);padding-top:34px}.cb-veil .pt .bb{top:34px}.cb-veil .pt .pm{top:0}.cb-veil .pq{margin:.1em 0}}';
+document.head.appendChild(css8);
 })();
