@@ -1,5 +1,7 @@
 /* כפולה 3 · תחנת האוטובוס – עוצמת הרגש: מעט או הרבה, ואיפה בגוף */
 (function(){
+/* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן (קנבס, כפתורים) ייכנס למסך */
+(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}';document.head.appendChild(s)})();
 function heart(c,l,z){return City.heart(c,l,z)}
 var P=[ // [רגש, צבע, מעט[x,y], הרבה[x,y], מה רואים על ה"הרבה"]
  ['פַּחַד','#8e5bd0',[27.5,57],[33,58],'הִיא צוֹעֶקֶת וְנִבְהֶלֶת בְּכָל הַגּוּף'],

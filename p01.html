@@ -16,8 +16,13 @@
 .avatar{width:clamp(110px,30vw,150px);border-radius:14px;overflow:hidden;padding:0}
 .avatar img{width:100%;display:block}
 .avatar span{display:block;padding:.3em}
+/* טלפון לרוחב: 12 התוויות וכרטיסי הדמויות קטנים יותר, כדי שהעיר כולה תיראה בלי חפיפות */
+@media (max-height:520px){.world .tag{font-size:calc(13px / var(--z,1));padding:.05em .45em .12em}.world .tag .place-n{width:1.35em;height:1.35em}
+  .avatar{width:96px}.avatar img{height:78px!important}.avatar span{padding:.15em;font-size:.9em}}
 .binoc-on .cb-title,.binoc-on .cb-hand,.binoc-on .cb-ribbon,.binoc-on .cb-eng,.binoc-on .cb-why{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
 .binoc-on .cb-guide{top:auto!important;max-width:min(560px,92vw);font-size:.92em;bottom:calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}.binoc-on .cb-bubble{pointer-events:none;opacity:.94}
+/* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן ייכנס למסך */
+@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}
 </style></head><body>
 <script src="assets/core/city.js"></script>
 <script>

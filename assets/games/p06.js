@@ -1,5 +1,7 @@
 /* כפולה 6 · גן הסבלנות – סיפור הלל הזקן, משחק זיכרון של סבלנות והשקיית עץ הסבלנות */
 (function(){
+/* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן (קנבס, כפתורים) ייכנס למסך */
+(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}';document.head.appendChild(s)})();
 function heart(c,l,z){return City.heart(c,l,z)}
 var FRUIT=[[46.5,63],[55,62],[44,71],[57.5,70],[51,57],[50.5,68]];
 City.start({
