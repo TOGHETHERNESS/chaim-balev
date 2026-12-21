@@ -38,7 +38,7 @@ City.start({
       var tmi=setInterval(function(){var left=Math.max(0,LIM-(Date.now()-T0));tm.querySelector('b').textContent=Math.ceil(left/1000);
         tm.querySelector('.r').style.strokeDashoffset=(113*(1-left/LIM)).toFixed(1);
         if(!left&&!late){late=true;tm.querySelector('.gt').classList.add('out');w.animate([{transform:'translateX(0)'},{transform:'translateX(-8%)'},{transform:'translateX(8%)'},{transform:'none'}],{duration:450,iterations:2});
-          g.sfx.soft();g.toast('הָרֶגֶשׁ מְחַכֶּה... רֶמֶז: הַשֵּׁם מַתְחִיל בָּאוֹת '+L1)}},200);
+          g.sfx.soft();g.toast('הַזְּמַן נִגְמַר – אֲבָל מַמְשִׁיכִים! רֶמֶז: הַשֵּׁם מַתְחִיל בָּאוֹת '+L1)}},200);
       await g.choose(g.shuffle([f].concat(others)).map(function(x){return {html:x[1],ok:x===f,hint:'קִרְאוּ שׁוּב מָה הוּא אָמַר: "'+f[5]+'" רֶמֶז: הַשֵּׁם מַתְחִיל בָּאוֹת <b>'+f[1].replace(/[\u0591-\u05C7]/g,'').charAt(0)+'</b>'}}));
       clearInterval(tmi);tm.remove();var sec=(Date.now()-T0)/1000;if(sec<10){fast++;g.toast(g.ic('sparkle')+' שׁוֹמֵר/ת זָרִיז/ה!')}
       bub.remove();sb.remove();w.classList.remove('wait');
