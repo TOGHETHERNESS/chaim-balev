@@ -32,8 +32,10 @@ const DETECT = require('./overlap.js').toString();
       out.push({dev, view, spots: r, overlaps: ov.map(o => o.ratio + ' ' + o.a + ' || ' + o.b)});
     }
     /* לחיצה אמיתית על מקום בצד ימין (בית המשפט, 5) – האם עוברים לעמוד? */
-    const sp = (await page.$$('.spot'))[4]; const bb = await sp.boundingBox();
+    let sp = (await page.$$('.spot'))[4]; let bb = await sp.boundingBox(); const vw = page.viewportSize();
+    if (bb && (bb.x + bb.width / 2 > vw.width || bb.x + bb.width / 2 < 0)) { const al = await page.$('#all'); if (al) { await al.click(); await sleep(1800); } sp = (await page.$$('.spot'))[4]; bb = await sp.boundingBox(); }
     if (bb) { const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
+      if (process.env.DBG) console.log('tap5', dev, JSON.stringify(bb), await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? e.tagName + '.' + e.className + ' ' + innerWidth + 'x' + innerHeight : 'none'; }, [x, y]));
       if (dev === 'iphone') await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
       await sleep(1500); out.push({dev, realTap5: page.url().replace(BASE, '')}); }
     out.push({dev, errs});
