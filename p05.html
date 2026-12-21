@@ -20,7 +20,7 @@
 <script src="assets/core/city.js"></script>
 <script>
 City.start({
-  n:5, place:'בֵּית הַמִּשְׁפָּט', title:'בֵּית הַמִּשְׁפָּט שֶׁל הַלֵּב', pano:'pano05', ratio:2600/1325, start:[50,45,1],
+  n:5, place:'בֵּית הַמִּשְׁפָּט', title:'בֵּית הַמִּשְׁפָּט שֶׁל הַלֵּב', pano:'pano05-lite', ratio:2600/1325, start:[50,45,1],
   hand:{img:'hand05-v2',w:'62vw',maxw:'560px',side:'left',off:'max(calc(50% - min(62vw,560px)/2),calc(clamp(110px,25vw,150px) + 10px))',move:'strike',fx:'ring',tip:[0.42,0.35],origin:'50% 100%'},
   mine:'לָדוּן לְכַף זְכוּת.',
   intro:'אַתֶּם הַשּׁוֹפְטִים! שְׁלוֹשָׁה תִּיקִים מְחַכִּים לְפִסְקֵי דִּין. לִפְעָמִים נִדְמֶה שֶׁמִּישֶׁהוּ פָּגַע בְּכַוָּנָה, אֲבָל כְּשֶׁרוֹאִים אֶת כָּל הַתְּמוּנָה מִתְבָּרֵר שֶׁקָּרָה מַשֶּׁהוּ אַחֵר לְגַמְרֵי.',
@@ -45,6 +45,8 @@ City.start({
       await g.choose([{html:g.ic('gavel')+' אָשֵׁם!',ok:false,hint:'רֶגַע... שׁוֹפֵט טוֹב לֹא מַחְלִיט לִפְנֵי שֶׁהוּא בּוֹדֵק אֶת כָּל הָרְאָיוֹת. אוּלַי יֵשׁ פֹּה מַשֶּׁהוּ שֶׁלֹּא רָאִינוּ?'},
                       {html:g.ic('magnifier')+' קֹדֶם בּוֹדְקִים רְאָיוֹת'}]);
       await g.say('קַחוּ אֶת זְכוּכִית הַמַּגְדֶּלֶת וְחַפְּשׂוּ בַּתְּמוּנָה: מָה עוֹד קָרָה כָּאן?');
+      /* שהרמז והדמות ייכנסו למסך יחד – גם בטלפון לאורך */
+      await g.focus((c.at[0]+c.clue[0])/2,(c.at[1]+c.clue[1])/2,innerWidth<innerHeight?1:1.7);
       await magnify(g,c);
       g.sfx.chime();g.focus((c.tp[0]+c.at[0])/2,c.at[1],1.5);
       var t=g.el('div','truth');t.innerHTML='<img src="assets/stickers/s'+c.img+'.webp" alt="מַדְבֵּקָה '+c.img+'">';
@@ -88,16 +90,20 @@ City.start({
 /* זכוכית מגדלת אמיתית: מגדילה את הציור שמתחתיה, ומגלה את הרמז כשעוברים עליו */
 function magnify(g,c){return new Promise(function(done){
   var layer=g.el('div','tool-layer');layer.setAttribute('data-nodrag','');var lens=g.el('div','lens');document.body.appendChild(layer);document.body.appendChild(lens);
-  var bg=g.A('album/pano05.webp'),found=false,hold=0,t0=Date.now(),near=false;
+  var bg=g.A('album/pano05-lite.webp'),found=false,hold=0,t0=Date.now(),near=false;
   var tick=setInterval(function(){if(found)return;if(near){hold++;if(hold%2===0)g.sfx.tick();if(hold>=9){found=true;fin()}}else hold=Math.max(0,hold-1)},100);
   var cp=g.camera.toScreen(c.at[0],c.at[1]);move(cp.x,cp.y);
-  function move(x,y){lens.style.left=x+'px';lens.style.top=y+'px';var s=g.camera.size(),k=2.1,L=lens.offsetWidth;
+  function move(x,y){kx=x;ky=y;lens.style.left=x+'px';lens.style.top=y+'px';var s=g.camera.size(),k=2.1,L=lens.offsetWidth;
     var w=g.camera.toWorld(x,y);lens.style.backgroundImage='url('+bg+')';lens.style.backgroundSize=(s.bw*s.z*k)+'px '+(s.bh*s.z*k)+'px';
     lens.style.backgroundPosition=(L/2-s.bw*s.z*k*w.x/100)+'px '+(L/2-s.bh*s.z*k*w.y/100)+'px';
     var d=Math.hypot((w.x-c.clue[0]),(w.y-c.clue[1])*0.55);
     near=d<5.5;
     if(!found&&Date.now()-t0>9000&&d>8)lens.style.boxShadow='0 0 0 3px #3a210d,0 0 30px 10px rgba(255,214,90,.9)'}
   layer.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
+  /* מקלדת / שלט: חצים מזיזים את הזכוכית */
+  var kx=cp.x,ky=cp.y;function keys(e){if(found){removeEventListener('keydown',keys);return}var K={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[e.key];if(!K)return;e.preventDefault();
+    kx=Math.max(0,Math.min(innerWidth,kx+K[0]));ky=Math.max(0,Math.min(innerHeight,ky+K[1]));move(kx,ky)}
+  addEventListener('keydown',keys);
   layer.addEventListener('pointerdown',function(e){move(e.clientX,e.clientY)});
   /* רמז אחרי 9 שניות: ניצוצי מצביעה */
   var hint=setTimeout(function(){if(!found)g.say('רֶמֶז: חַפְּשׂוּ קָרוֹב לַדְּמוּיוֹת... אוּלַי לְיַד הָרֹאשׁ, הָרַגְלַיִם אוֹ מֵאֲחוֹרָה?')},9000);

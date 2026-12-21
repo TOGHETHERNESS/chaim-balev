@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#cfe9c0">
 <title>חיים בלב · עיר הלב</title>
 <link rel="preload" href="fonts/skf-oliver.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/core/city.css">
-<link rel="preload" href="assets/city/heart.webp" as="image"><link rel="preload" href="assets/city/portrait-v2.webp" as="image">
+<link rel="preload" href="assets/city/heart-lite.webp" as="image"><link rel="preload" href="assets/city/portrait-v2.webp" as="image">
 <script>if(location.protocol==='http:'&&location.hostname==='chaimbalev.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -14,11 +14,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 #stage.zoom{transition:transform .9s cubic-bezier(.5,0,.3,1)}
 #stage.glide{transition:transform 1.4s cubic-bezier(.45,0,.25,1)}
 #all{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:20}
-#hqb{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:20;font-size:clamp(15px,3.6vw,19px)}
+#hqb{min-height:46px;position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:20;font-size:clamp(15px,3.6vw,19px)}
+#nextp{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 76px + 3.2em);z-index:20;font-size:clamp(13px,3vw,16px)}
 .top .brand{cursor:pointer}
 .L{position:absolute;inset:0;will-change:transform}
 .L>img.bg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
-.sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent 91%);mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent 91%)}
+.sky>img.bg{left:-12%;top:-30%;width:124%;height:142%;object-fit:cover;-webkit-mask-image:linear-gradient(#000,#000 85%,transparent 91%);mask-image:linear-gradient(#000,#000 85%,transparent 91%)}
+/* הרחבות ציור: שמיים מעל, גבעות מתחת – כך שבכל מסך הציור ממלא הכול */
+.sky>img.skyt{position:absolute;left:-21%;top:-124.7%;width:142%;height:142%;-webkit-mask-image:linear-gradient(#000 70%,transparent 96%);mask-image:linear-gradient(#000 70%,transparent 96%)}
+.ext.b,.ext.b2{left:0;width:100%;height:100%;object-fit:fill;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+.ext.b{top:66.667%}.ext.b2{top:133.333%}
 .far>img.bg{top:-44%}
 .front{pointer-events:none}
 .front>img.bg{left:-8%;width:116%;top:-6%;height:112%}
@@ -28,6 +33,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 /* הבועה של ניצוצי לא חוסמת את המקומות שמתחתיה – רק הכפתור שבה נלחץ */
 #guide{top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);right:8px;align-items:flex-end}
 #guide .cb-bubble{pointer-events:none}#guide .cb-bubble .go,#guide .nz{pointer-events:auto}
+/* טלפון: הבועה לא מגיעה לטור הכפתורים שמשמאל */
+.cb-mute{top:calc(max(10px,env(safe-area-inset-top)) + clamp(84px,20vw,110px))!important}
+@media (max-width:640px){#guide:not(.mini){width:calc(100vw - 178px)!important;left:auto}#guide:not(.mini) .nz{display:none}#guide .cb-bubble{font-size:15px}}
 /* הרחבות הנוף משני צדי המפה – כדי שלא יראו שוליים */
 .ext{position:absolute;top:0;width:50%;height:100%;pointer-events:none;object-fit:cover}
 .ext.l{left:-49.6%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -124,17 +132,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 .certw canvas{width:min(100%,calc((100dvh - 240px) * 1.414));border-radius:8px}
 .x{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:41}
 @media (prefers-reduced-motion:reduce){.cloud,.bird,.beam,.wheel img,.fog,.flag,.lbl.next{animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cb-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<div id="view"><div id="stage">
-  <div class="L sky"><img class="bg" src="assets/city/sky.webp" alt=""></div>
+<h1 class="sr">חַיִּים בַּלֵּב – עִיר הַלֵּב</h1>
+<div id="view" role="main"><div id="stage">
+  <div class="L sky"><img class="skyt" src="assets/city/sky-top.webp" alt=""><img class="bg" src="assets/city/sky.webp" alt=""></div>
   <div class="L clouds" id="clouds"></div>
   <div class="L far"><img class="bg" src="assets/city/far.webp" alt=""></div>
-  <div class="L main" id="main"><img class="ext l" src="assets/city/ext-left.webp" alt=""><img class="ext r" src="assets/city/ext-right.webp" alt=""><img class="bg" src="assets/city/heart.webp" alt="עִיר הַלֵּב – עִיר בְּצוּרַת לֵב">
+  <div class="L main" id="main"><img class="ext b" src="assets/city/ext-bottom.webp" alt=""><img class="ext b2" src="assets/city/ext-bottom2.webp" alt=""><img class="ext l" src="assets/city/ext-left.webp" alt=""><img class="ext r" src="assets/city/ext-right.webp" alt=""><img class="bg" src="assets/city/heart-lite.webp" alt="עִיר הַלֵּב – עִיר בְּצוּרַת לֵב">
     <div class="wheel"><img src="assets/city/wheel.webp" alt=""></div>
     <div class="beam"></div>
-    <button class="hq" id="hq" aria-label="חֶדֶר הַמְּפַקֵּד"><img src="assets/city/hq.webp" alt=""><span class="lbl">חֶדֶר הַמְּפַקֵּד</span></button>
     <div id="nz"><img src="img/firefly.png" alt=""></div>
   </div>
   <div class="L front"><img class="bg" src="assets/city/front.webp" alt=""></div>
@@ -143,7 +152,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <div class="top"><img class="shield" src="assets/album/logo-hands.webp" alt="זֶה בַּיָּדַיִם שֶׁלִּי"><div class="brand">חַיִּים בַּלֵּב<small>עִיר הַלֵּב</small></div><img class="shield" src="assets/album/logo-soldiers.webp" alt="חַיָּלֵי הָאוֹר"></div>
 <div class="cb-guide" id="guide"><img class="nz" src="img/firefly.png" alt=""><div class="cb-bubble" id="say" aria-live="polite"></div></div>
 <div class="white" id="white"></div>
-<button class="go pink" id="hqb"><img class="ic" src="assets/ic/seal.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button>
+<button class="go pink" id="hqb"><img class="ic" src="assets/ic/tower.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button>
+<button class="go" id="nextp" style="display:none">סִיַּמְתִּי – הַשַּׂחְקָן הַבָּא</button>
 <button class="go" id="all"><img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר</button>
 
 <div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב">
@@ -176,7 +186,7 @@ var view=document.getElementById('view'),stage=document.getElementById('stage'),
 var SW,SH,ox=0,oy=0,cx=0,cy=0,tx=0,ty=0,z=1,zmin=1;
 function fit(){var w=innerWidth,h=innerHeight;SW=Math.max(w*1.06,h*1.5);SH=SW/1.5;if(SH<h*1.04){SH=h*1.04;SW=SH*1.5}
   stage.style.width=SW+'px';stage.style.height=SH+'px';cx=(w-SW)/2;cy=(h-SH)/2;zmin=Math.min(1,w/(SW*.92),h/(SH*.94));z=Math.max(z,zmin);document.getElementById('all').style.display=zmin<.97?'':'none';clamp();apply()}
-function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?(innerHeight>innerWidth?Math.min((innerHeight-H)/2,Math.max(64,(innerHeight-H)*.32)):Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13))):Math.min(0,Math.max(innerHeight-H,oy))}
+function clamp(){var W=SW*z,H=SH*z;ox=W<=innerWidth?(innerWidth-W)/2:Math.min(0,Math.max(innerWidth-W,ox));oy=H<=innerHeight?(innerHeight>innerWidth?Math.min((innerHeight-H)/2,Math.max(64,(innerHeight-H)*.4)):Math.max((innerHeight-H)/2,innerHeight-H-Math.min(110,innerHeight*.13))):Math.min(0,Math.max(innerHeight-H,oy))}
 function apply(){var ov=z<.97;view.classList.toggle('ov',ov);var dx=ov?tx:ox-cx+tx,dy=ov?ty:oy-cy+ty;stage.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';stage.style.setProperty('--zi',z);
   sky.style.transform='translate('+(-dx*.75)+'px,'+(-dy*.75)+'px)';clouds.style.transform='translate('+(-dx*.6)+'px,'+(-dy*.6)+'px)';
   far.style.transform='translate('+(-dx*.4)+'px,'+(-dy*.4)+'px)';front.style.transform='translate('+(dx*.25)+'px,'+(dy*.25)+'px)'}
@@ -209,7 +219,7 @@ function renderCity(){
   SP.forEach(function(p,i){var d=!!done[i+1];
     if(!d){var f=document.createElement('div');f.className='fog';f.style.left=p[0]+'%';f.style.top=(p[1]+1)+'%';f.style.width=(p[2]*1.9)+'%';f.style.animationDelay=(-i*.7)+'s';f.innerHTML='<img src="assets/city/fog.webp" alt="">';main.appendChild(f)}
     else{var fl=document.createElement('div');fl.className='flag';fl.style.left=(p[0]+p[2]*.4)+'%';fl.style.top=(p[1]-p[2]*.15)+'%';fl.innerHTML='<img src="assets/city/flag.webp" alt="">';main.appendChild(fl)}
-    var l=document.createElement('div');l.className='lbl pl'+(d?' done':'')+(i===next?' next':'');l.style.left=p[0]+'%';l.style.top=(p[1]-p[2]*1.15)+'%';
+    var l=document.createElement('div');l.className='lbl pl'+(d?' done':'')+(i===next?' next':'');var side=p[1]<16&&Math.abs(p[0]-50)<12;l.style.left=(side?p[0]+p[2]*1.35:p[0])+'%';l.style.top=(side?p[1]+p[2]*.2:p[1]-p[2]*1.15)+'%';/* מקום בראש המפה – התווית מתחת, כדי שהכותרת לא תסתיר אותה */
     l.innerHTML='<b>'+(d?'✓':i+1)+'</b><span>'+NAMES[i]+'</span>';main.appendChild(l);
     var sp=document.createElement('button');sp.className='spot';sp.setAttribute('aria-label',(i+1)+'. '+NAMES[i]+(d?' – נִכְבַּשׁ':''));sp.style.left=p[0]+'%';sp.style.top=p[1]+'%';sp.style.width=(p[2]*2)+'%';sp.style.height=(p[2]*3)+'%';
     sp.onclick=function(){if(moved>7)return;enter(i)};main.appendChild(sp);
@@ -220,11 +230,17 @@ function renderCity(){
   if(next<0)say(nm+'כָּל 12 הַמְּקוֹמוֹת בְּעִיר הַלֵּב כְּבוּשִׁים! הָעִיר שֶׁלָּכֶם – וְהַלֵּב בַּיָּדַיִם שֶׁלָּכֶם. <img class="ic" src="assets/ic/heart-green.webp" alt=""><br><button class="go" id="gostart">לַתְּעוּדָה שֶׁלִּי</button>');
   else if(!n)say('בָּרוּכִים הַבָּאִים לְעִיר הַלֵּב – הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם! 12 מְקוֹמוֹת מְכֻסִּים בַּעֲרָפֶל וּמְחַכִּים לַכִּבּוּשׁ. גִּרְרוּ כְּדֵי לְטַיֵּל, וְלַחֲצוּ עַל מָקוֹם כְּדֵי לְהִכָּנֵס.<br><button class="go" id="gostart">מַתְחִילִים בְּ'+NAMES[0]+' ←</button>');
   else say(nm+'כְּבַשְׁתֶּם '+n+' מִתּוֹךְ 12 – הָעֲרָפֶל מִתְפַּזֵּר! הַמָּקוֹם הַבָּא: <b>'+NAMES[next]+'</b>.<br><button class="go" id="gostart">אֶל '+NAMES[next]+' ←</button>');
-  document.getElementById('gostart').onclick=function(){if(next<0)openHQ('certp');else enter(next)};
+  document.getElementById('gostart').onclick=function(){if(next<0)openHQ('certp');else enter(next,1)};
   return next;
 }
 /* כניסה למקום: המצלמה צוללת פנימה */
-function enter(i){var p=SP[i];X.chime();guide.classList.add('off');look(p[0],p[1],1);
+/* חדר המפקד נמצא בתוך מגדל התצפית: הקשה על המגדל – בוחרים משימה או חדר המפקד */
+function tower(){var v=document.createElement('div');v.className='cb-veil';v.style.zIndex=80;
+  v.innerHTML='<div class="scroll"><button class="x" aria-label="סְגִירָה">✕</button><h2>מִגְדַּל הַתַּצְפִּית</h2><div class="body"><p>בְּרֹאשׁ הַמִּגְדָּל מְחַכָּה מְשִׂימָה, וּבְתוֹכוֹ – חֶדֶר הַמְּפַקֵּד.</p></div>'+
+    '<div class="btns"><button class="go" data-m>לַמְּשִׂימָה ←</button><button class="go pink" data-h><img class="ic" src="assets/ic/seal.webp" alt=""> חֶדֶר הַמְּפַקֵּד</button></div></div>';
+  document.body.appendChild(v);X.paper();v.querySelector('.x').onclick=function(){v.remove()};v.addEventListener('click',function(e){if(e.target===v)v.remove()});
+  v.querySelector('[data-m]').onclick=function(){v.remove();enter(0,1)};v.querySelector('[data-h]').onclick=function(){v.remove();openHQ()}}
+function enter(i,go){if(i===0&&!go){tower();return}var p=SP[i];X.chime();guide.classList.add('off');look(p[0],p[1],1);
   stage.style.transformOrigin=(SW*p[0]/100)+'px '+(SH*p[1]/100)+'px';stage.classList.add('zoom');
   requestAnimationFrame(function(){stage.style.transform='translate('+ox+'px,'+oy+'px) scale(3.2)';document.getElementById('white').classList.add('on')});
   try{sessionStorage.setItem('cb-from',i)}catch(e){}setTimeout(function(){location.href=pg(i)},850)}
@@ -259,8 +275,7 @@ function tabTo(id){hqv.querySelectorAll('.pane').forEach(function(p){p.classList
   if(id==='certp')drawCertificate(document.getElementById('cv'))}
 hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.onclick=function(){X.tick();tabTo(b.dataset.p)}});
 document.getElementById('hqx').onclick=function(){X.paper();hqv.classList.remove('on');NEXT=renderCity()};
-document.getElementById('hq').onclick=function(){if(moved>7)return;openHQ()};
-document.getElementById('hqb').onclick=function(){openHQ()};
+document.getElementById('hqb').onclick=function(){glide(SP[0][0],SP[0][1],1);setTimeout(function(){openHQ()},700)};
 /* לחיצה על הכותרת – פותחים שוב את שער העיר */
 var br=document.querySelector('.top .brand');br.setAttribute('role','button');br.setAttribute('tabindex','0');br.setAttribute('aria-label','לִפְתֹּחַ שׁוּב אֶת שַׁעַר הָעִיר');
 br.onclick=function(){try{sessionStorage.removeItem('cb-gate')}catch(e){}location.href=location.pathname};
@@ -275,7 +290,8 @@ function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.
   [['p','→ הַקּוֹדֵם',-1],['n','הַבָּא ←',1]].forEach(function(c){var b=document.createElement('button');b.className='go nav '+c[0];b.textContent=c[1];
     b.onclick=function(){bpage=(bpage+c[2]+12)%12;X.paper();book()};bk.appendChild(b)})}
 document.getElementById('dl').onclick=function(){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודת-מפקד-עיר-הלב.png')};
-document.getElementById('pr').onclick=function(){var w=open('');if(!w){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודה.png');return}var im=w.document.createElement('img');im.src=document.getElementById('cv').toDataURL();im.style.width='100%';im.onload=function(){w.print()};w.document.body.appendChild(im)};
+document.getElementById('pr').onclick=function(){var w=open('');if(!w){City.saveImage(document.getElementById('cv').toDataURL('image/png'),'תעודה.png');return}var d=w.document;d.open();d.write('<!DOCTYPE html><html dir="rtl"><head><title>תעודה</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;height:100%}img{display:block;width:100vw;height:100vh;object-fit:contain}</style></head><body></body></html>');d.close();
+  var im=d.createElement('img');im.src=document.getElementById('cv').toDataURL();im.onload=function(){w.focus();w.print()};d.body.appendChild(im)};
 document.getElementById('nm').onclick=function(){var s=S.get(),v=document.createElement('div');v.className='cb-veil';
   v.innerHTML='<div class="scroll"><button class="x" aria-label="סְגִירָה">✕</button><h2>שֵׁם הַמְּפַקֵּד/ת</h2><div class="body"><input class="n1" maxlength="24" style="width:100%;font:inherit;font-size:1.3em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
    '<p>כִּתָּה:</p><input class="n2" maxlength="8" style="width:50%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div><div class="btns"><button class="go">שָׁמַרְתִּי</button></div></div>';
@@ -286,6 +302,9 @@ document.getElementById('newp').onclick=function(){var v=document.createElement(
   v.innerHTML='<div class="scroll"><h2>שַׂחְקָן/ית חָדָשׁ?</h2><div class="body"><p>מַתְחִילִים אֶת עִיר הַלֵּב מֵהַהַתְחָלָה: הַכִּבּוּשִׁים, הַמַּדְבֵּקוֹת, הַחֲתִימוֹת וְהַשֵּׁם יִמָּחֲקוּ מֵהַמַּכְשִׁיר הַזֶּה.</p></div><div class="btns"><button class="go pink" data-y>כֵּן, מַתְחִילִים מֵחָדָשׁ</button><button class="go" data-n>לֹא, חֲזָרָה</button></div></div>';
   document.body.appendChild(v);v.querySelector('[data-n]').onclick=function(){v.remove()};
   v.querySelector('[data-y]').onclick=function(){S.reset();try{sessionStorage.clear()}catch(e){}location.href=location.pathname}};
+/* מכשיר משותף בכיתה: כפתור "השחקן הבא" מופיע רק כשיש התקדמות שמורה */
+(function(){var b=document.getElementById('nextp'),st=S.get();if(st.name||Object.keys(st.done).length)b.style.display='';
+  b.onclick=function(){document.getElementById('newp').onclick()}})();
 /* ---------- התחלה ---------- */
 fit();var NEXT=renderCity();look(50,45,zmin);birds();
 var seen=false;try{seen=!!sessionStorage.getItem('cb-gate')}catch(e){}

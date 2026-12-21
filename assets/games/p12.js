@@ -5,10 +5,10 @@ var F=[[25,79,'פַּחַד','מִי עוֹזֵר לִי לְהִזָּהֵר מ
  [75.5,63,'רֹגַע','מִי עוֹזֵר לִי לַחְשֹׁב בִּבְהִירוּת לִפְנֵי שֶׁאֲנִי מַחְלִיט/ה?'],[80,68,'תִּקְוָה','מִי לוֹחֵשׁ לִי "יִהְיֶה טוֹב" – גַּם בְּיוֹם קָשֶׁה?'],[83,74,'שִׂמְחָה','מִי נוֹתֵן לִי כֹּחַ וְחֵשֶׁק לְשַׂחֵק וּלְשַׁתֵּף?']];
 var s0=document.createElement('script');s0.src='assets/core/cert.js';document.head.appendChild(s0);
 City.start({
-  n:12, place:'כִּכַּר הַמִּסְדָּר', title:'מִסְדַּר הַנִּצָּחוֹן', pano:'pano12', ratio:2600/1523, start:[55,50,1],
+  n:12, place:'כִּכַּר הַמִּסְדָּר', title:'מִסְדַּר הַנִּצָּחוֹן', pano:'pano12-lite', ratio:2600/1523, start:[55,50,1],
   hand:{img:'hand12-v2',w:'24vw',maxw:'220px',side:'right',off:'1.5vw',move:'raise',fx:'glow',tip:[0.55,0.6],origin:'50% 100%'},
   mine:'לִהְיוֹת הַמְּפַקֵּד/ת שֶׁל הַלֵּב שֶׁלִּי.',
-  intro:'חַיָּלֵי הָאוֹר, כָּל הַכָּבוֹד! עֲבַרְתֶּם בְּכָל הָעִיר וְהִכַּרְתֶּם אֶת כָּל הָרְגָשׁוֹת. עַכְשָׁיו כֻּלָּם מִתְאַסְּפִים לְטֶקֶס הַדַּרְגּוֹת. הָרְגָשׁוֹת עֲדַיִן גָּרִים בָּעִיר – וּמֵהַיּוֹם יֵשׁ לָהֶם מְפַקֵּד צָעִיר: אַתֶּם!',
+  intro:(Object.keys(City.store.get().done).filter(function(k){return k!=='12'}).length>=11?'חַיָּלֵי הָאוֹר, כָּל הַכָּבוֹד! עֲבַרְתֶּם בְּכָל הָעִיר וְהִכַּרְתֶּם אֶת כָּל הָרְגָשׁוֹת.':'חַיָּלֵי הָאוֹר, הִגַּעְתֶּם לְכִכַּר הַמִּסְדָּר – כָּאן מִתְאַסְּפִים כָּל הָרְגָשׁוֹת שֶׁל הָעִיר.')+' עַכְשָׁיו כֻּלָּם מִתְאַסְּפִים לְטֶקֶס הַדַּרְגּוֹת. הָרְגָשׁוֹת עֲדַיִן גָּרִים בָּעִיר – וּמֵהַיּוֹם יֵשׁ לָהֶם מְפַקֵּד צָעִיר: אַתֶּם!',
   why:['לָמָּה כִּכָּר?','בַּכִּכָּר נִפְגָּשִׁים כָּל תּוֹשָׁבֵי הָעִיר. בַּמִּסְדָּר כָּל הָרְגָשׁוֹת עוֹמְדִים בְּשׁוּרָה – וְאַתֶּם הַמְּפַקְּדִים.'],
   quote:['אֵיזֶהוּ גִּבּוֹר? הַכּוֹבֵשׁ אֶת יִצְרוֹ','מַסֶּכֶת אָבוֹת'],
   ours:'גִּבּוֹר אֲמִתִּי הוּא מִי שֶׁמְּפַקֵּד עַל הָרְגָשׁוֹת וְעַל הָרְצוֹנוֹת שֶׁלּוֹ. כָּל אֶחָד מֵאִתָּנוּ הוּא הַמְּפַקֵּד שֶׁל עַצְמוֹ.',
@@ -24,14 +24,14 @@ City.start({
     for(var i=0;i<order.length;i++){var f=order[i];
       await g.focus(f[0]<55?32:78,66,1.5);
       await new Promise(function(res){var wrongs=0;g.say('<b>'+(i+1)+'/9</b> '+f[3]);
-        var hs=F.filter(function(x){return !x.ok}).map(function(x){return g.hot(x[0],x[1],2.8,function(e,h){
+        var hs=F.filter(function(x){return !x.ok}).map(function(x){return g.hot(x[0],x[1],2.4,function(e,h){
           if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{wrongs++;miss++;g.sfx.soft();g.toast(wrongs>1?'רֶמֶז: זֶה '+f[2]:'זֶה '+x[2]+' – לֹא הַתַּפְקִיד שֶׁלּוֹ')}})})});
       /* המדליה עפה מהיד אל הרגש */
       var hand=document.querySelector('.cb-hand img'),hr=hand?hand.getBoundingClientRect():{left:innerWidth-80,top:innerHeight-120,width:60,height:60},to=g.camera.toScreen(f[0],f[1]);
       var md=g.el('img','flymedal');md.src=g.A('ic/medal.webp');md.alt='';md.style.left=(hr.left+hr.width*.5)+'px';md.style.top=(hr.top+hr.height*.3)+'px';document.body.appendChild(md);
       g.sfx.tick();await new Promise(function(ok){md.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate('+(to.x-hr.left-hr.width*.5)+'px,'+(to.y-hr.top-hr.height*.3-60)+'px) translate(-50%,-50%) scale(1.3)',offset:.6},{transform:'translate('+(to.x-hr.left-hr.width*.5)+'px,'+(to.y-hr.top-hr.height*.3)+'px) translate(-50%,-50%) scale(.8)'}],{duration:800,easing:'ease-in-out',fill:'forwards'}).onfinish=ok});
       md.remove();g.sfx.stamp();var pm=g.put('<img src="'+g.A('ic/medal.webp')+'" alt="מֵדַלְיָה" style="width:100%;display:block">',f[0]+1.2,f[1]+1,2.2);pm.classList.add('peel');
-      g.tag(f[2],f[0],f[1]+8,'pink');g.sparks(to.x,to.y,10);hud.querySelector('.ct').innerHTML=(i+1)+'/9 '+g.ic('medal');
+      g.tag(f[2],f[0]+(f[0]<55?3:-3),f[1]+8,'pink');g.sparks(to.x,to.y,10);hud.querySelector('.ct').innerHTML=(i+1)+'/9 '+g.ic('medal');
     }
     clearInterval(tk);var sec=Math.round((Date.now()-t0)/1000);hud.remove();
     await g.say(sec<=TIME?'<b>מְפַקֵּד/ת מְהִירָה!</b> חִלַּקְתֶּם 9 מֵדַלְיוֹת תּוֹךְ '+sec+' שְׁנִיּוֹת'+(miss?'':' – בְּלִי טָעוּת אַחַת')+'. אֵין רֶגֶשׁ "רַע": לְכָל אֶחָד תַּפְקִיד – וְהַמְּפַקֵּד/ת מַחְלִיט/ה מָה עוֹשִׂים אִתּוֹ.':'<b>כָּל הַכָּבוֹד!</b> לְכָל רֶגֶשׁ יֵשׁ תַּפְקִיד – וְהַמְּפַקֵּד/ת מַחְלִיט/ה מָה עוֹשִׂים אִתּוֹ.','הַמְשֵׁךְ');
@@ -43,11 +43,11 @@ City.start({
     await new Promise(function(r){var v=g.scroll('<h2>לִפְנֵי הַתְּעוּדָה</h2><div class="body">'+
       '<p>שֵׁם הַמְּפַקֵּד/ת:</p><input class="nm" maxlength="24" value="'+(st.name||'').replace(/[&"<>]/g,function(c){return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]})+'" style="width:100%;font:inherit;font-size:1.2em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
       '<p>כִּתָּה:</p><input class="cl" maxlength="8" value="'+(st.cls||'').replace(/[&"<>]/g,function(c){return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]})+'" style="width:40%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
-      '<p>הַמָּקוֹם בָּעִיר שֶׁהֲכִי אָהַבְתִּי:</p><select class="pl" style="width:100%;font:inherit">'+City.places.map(function(p){return '<option>'+p+'</option>'}).join('')+'</select>'+
-      '<p>הָרֶגֶשׁ שֶׁאֲנִי הֲכִי רוֹצֶה לְהַנְהִיג:</p><input class="fe" maxlength="20" style="width:100%;font:inherit;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)"></div>'+
+      '<p>הַתְּעוּדָה תִּכָּתֵב לְ:</p><div class="chips gsel"><button class="chip" data-g="m" aria-pressed="'+(st.g==='m')+'">מְפַקֵּד</button><button class="chip" data-g="f" aria-pressed="'+(st.g==='f')+'">מְפַקֶּדֶת</button></div></div>'+
       '<div class="btns"><button class="go" data-ok>לַטֶּקֶס!</button></div>',{noclose:true});
+      var gg=st.g||'';[].forEach.call(v.querySelectorAll('.gsel .chip'),function(c){c.onclick=function(){gg=c.dataset.g;[].forEach.call(v.querySelectorAll('.gsel .chip'),function(o){o.setAttribute('aria-pressed',o===c)})}});
       v.querySelector('[data-ok]').onclick=function(){var nm=v.querySelector('.nm').value.trim();if(!nm){g.toast('כִּתְבוּ אֶת שִׁמְכֶם');return}
-        g.store.set(function(s){s.name=nm;s.cls=v.querySelector('.cl').value.trim();s.fav=v.querySelector('.pl').value;s.lead=v.querySelector('.fe').value.trim()});v.close();r()}});
+        g.store.set(function(s){s.name=nm;s.cls=v.querySelector('.cl').value.trim();if(gg)s.g=gg;});v.close();r()}});
     /* מסמנים את המקום הזה כחתום כבר עכשיו? לא – חותמים בסוף. מציגים תעודה עם דרגה וחותמת */
     await new Promise(function(r){var v=g.scroll('<h2>טֶקֶס הַדַּרְגּוֹת</h2><div class="body"><canvas class="ct" style="width:100%;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25)"></canvas>'+
       '<div style="display:flex;gap:10px;justify-content:center;margin-top:.6em;flex-wrap:wrap"><button class="stk rk"><img src="'+g.A('ic/rank.webp')+'" style="width:56px;display:block;margin:auto">הַדַּרְגָּה</button>'+

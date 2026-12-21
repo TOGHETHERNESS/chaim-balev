@@ -3,6 +3,7 @@ const {chromium, devices} = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8080/';
 const OUT = process.env.OUT || __dirname + '/shots';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const DETECT = require('./overlap.js').toString();
 (async () => {
   const out = [];
   for (const dev of ['desktop', 'iphone', 'ipad']) {
@@ -19,7 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       if (view === 'all') { const a = await page.$('#all'); if (a && await a.isVisible()) { await a.click(); await sleep(1700); } }
       const r = await page.evaluate(() => {
         const desc = e => e ? (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : '')) : 'none';
-        return [...document.querySelectorAll('.spot'), document.querySelector('#hq')].map(el => {
+        return [...document.querySelectorAll('.spot'), document.querySelector('#hq')].filter(Boolean).map(el => {
           const b = el.getBoundingClientRect(); let hit = 0, tot = 0, block = {};
           for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) { const x = b.left + b.width * i / 6, y = b.top + b.height * j / 6; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue; tot++;
             const t = document.elementFromPoint(x, y); if (t && (t === el || el.contains(t))) hit++; else block[desc(t)] = (block[desc(t)] || 0) + 1; }
@@ -27,7 +28,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         });
       });
       await page.screenshot({path: `${OUT}/home-${dev}-2-${view}.png`});
-      out.push({dev, view, spots: r});
+      const ov = await page.evaluate(`(${DETECT})()`);
+      out.push({dev, view, spots: r, overlaps: ov.map(o => o.ratio + ' ' + o.a + ' || ' + o.b)});
     }
     /* לחיצה אמיתית על מקום בצד ימין (בית המשפט, 5) – האם עוברים לעמוד? */
     const sp = (await page.$$('.spot'))[4]; const bb = await sp.boundingBox();

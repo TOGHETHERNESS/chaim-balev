@@ -1,6 +1,7 @@
 /* בוט בדיקה: משחק כל כפולה עד החתימה, בודק שכל מטרת לחיצה באמת נלחצת, ואוסף שגיאות */
 const {chromium, devices} = require('playwright');
 const fs = require('fs');
+const DETECT = require('./overlap.js').toString();
 const BASE = process.env.BASE || 'http://localhost:8080/';
 const OUT = process.env.OUT || __dirname + '/shots';
 fs.mkdirSync(OUT, {recursive: true});
@@ -14,9 +15,15 @@ const P8 = [['חריף',[21.5,55]],['עוד לא נגע',[52,51]],['העוגה',
 async function run(file, devName) {
   const browser = await chromium.launch();
   const mobile = devName !== 'desktop';
-  const ctx = await browser.newContext(mobile ? {...devices['iPhone 13']} : {viewport: {width: 1366, height: 820}});
+  const DEV = {iphone: devices['iPhone 13'], ipad: devices['iPad (gen 7)'], ipadland: devices['iPad (gen 7) landscape'], se: devices['iPhone SE'], phoneland: devices['iPhone 13 landscape']};
+  const ctx = await browser.newContext(mobile ? {...DEV[devName]} : {viewport: {width: 1366, height: 820}});
   const page = await ctx.newPage();
-  const R = {file, dev: devName, errors: [], taps: [], net: [], done: false, steps: 0, log: []};
+  const R = {file, dev: devName, errors: [], taps: [], net: [], ov: [], done: false, steps: 0, log: []};
+  const OVK = new Set();
+  const checkOv = async (lbl) => { if (process.env.NOOV) return; let o = []; try { o = await page.evaluate(`(${DETECT})()`); } catch (e) { return; }
+    for (const x of o) { const k = x.a + ' | ' + x.b; if (OVK.has(k)) continue; OVK.add(k); x.at = lbl; R.ov.push(x);
+      try { await page.evaluate(b => { const d = document.createElement('div'); d.id = 'qa-ov'; d.style.cssText = `position:fixed;left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px;outline:3px solid red;z-index:99999;pointer-events:none`; document.body.appendChild(d); }, x.box);
+        x.shot = `${tag}-ov${R.ov.length}.png`; await page.screenshot({path: `${OUT}/${x.shot}`}); await page.evaluate(() => document.getElementById('qa-ov').remove()); } catch (e) {} } };
   page.on('console', m => { if (m.type() === 'error') R.errors.push('console: ' + m.text()); });
   page.on('pageerror', e => R.errors.push('pageerror: ' + e.message));
   page.on('response', r => { if (r.status() >= 400) R.net.push(r.status() + ' ' + r.url().replace(BASE, '')); });
@@ -96,6 +103,7 @@ async function run(file, devName) {
       const img = await page.$('.cb-hand img'); const b = await boxOf(img); const x = b.x + b.width * .45, y = b.y + b.height * .45;
       await drag([[x, y], [x, y + 40], [x, y + 80], [x, y + 120], [x, y + 140]]); return 'lever';
     }
+    if (h2 === 'בפנה שקטה') { const bb = await vis('.cb-veil button.b'); if (bb) { const k = await boxOf(bb); for (let i = 0; i < 3; i++) { await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2); await page.mouse.down(); await sleep(3300); await page.mouse.up(); await sleep(400); } await tap(await vis('.cb-veil button[data-ok]'), 'p04-breath'); return 'p04-breath'; } }
     if (h2 === 'במילים') { await tap(await vis('.cb-veil .a .stk'), 'p04-w1'); await sleep(200); await tap(await vis('.cb-veil .a .stk'), 'p04-w2'); }
     if (h2 === 'במספרים') { for (let i = 0; i < 10; i++) { const b = (await page.$$('.cb-veil .nums .stk'))[i]; await tap(b, 'p04-num'); await sleep(950); } }
     if (h2 === 'בציור') { const b = await boxOf(await page.$('.cb-veil canvas')); const pts = []; for (let i = 0; i < 30; i++) pts.push([b.x + 20 + (i % 2) * (b.width - 40), b.y + 20 + i * 5]); await drag(pts, 10); }
@@ -174,7 +182,7 @@ async function run(file, devName) {
     try { a = await step(); } catch (e) { R.log.push('ERR ' + e.message.split('\n')[0]); await sleep(500); }
     R.steps++;
     if (a === 'DONE') { R.done = true; break; }
-    if (a) { idle = 0; R.log.push(a); } else { idle++; await sleep(400); }
+    if (a) { idle = 0; R.log.push(a); await sleep(250); await checkOv(a); } else { idle++; await sleep(400); }
     if (Date.now() - lastShot > 20000) { lastShot = Date.now(); await snap(); }
     if (idle > 60) { R.log.push('STUCK'); break; }
   }
@@ -190,7 +198,7 @@ async function run(file, devName) {
   const jobs = []; for (const f of files) for (const d of devs) jobs.push([f, d]);
   const res = []; const N = +process.env.PAR || 4;
   async function worker() { while (jobs.length) { const [f, d] = jobs.shift(); const r = await run(f, d); res.push(r);
-    console.log(`${r.done ? 'OK  ' : 'FAIL'} ${f} ${d} ${r.sec}s errors=${r.errors.length} net=${r.net.length} tapIssues=${r.taps.length}${r.done ? '' : ' last=' + r.log.slice(-4).join('|')}`); } }
+    console.log(`${r.done ? 'OK  ' : 'FAIL'} ${f} ${d} ${r.sec}s errors=${r.errors.length} net=${r.net.length} tapIssues=${r.taps.length} overlaps=${r.ov.length}${r.done ? '' : ' last=' + r.log.slice(-4).join('|')}`); } }
   await Promise.all(Array.from({length: N}, worker));
   fs.writeFileSync(OUT + '/report.json', JSON.stringify(res, null, 1));
 })();

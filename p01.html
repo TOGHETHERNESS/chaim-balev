@@ -24,7 +24,7 @@
 var PL=[[1,'מִגְדַּל הַתַּצְפִּית',26,17],[2,'שַׁעַר הָעִיר',50.5,15],[3,'תַּחֲנַת הָאוֹטוֹבּוּס',39.5,22],[4,'הַגַּלְגַּל הָעֲנָק',66,13],[5,'בֵּית הַמִּשְׁפָּט',83,24],
  [6,'גַּן הַסַּבְלָנוּת',68,32],[7,'שׁוּק הָעִיר',77.5,52],[8,'הַמִּסְעָדָה',61,57],[9,'תַּחֲנַת הַשִּׁדּוּר',18.5,37],[10,'הַמִּגְדַּלּוֹר',28.5,60],[11,'גֶּשֶׁר הַסְּלִיחָה',42,63],[12,'כִּכַּר הַמִּסְדָּר',52.5,37]];
 City.start({
-  n:1, place:'מִגְדַּל הַתַּצְפִּית', title:'בְּרוּכִים הַבָּאִים לְעִיר הַלֵּב!', pano:'pano01', ratio:2600/1438, start:[50,40,1],
+  n:1, place:'מִגְדַּל הַתַּצְפִּית', title:'בְּרוּכִים הַבָּאִים לְעִיר הַלֵּב!', pano:'pano01-lite', ratio:2600/1438, start:[50,40,1],
   hand:{img:'hand01-v2',w:'62vw',maxw:'560px',side:'left',off:'max(calc(50% - min(62vw,560px)/2),calc(clamp(110px,25vw,150px) + 10px))',move:'peek',fx:'peek',tip:[0.5,0.25]},
   mine:'לְהִסְתַּכֵּל עַל הַלֵּב שֶׁלִּי וּלְהָבִין מָה קוֹרֶה בּוֹ.',
   intro:'עֲלוּ לְמִגְדַּל הַתַּצְפִּית וְהַבִּיטוּ לְמַטָּה: חוֹמָה, שַׁעַר, שׁוּק, מִסְעָדָה, גֶּשֶׁר וְכִכָּר. זוֹ לֹא סְתָם עִיר – זֶה הַלֵּב שֶׁלָּכֶם! גָּרִים בָּהּ הָרְגָשׁוֹת. מִי יִשְׁלֹט בָּהּ? אַתֶּם!',
@@ -74,6 +74,10 @@ City.start({
         else if(drag){pos={x:Math.max(0,Math.min(innerWidth,drag.px+(e.clientX-drag.x))),y:Math.max(0,Math.min(innerHeight,drag.py+(e.clientY-drag.y)))};edge(pos.x,pos.y)}
         draw()});
       layer.addEventListener('pointerup',function(){drag=null});
+      /* מקלדת / שלט: חצים מזיזים את המשקפת */
+      function keys(e){if(cur>=order.length){removeEventListener('keydown',keys);return}var K={ArrowLeft:[-28,0],ArrowRight:[28,0],ArrowUp:[0,-28],ArrowDown:[0,28]}[e.key];if(!K)return;e.preventDefault();
+        pos={x:Math.max(0,Math.min(innerWidth,pos.x+K[0])),y:Math.max(0,Math.min(innerHeight,pos.y+K[1]))};edge(pos.x,pos.y);draw()}
+      addEventListener('keydown',keys);
       /* כשהמשקפת מגיעה לקצה המסך – העיר זזה (מבט מסביב) */
       var lastEdge=0;function edge(x,y){var now=Date.now();if(now-lastEdge<500)return;var s=g.camera.size(),c=g.camera.toWorld(innerWidth/2,innerHeight/2),m=60,dx=0,dy=0;
         if(x<m)dx=-12;if(x>innerWidth-m)dx=12;if(y<m+60)dy=-10;if(y>innerHeight-m)dy=10;if(dx||dy){lastEdge=now;g.focus(c.x+dx,c.y+dy,1)}}

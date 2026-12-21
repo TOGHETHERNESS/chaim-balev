@@ -11,7 +11,7 @@ var ALL=[['proud','שִׂמְחָה וְגַאֲוָה'],['offended','עֶלְב
 var ASK=['עוֹצְרִים וְאוֹמְרִים: טָעִיתִי','מְבִינִים מָה הַשֵּׁנִי הִרְגִּישׁ','אוֹמְרִים סְלִיחָה בְּלֵב שָׁלֵם','מְתַקְּנִים מָה שֶׁאֶפְשָׁר','מִשְׁתַּדְּלִים לֹא לַחֲזֹר עַל זֶה'];
 var FORG=['מַקְשִׁיבִים','מְקַבְּלִים אֶת הַסְּלִיחָה','פּוֹתְחִים דַּף חָדָשׁ'];
 City.start({
-  n:11, place:'גֶּשֶׁר הַסְּלִיחָה', title:'בּוֹנִים גֶּשֶׁר', pano:'pano11', ratio:2600/1592, start:[60,45,1],
+  n:11, place:'גֶּשֶׁר הַסְּלִיחָה', title:'בּוֹנִים גֶּשֶׁר', pano:'pano11-lite', ratio:2600/1592, start:[60,45,1],
   hand:{img:'hand11-v2',w:'30vw',maxw:'270px',side:'right',off:'1.5vw',move:'strike',fx:'ring',tip:[0.25,0.1],origin:'65% 100%'},
   mine:'לִבְנוֹת גֶּשֶׁר שֶׁל סְלִיחָה.',
   intro:'כְּשֶׁפּוֹגְעִים בָּנוּ, הַלֵּב כּוֹאֵב – לָזֶה קוֹרְאִים עֶלְבּוֹן. וּכְשֶׁאֲנַחְנוּ פּוֹגְעִים בְּמִישֶׁהוּ, צָרִיךְ לִבְנוֹת גֶּשֶׁר כְּדֵי לַחֲזֹר אֵלָיו. אַתֶּם בּוֹנֵי הַגֶּשֶׁר – וְהַפַּטִּישׁ בַּיָּדַיִם שֶׁלָּכֶם!',
@@ -91,11 +91,11 @@ function feelings(g){return new Promise(function(done){var k=0;
   show();
 })}
 /* קרש: נופל למקומו ודופקים עליו פעמיים בפטיש */
-function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
+function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1.5);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
   var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם '+g.ic('hammer'));p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
     if(hits===2){p.classList.add('nailed');p.onclick=null;setTimeout(r,250)}}})}
-var css=document.createElement('style');css.textContent='.plank{width:9.5%;aspect-ratio:420/150;background:url('+City.base+'assets/city/plank.webp) center/100% 100% no-repeat;border:0;color:#4a2a10;font-family:Tamlil;'+
- 'font-size:calc(13px / var(--z,1));line-height:1.1;padding:.2em .9em;display:grid;place-items:center;text-align:center;text-shadow:0 1px 0 rgba(255,230,180,.6);animation:plankIn .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 0 .5em rgba(255,220,90,.9))}'+
+var css=document.createElement('style');css.textContent='.plank{width:7.9%;aspect-ratio:420/165;background:url('+City.base+'assets/city/plank.webp) center/100% 100% no-repeat;border:0;color:#4a2a10;font-family:Tamlil;'+
+ 'font-size:calc(12px / var(--z,1));line-height:1.05;padding:.2em .6em;display:grid;place-items:center;text-align:center;text-shadow:0 1px 0 rgba(255,230,180,.6);animation:plankIn .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 0 .5em rgba(255,220,90,.9))}'+
  '.plank.nailed{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}@keyframes plankIn{from{transform:translate(-50%,-160%) rotate(-8deg);opacity:0}}';
 document.head.appendChild(css);
 })();
