@@ -25,6 +25,7 @@ var PRIVATE=['patience','kudos','share','broadcast','light','flex','heart3','jud
 function norm(s){if(!s||typeof s!=='object'||Array.isArray(s))s={};['done','stk','nitz','eng'].forEach(function(k){if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]={}});
   ['name','cls','calm','avatar'].forEach(function(k){if(s[k]!=null&&typeof s[k]!=='string')delete s[k]});delete s.fav;delete s.lead;if(s.g!=='m'&&s.g!=='f')delete s.g;
   if(typeof s.seen!=='number')delete s.seen;
+  if(s.ck&&!(typeof s.ck==='object'&&typeof s.ck.n==='number'&&typeof s.ck.t==='number'&&typeof s.ck.st==='string'&&s.ck.st.length<20&&(s.ck.v==null||typeof s.ck.v==='number'||(Array.isArray(s.ck.v)&&s.ck.v.length<20&&s.ck.v.every(function(x){return typeof x==='number'})))))delete s.ck;
   Object.keys(s.done).forEach(function(k){var d=s.done[k];if(!d||typeof d!=='object')s.done[k]={t:0};else if(typeof d.sig!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(d.sig))delete d.sig});
   PRIVATE.forEach(function(k){if(s[k]!=null&&s[k]!==1)s[k]=1});return s}
 var Store={
@@ -248,6 +249,9 @@ function start(cfg){
   var lastSay='';
   /* ---------- api למשחק ---------- */
   var api={
+    resume:null,
+    /* נקודת שמירה באמצע כפולה (מספר שלב או רשימת מספרים) – לחזרה אחרי רענון */
+    mark:function(v){Store.set(function(s){s.ck={n:n,st:'mid',v:v,t:Date.now()}})},
     n:n,world:world,camera:camera,A:A,el:el,wait:wait,shuffle:shuffle,sfx:Sfx,sparks:sparks,toast:toast,speak:speak,store:Store,scroll:openScroll,
     focus:function(x,y,z,i){return camera.focus(x,y,z,i)},
     /* ניצוצי מדברת. אם ניתן כפתור – מחכה ללחיצה */
@@ -286,7 +290,7 @@ function start(cfg){
   };
 
   function finish(extra){
-    api.hush();
+    api.hush();playing=false;Store.set(function(s){s.ck={n:n,st:'sign',t:Date.now()}});
     return new Promise(function(res){
       var v=openScroll('<h2>יוֹמַן הַמְּפַקֵּד/ת</h2><div class="body"><p style="font-size:1.12em">'+cfg.declaration+'</p>'+(extra||'')+'</div>'+
         '<div class="sign"><canvas></canvas><span>חִתְמוּ כָּאן בָּאֶצְבַּע · חֲתִימַת הַמְּפַקֵּד/ת</span></div>'+
@@ -309,7 +313,7 @@ function start(cfg){
       v.querySelector('[data-ok]').onclick=function(){
         if(inked<40){api.toast('חִתְמוּ בָּאֶצְבַּע');return}
         var sm=document.createElement('canvas'),sw=Math.min(240,cv.width);sm.width=sw;sm.height=Math.max(1,Math.round(cv.height*sw/cv.width));sm.getContext('2d').drawImage(cv,0,0,sm.width,sm.height);var sig=sm.toDataURL('image/png');
-        Store.set(function(s){s.done=s.done||{};s.done[n]={sig:sig,t:Date.now()}});
+        Store.set(function(s){s.done=s.done||{};s.done[n]={sig:sig,t:Date.now()};if(s.ck&&s.ck.n===n)delete s.ck});
         Sfx.stamp();var stp=el('div','stamp','נִכְבַּשׁ!<br>'+ic('seal'));v.querySelector('.scroll').appendChild(stp);
 
         var b=v.querySelector('.btns');b.innerHTML='';
@@ -328,6 +332,15 @@ function start(cfg){
     '<p class="intro-p">'+cfg.intro+'</p>'+
     '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button><br><a class="tocity" href="'+BASE+'index.html">'+ic('tower')+' לְכָל עִיר הַלֵּב</a></div>');
   document.body.appendChild(intro);
+  /* חזרה אחרי רענון: אם המשחק כבר הושלם (ב-6 השעות האחרונות) ולא נחתם – ממשיכים ישר לחתימה */
+  (function(){var ck=Store.get().ck;if(!ck||ck.n!==n||Date.now()-ck.t>6*36e5)return;
+    if(ck.st==='mid'){var m=el('button','go pink resume',ic('star')+' מַמְשִׁיכִים מֵאֵיפֹה שֶׁעָצַרְנוּ ←');var g0=intro.querySelector('button.go');g0.parentNode.insertBefore(m,g0);
+      g0.classList.remove('pink');g0.textContent='מַתְחִילִים מֵהַהַתְחָלָה';m.onclick=function(){api.resume=ck.v;g0.onclick()};return}
+    if(ck.st!=='sign')return;
+    var r=el('button','go pink resume',ic('seal')+' מַמְשִׁיכִים לַחֲתִימָה ←');var go=intro.querySelector('button.go');go.parentNode.insertBefore(r,go);
+    go.classList.remove('pink');go.textContent='מַתְחִילִים מֵהַהַתְחָלָה';
+    r.onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
+      setTimeout(function(){intro.remove();var c0=cfg.start||[50,50,1];camera.focus(c0[0],c0[1],c0[2]||1);api.say('סִיַּמְתֶּם אֶת הַמְּשִׂימָה כָּאן! נִשְׁאַר רַק לַחְתֹּם בְּיוֹמַן הַמְּפַקֵּד/ת.','לַחֲתִימָה').then(function(){finish()})},400)}})();
   /* סרטון פתיחה לכפולה: videos/pNN.mp4 – רק לכפולות שברשימה VIDEOS (בראש הקובץ) */
   (function(){var src=BASE+'videos/p'+String(n).padStart(2,'0')+'.mp4';
     function show(){var v=el('div','cb-veil cb-video','<div class="scroll"><div class="vt">'+ic('binoculars')+' צְפוּ לִפְנֵי שֶׁיּוֹצְאִים</div>'+
@@ -339,11 +352,13 @@ function start(cfg){
       [].forEach.call(v.querySelectorAll('[data-x]'),function(b){b.onclick=function(){try{vd.pause()}catch(x){}v.style.transition='opacity .3s';v.style.opacity=0;setTimeout(v.remove.bind(v),300)}});
       var w=el('button','vagain',ic('binoculars')+' לַסִּרְטוֹן');w.onclick=show;var c=intro.querySelector('.tocity');if(c&&!intro.querySelector('.vagain'))c.parentNode.insertBefore(w,c)}
     if(VIDEOS.indexOf(n)>=0)setTimeout(show,250)})();
-  intro.querySelector('button').onclick=function(){ctx();Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
+  intro.querySelector('button.go:not(.resume)').onclick=function(){ctx();if(api.resume==null)Store.set(function(s){if(s.ck&&s.ck.n===n)delete s.ck});Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
     setTimeout(function(){intro.remove();
       if(innerWidth/innerHeight<cfg.ratio*.8){var h=el('div','cb-drag',ic('point')+'<br>גִּרְרוּ כְּדֵי לְהִסְתַּכֵּל מִסָּבִיב');document.body.appendChild(h);setTimeout(h.remove.bind(h),7400)}
       setTimeout(function(){title.classList.add('mini');setTimeout(camera.refocus,350)},5000);
-      cfg.game(api)},400)};
+      playing=true;cfg.game(api)},400)};
+  var playing=false;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href]'))playing=false},true);
+  addEventListener('beforeunload',function(e){if(playing){e.preventDefault();e.returnValue=''}});
   return api;
 }
 

@@ -20,7 +20,7 @@ City.start({
     await g.say('כָּל רֶגֶשׁ הוּא חַיָּל עִם <b>תַּפְקִיד</b> חָשׁוּב! אֲנִי אֲתָאֵר תַּפְקִיד – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ שֶׁעוֹשֶׂה אוֹתוֹ, וְהוּא יְקַבֵּל מֵדַלְיָה. יֵשׁ לָכֶם 90 שְׁנִיּוֹת!','מַתְחִילִים '+g.ic('medal'));
     var order=g.shuffle(F),TIME=90,t0=Date.now(),miss=0;
     var hud=g.el('div','stormhud solo','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/9 '+g.ic('medal')+'</span>');document.body.appendChild(hud);
-    var tk=setInterval(function(){var q=Math.max(0,TIME-(Date.now()-t0)/1000);hud.querySelector('b').textContent=Math.ceil(q);hud.querySelector('.r').style.strokeDashoffset=113*(1-q/TIME);hud.classList.toggle('low',q<15);if(q<=0)hud.classList.add('out')},250);
+    var tk=setInterval(function(){var q=Math.max(0,TIME-(Date.now()-t0)/1000);hud.querySelector('b').textContent=Math.ceil(q);hud.querySelector('.r').style.strokeDashoffset=113*(1-q/TIME);hud.classList.toggle('low',q<15);if(q<=0&&!hud.classList.contains('out')){hud.classList.add('out');g.toast('הַזְּמַן נִגְמַר – אֲבָל מַמְשִׁיכִים עַד הַסּוֹף!')}},250);
     for(var i=0;i<order.length;i++){var f=order[i];
       await g.focus(f[0]<55?32:78,66,1.5);
       await new Promise(function(res){var wrongs=0;g.say('<b>'+(i+1)+'/9</b> '+f[3]);

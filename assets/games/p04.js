@@ -40,8 +40,9 @@ City.start({
   nitz:[25,85,2.4],
   game: async function(g){
     await g.say('מַשֶּׁהוּ הִרְגִּיז אֶתְכֶם? מוֹשְׁכִים בַּמָּנוֹף – וְהַגַּלְגַּל בּוֹחֵר תָּא. בְּכָל תָּא מִתְנַסִּים בְּדֶרֶךְ אַחֶרֶת לְהֵרָגַע – וְחַיָּל אוֹר רָגוּעַ מִתְיַשֵּׁב בּוֹ. נְמַלֵּא אֶת הַגַּלְגַּל!');
-    var done=[],ring=g.el('div','hot ring');ring.style.width=ring.style.height='12em';ring.style.pointerEvents='none';ring.style.display='none';g.world.appendChild(ring);
-    while(true){
+    var done=(Array.isArray(g.resume)?g.resume:[]).map(function(i){return C[i]}).filter(Boolean);done.forEach(function(c){seat(g,c)});
+    var ring=g.el('div','hot ring');ring.style.width=ring.style.height='12em';ring.style.pointerEvents='none';ring.style.display='none';g.world.appendChild(ring);
+    while(true){if(done.length>=C.length)break;
       g.say(done.length?done.length+' מִתּוֹךְ 8 תָּאִים כְּבָר מְלֵאִים בְּחַיָּלֵי אוֹר. '+(done.length<3?'מִשְׁכוּ שׁוּב בַּיָּדִית הַכְּחֻלָּה!':'נְמַלֵּא אֶת כָּל הַגַּלְגַּל? מִשְׁכוּ בַּיָּדִית – אוֹ סַיְּמוּ.'):'הַמָּנוֹף בַּיָּדַיִם שֶׁלָּכֶם: תִּפְסוּ אֶת הַיָּדִית הַכְּחֻלָּה וּמִשְׁכוּ אוֹתָהּ לְמַטָּה!');
       var endP=null,tray=null;if(done.length>=3){endP=g.choose([{html:'סִיַּמְתִּי לְהִתְנַסּוֹת',v:'end'}]).then(function(){return 'end'})}
       var r=await (endP?Promise.race([pullLever(g).then(function(){return 'spin'}),endP]):pullLever(g).then(function(){return 'spin'}));
@@ -57,6 +58,7 @@ City.start({
       await g.say('הַגַּלְגַּל עָצַר: <b style="color:#e2357b">'+target[0]+'</b> – '+target[1]+'!','נְנַסֶּה');
       g.hush();await ACT[target[4]](g);
       if(done.indexOf(target)<0){done.push(target);seat(g,target,true)}
+      g.mark(done.map(function(c){return C.indexOf(c)}));
       ring.style.display='none';await g.focus(45,45,1);
       if(done.length===C.length){g.sfx.chime();g.sparks&&g.sparks(45,45);await g.say('<b>הַגַּלְגַּל מָלֵא!</b> בְּכָל 8 הַתָּאִים יוֹשְׁבִים חַיָּלֵי אוֹר רְגוּעִים – וְאַתֶּם נִסִּיתֶם אֶת כָּל הַדְּרָכִים!','יֵשׁ!');break}
       g.toast('יוֹרְדִים רְגוּעִים יוֹתֵר – עוֹד '+(C.length-done.length)+' תָּאִים רֵיקִים');
