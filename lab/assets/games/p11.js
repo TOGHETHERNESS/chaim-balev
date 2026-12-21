@@ -32,9 +32,12 @@ City.start({
     for(var i=0;i<ST.length;i++){var s=ST[i];
       await g.focus(s[0]-3,s[1]+4,1.7);
       await g.say('<b>'+(i+1)+'/6</b> '+s[2],'▶ צְפוּ');g.hush();
-      var bs=[];for(var k=0;k<s[4].length;k++){var b=s[4][k];await g.wait(k?1600:350);bs.push(g.bubble(b[0],b[1],b[2]));g.sfx.tick()}
+      var bs=[];for(var k=0;k<s[4].length;k++){var b=s[4][k];await g.wait(k?1600:350);var wb=g.bubble(b[0],b[1],b[2]);unclip(g,wb);bs.push(wb);g.sfx.tick()}
       await g.wait(600);
-      await g.choose([{html:i<ST.length-1?'הַמְשֵׁךְ ▶':'סוֹף הַסִּפּוּר'}]);
+      var nx=g.choose([{html:i<ST.length-1?'הַמְשֵׁךְ ▶':'סוֹף הַסִּפּוּר'}]);
+      /* המגש מזיז את המצלמה – מוודאים שוב שהבועות לא נבלעות מתחת לכפתורי המסך */
+      var uc=setInterval(function(){bs.forEach(function(b){unclip(g,b)})},250);
+      await nx;clearInterval(uc);
       bs.forEach(function(b){b.remove()});
     }
     g.mark(1)}
@@ -78,6 +81,15 @@ City.start({
     g.finish();
   }
 });
+/* בועה/תווית בעולם שנבלעת מתחת לכפתורי המסך (כותרת, "לָמָּה?", צליל, אנגלית) – זזה הצידה בדיוק כמה שצריך */
+function unclip(g,el){var CH='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.stormhud',W=innerWidth,H=innerHeight;
+  var cs=[].slice.call(document.querySelectorAll(CH)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&st.visibility!=='hidden'&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+  for(var k=0;k<6;k++){var r=el.getBoundingClientRect(),hit=null;
+    for(var i=0;i<cs.length;i++){var c=cs[i];if(r.left<c.right&&c.left<r.right&&r.top<c.bottom&&c.top<r.bottom){hit=c;break}}
+    if(!hit)return;
+    var mv=[[hit.right-r.left+8,0],[-(r.right-hit.left+8),0],[0,hit.bottom-r.top+8],[0,-(r.bottom-hit.top+8)]].filter(function(m){return r.left+m[0]>=4&&r.right+m[0]<=W-4&&r.top+m[1]>=4&&r.bottom+m[1]<=H-4});
+    if(!mv.length)return;mv.sort(function(a,b){return Math.abs(a[0]+a[1])-Math.abs(b[0]+b[1])});
+    var sz=g.camera.size();el.style.left=(parseFloat(el.style.left)+mv[0][0]/(sz.bw*sz.z)*100)+'%';el.style.top=(parseFloat(el.style.top)+mv[0][1]/(sz.bh*sz.z)*100)+'%'}}
 /* אתגר 1: מסדרים את 6 התמונות לפי סדר הסיפור, עם שעון */
 function order(g){return new Promise(function(done){var TIME=60,t0=Date.now(),next=0,wrong=0;
   var v=g.scroll('<h2>מָה קָרָה קֹדֶם?</h2><div class="body"><p class="oq">הַקִּישׁוּ עַל הַתְּמוּנָה שֶׁל <b>הַהַתְחָלָה</b>:</p><div class="tmr"><i></i></div><div class="ord"></div></div>',{noclose:true});
@@ -101,11 +113,23 @@ function feelings(g){return new Promise(function(done){var k=0;
   show();
 })}
 /* קרש: נופל למקומו ודופקים עליו פעמיים בפטיש */
-function plank(g,text,x){if(innerWidth<innerHeight*1.2)g.focus(x,57,1.5);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
+async function plank(g,text,x){if(innerWidth<innerHeight*1.2)await g.focus(x,57,1.5);else if(innerHeight<520)await g.focus(x,57,2);return new Promise(function(r){var p=g.el('button','w plank',text);p.style.left=x+'%';p.style.top='57.5%';g.world.appendChild(p);g.sfx.paper();
   var hits=0;g.toast('דִּפְקוּ פַּעֲמַיִם '+g.ic('hammer'));p.onclick=function(){hits++;g.sfx.thud();p.animate([{transform:'translate(-50%,-50%) translateY(.3em)'},{transform:'translate(-50%,-50%)'}],{duration:160});
     if(hits===2){p.classList.add('nailed');p.onclick=null;setTimeout(r,250)}}})}
 var css=document.createElement('style');css.textContent='.plank{width:7.9%;aspect-ratio:420/165;background:url('+City.base+'assets/city/plank.webp) center/100% 100% no-repeat;border:0;color:#4a2a10;font-family:Tamlil;'+
  'font-size:calc(12px / var(--z,1));line-height:1.05;padding:.2em .6em;display:grid;place-items:center;text-align:center;text-shadow:0 1px 0 rgba(255,230,180,.6);animation:plankIn .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 0 .5em rgba(255,220,90,.9))}'+
  '.plank.nailed{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}@keyframes plankIn{from{transform:translate(-50%,-160%) rotate(-8deg);opacity:0}}';
+css.textContent+='.world .wb{white-space:normal;width:max-content;max-width:calc(min(58vw,440px) / var(--z,1));text-align:center}';
+css.textContent+='@media (orientation:landscape) and (max-height:520px){.cb-veil .scroll:has(.ord),.cb-veil .scroll:has(.fl){border-top-width:44px;border-bottom-width:44px}.cb-veil .ord{grid-template-columns:repeat(6,1fr);max-width:100%;gap:5px}'+
+ '.cb-veil .body:has(>.fl){display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:4px 14px;align-items:start}'+
+ '.cb-veil .body>.fl{grid-row:1/3;width:min(150px,36vh);margin:0}.cb-veil .body>.fq{grid-column:2;margin:0 0 .3em}.cb-veil .body>.fo{grid-column:2}}';
 document.head.appendChild(css);
+/* תוויות בעולם שנבלעות מתחת לכפתורי המסך: אותו כלל כמו במנוע (cb-tuck), אבל בדיקה תכופה – כדי שלא ייראו לרגע מתחת לכפתור בזמן תנועת המצלמה */
+(function(){var CH='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon,.cb-tray,.goldtray,.stormhud',WT='.world .tag,.world .nz-hide,.world .plank.nailed';
+  function hit(a,b){return a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2}
+  function run(){var cs=[].slice.call(document.querySelectorAll(CH)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&st.visibility!=='hidden'&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+    [].forEach.call(document.querySelectorAll(WT),function(t){var r=t.getBoundingClientRect(),u=false;for(var i=0;i<cs.length;i++)if(hit(r,cs[i])){u=true;break}t.classList.toggle('cb-tuck',u)})}
+  setInterval(run,100);new MutationObserver(run).observe(document.body,{childList:true})})();
+/* מגש תשובות פתוח: הסרט וכפתור האנגלית מפנים מקום מיד (בלי מעבר), ותוויות שנבלעות נעלמות מיד */
+(function(){var st=document.createElement('style');st.textContent='body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{transition:none!important}.world .cb-tuck{transition:none!important}';document.head.appendChild(st)})();
 })();

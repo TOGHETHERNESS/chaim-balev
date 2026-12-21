@@ -18,18 +18,26 @@ City.start({
   game: async function(g){
     /* סערת המחשבות: מתאימים לכל ענן-פחד את ענן-האור (מהמדבקות) שעונה לו – נגד השעון */
     var narrow=innerWidth<innerHeight*1.2,TIME=75;
+    /* טלפון צר: הכותרת הארוכה עולה על הסמל ועל העננים – מקטינים אותה מיד */
+    if(innerWidth<420){var tt=document.querySelector('.cb-title');if(tt)tt.classList.add('mini')}
     var stg=typeof g.resume==='number'?g.resume:0;
+    /* ענן-פחד שנבלע מתחת לכפתורי המסך (צר: "לָמָּה?", צליל, כותרת) – מתעמעם עד שהמצלמה מגיעה אליו; הענן הנבחר תמיד גלוי */
+    var CHR='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.stormhud,.goldtray';
+    var tuck=setInterval(function(){var cs=[].slice.call(document.querySelectorAll(CHR)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+      CL.forEach(function(c){if(!c.el)return;var r=c.el.getBoundingClientRect(),u=false;if(!(c.el.classList.contains('sel')&&c.el.dataset.ready))for(var i=0;i<cs.length;i++){var q=cs[i];if(r.left<q.right-2&&q.left<r.right-2&&r.top<q.bottom-2&&q.top<r.bottom-2){u=true;break}}c.el.classList.toggle('cb-tuck',u)})},120);
     CL.forEach(function(c,i){var d=g.put('<img src="'+g.A('city/p10/storm.webp')+'" alt=""><b>'+c[2]+'</b>',c[0],c[1],narrow?17:15);d.classList.add('stormc');d.setAttribute('role','button');d.dataset.i=i;c.el=d;
       d.onclick=function(){if(c.lit)return;sel(i)}});
     if(stg<1){
     await g.say('סְעָרָה מֵעַל הַמִּגְדַּלּוֹר! עַל כָּל עָנָן שָׁחֹר כְּתוּבָה מַחְשָׁבָה מַפְחִידָה. לְמַטָּה יֵשׁ 6 עַנְנֵי אוֹר. <b>מִצְאוּ לְכָל עָנָן שָׁחֹר אֶת עֲנַן הָאוֹר שֶׁעוֹנֶה לוֹ</b> – לִפְנֵי שֶׁהַזְּמַן נִגְמָר!','מַתְחִילִים '+g.ic('flashlight'));
-    g.hush();
+    g.hush();document.body.classList.add('p10tray');var t0t=document.querySelector('.cb-title');if(t0t)t0t.classList.add('mini');
     var tray=g.el('div','goldtray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
     g.shuffle(CL.map(function(c,i){return i})).forEach(function(i){var b=g.el('button','gc','<img src="'+g.A('city/p10/gold'+CL[i][4]+'.webp')+'" alt="'+CL[i][3]+'">');b.dataset.i=i;b.onclick=function(){pick(i,b)};tray.appendChild(b)});
-    var hud=g.el('div','stormhud','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/6 '+g.ic('sparkle')+'</span>');document.body.appendChild(hud);
+    var hud=g.el('div','stormhud p10hud','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/6 '+g.ic('sparkle')+'</span>');document.body.appendChild(hud);
     var flash=g.el('div','lightning');document.body.appendChild(flash);
     var cur=-1,left=CL.length,t0=Date.now(),over=false,wrong=0;
-    function sel(i){cur=i;CL.forEach(function(c,k){c.el.classList.toggle('sel',k===i)});g.sfx.tick();if(narrow)g.focus(CL[i][0],CL[i][1]+8,1)}
+    function sel(i){cur=i;CL.forEach(function(c,k){c.el.classList.toggle('sel',k===i);delete c.el.dataset.ready});g.sfx.tick();
+      /* הענן הנבחר נשאר מעומעם אם הוא מתחת לכפתורים – עד שהמצלמה מסיימת להגיע אליו */
+      if(narrow)g.focus(CL[i][0],CL[i][1]+8,1).then(function(){if(cur===i)CL[i].el.dataset.ready=1});else CL[i].el.dataset.ready=1}
     function nextOpen(){for(var k=0;k<CL.length;k++)if(!CL[k].lit)return k;return -1}
     sel(nextOpen());
     function pick(i,b){if(b.disabled)return;if(cur<0){g.toast('בַּחֲרוּ קֹדֶם עָנָן שָׁחֹר');return}
@@ -44,8 +52,9 @@ City.start({
       if(s<=0&&!over){over=true;g.toast('הַזְּמַן נִגְמַר – אֲבָל הָאוֹר לֹא מְוַתֵּר! נַמְשִׁיךְ בְּלִי שָׁעוֹן');hud.classList.add('out')}},250);
     var lt=setInterval(function(){if(left<=0)return;flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');if(Math.random()<.5)g.sfx.soft()},5200);
     function finish(){clearInterval(tick);clearInterval(lt);var sec=Math.round((Date.now()-t0)/1000);R(sec)}
-    var sec=await doneP;tray.remove();hud.remove();flash.remove();
+    var sec=await doneP;tray.remove();hud.remove();flash.remove();document.body.classList.remove('p10tray');
     g.mark(1)}else{CL.forEach(function(c){c.lit=1;if(c.el)c.el.classList.add('gone');var gw=g.put('<img src="'+g.A('city/p10/gold'+c[4]+'.webp')+'" alt="'+c[3]+'">',c[0],c[1],narrow?22:17);gw.classList.add('goldw')});over=true;}
+    clearInterval(tuck);CL.forEach(function(c){if(c.el)c.el.classList.remove('cb-tuck')});
     await g.focus(50,30,1);
     await g.say('<b>וְעוֹד דָּבָר חָשׁוּב:</b> בִּטָּחוֹן בַּה\' הוֹלֵךְ יַחַד עִם מַעֲשִׂים. מִי שֶׁמְּפַחֵד מִיֶּלֶד שֶׁמַּפְחִיד אוֹתוֹ – בּוֹטֵחַ בַּה\' <b>וְגַם</b> מְסַפֵּר לִמְבֻגָּר.','הַמְשֵׁךְ');
     await g.say('כָּל הָעֲנָנִים הִתְבַּהֲרוּ'+(over?'':' – תּוֹךְ '+sec+' שְׁנִיּוֹת!')+' וְהַסְּפִינָה הַקְּטַנָּה? אוֹר הַמִּגְדַּלּוֹר מוֹבִיל אוֹתָהּ בְּבִטָּחוֹן לַנָּמָל.','מָה נוֹתֵן לִי כֹּחַ?');
@@ -57,6 +66,12 @@ City.start({
     g.finish();
   }
 });
-var css=document.createElement('style');css.textContent='.cl-glow{width:16%;height:16%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,140,.9),rgba(255,214,80,.45) 45%,rgba(255,214,80,0) 70%);pointer-events:none;animation:pop2 .8s both}';
+var css=document.createElement('style');css.textContent=
+ /* בזמן מגש עננֵי האור: הסרט, כפתור האנגלית וניצוצי המתחבאת מפנים מקום מיד (בלי מעבר איטי) */
+ '.world .cb-tuck{transition:none!important}'+
+ 'body.p10tray .cb-ribbon,body.p10tray .cb-eng,body.p10tray .nz-hide{opacity:0!important;pointer-events:none!important;transition:none!important}'+
+ /* טלפון לרוחב: השעון עובר לצד ימין מתחת לכותרת – לא על העננים שבמרכז השמיים */
+ '@media (orientation:landscape) and (max-height:520px){.stormhud.p10hud{top:calc(env(safe-area-inset-top) + 58px);left:auto;right:8px;transform:none;flex-direction:column;gap:2px;padding:4px;border-radius:26px}}'+
+ '.cl-glow{width:16%;height:16%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,140,.9),rgba(255,214,80,.45) 45%,rgba(255,214,80,0) 70%);pointer-events:none;animation:pop2 .8s both}';
 document.head.appendChild(css);
 })();

@@ -26,13 +26,19 @@ City.start({
   declaration:'כְּשֶׁיִּהְיֶה לִי קָשֶׁה בַּלֵּב, לֹא אֶשְׁמֹר בַּבֶּטֶן – אֲסַפֵּר לְמִישֶׁהוּ.',
   nitz:[84,23,2],
   game: async function(g){
+    /* הכותרת הארוכה של הכפולה: בטלפון צר היא עולה על הסמל – מקטינים אותה מיד (וגם כשהשעון עולה למעלה) */
+    function underChrome(p,m){return [].some.call(document.querySelectorAll('.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon,.stormhud'),function(c){var r=c.getBoundingClientRect();return r.width&&p.x>r.left-m&&p.x<r.right+m&&p.y>r.top-m&&p.y<r.bottom+m})||p.x<m||p.y<m||p.x>innerWidth-m||p.y>innerHeight-m}
+    function miniTitle(){var t=document.querySelector('.cb-title');if(t)t.classList.add('mini')}
+    if(innerWidth<420)miniTitle();
     var stg=typeof g.resume==='number'?g.resume:0;
     if(stg<1){
     await g.say('סַבָּא: "נוֹעָה, לָמָּה אַתְּ לֹא אוֹכֶלֶת?" '+g.ic('feel:confusion')+' הַתְּשׁוּבוֹת מִסְתַּתְּרוֹת בַּתְּמוּנָה. 6 חִידוֹת לַבַּלָּשִׁים!','בּוֹאוּ נִבְלֹשׁ');
-    var stars=0,T=g.timer(150,1);
+    var stars=0,T=g.timer(150,1);miniTitle();
     var keep=[1,3],rest=g.shuffle([0,2,4,5,6,7,8,9,10]).slice(0,3),QQ=keep.concat(rest).sort(function(a,b){return a-b}).concat([11]).map(function(k){return Q[k]});
     for(var i=0;i<QQ.length;i++){var q=QQ[i],st=Array(q[1]+1).join(g.ic('star'));
-      if(q[2].tap){await g.focus(Math.max(20,Math.min(80,q[2].tap[0]+(q[2].tap[0]>50?-12:12))),q[2].tap[1],1);
+      if(q[2].tap){var fx=Math.max(20,Math.min(80,q[2].tap[0]+(q[2].tap[0]>50?-12:12)));await g.focus(fx,q[2].tap[1],1);
+        /* מסך נמוך ורחב: אין מקום להזיז את התמונה, והתשובה עלולה להיות מתחת לכפתורי המסך – מתקרבים מעט כדי שתצא החוצה */
+        if(underChrome(g.camera.toScreen(q[2].tap[0],q[2].tap[1]),30))await g.focus(q[2].tap[0]+(q[2].tap[0]>50?-5:5),q[2].tap[1],1.45);
         await new Promise(function(res){g.say('<b>חִידָה '+(i+1)+'/'+QQ.length+'</b> '+st+'<br>'+q[0]+' <small>(הַקִּישׁוּ בַּתְּמוּנָה)</small>');
           var t=q[2].tap,miss=0,cover=g.el('div','');cover.style.cssText='position:absolute;inset:0';g.world.appendChild(cover);
           /* מקלדת: Enter/רווח על התמונה מראה את המקום (העיגול הזוהר) ומסמן את החידה כפתורה */
@@ -101,4 +107,19 @@ function pot(g){return new Promise(function(done){
   v.querySelector('[data-ok]').onclick=function(){var n=v.querySelectorAll('.chip[aria-pressed="true"]').length;
     if(!n){g.toast('בַּחֲרוּ לְפָחוֹת אֶחָד');return}pm.style.width='0%';g.store.set(function(s){s.share=1});g.sfx.sticker();g.toast('כָּל הַכָּבוֹד – הַסִּיר רָגוּעַ!');setTimeout(function(){v.close();done()},500)};
 })}
+/* טלפון לרוחב: הסיר קטן יותר כדי שכולו (והכף) ייכנס למגילה בלי גלילה */
+var css8=document.createElement('style');css8.textContent='@media (orientation:landscape) and (max-height:520px){'+
+ '.cb-veil .scroll:has(.pt){border-top-width:44px;border-bottom-width:44px}'+
+ '.cb-veil .body:has(>.pt){display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}'+
+ '.cb-veil .body>.pq{grid-column:1;grid-row:1;margin:0}.cb-veil .body>.pt{grid-column:2;grid-row:1/3;width:min(150px,42vh);padding-top:30px;margin:0}'+
+ '.cb-veil .body>.pt .bb{top:30px}.cb-veil .body>.pt .pm{top:0}.cb-veil .body>.stir{grid-column:1;grid-row:2;justify-self:center}.cb-veil .body>.wr{grid-column:1/3}}';
+document.head.appendChild(css8);
+/* תוויות בעולם שנבלעות מתחת לכפתורי המסך: אותו כלל כמו במנוע (cb-tuck), אבל בדיקה תכופה – כדי שלא ייראו לרגע מתחת לכפתור בזמן תנועת המצלמה */
+(function(){var CH='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon,.cb-tray,.goldtray,.stormhud',WT='.world .tag,.world .nz-hide,.world .plank.nailed';
+  function hit(a,b){return a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2}
+  function run(){var cs=[].slice.call(document.querySelectorAll(CH)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&st.visibility!=='hidden'&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+    [].forEach.call(document.querySelectorAll(WT),function(t){var r=t.getBoundingClientRect(),u=false;for(var i=0;i<cs.length;i++)if(hit(r,cs[i])){u=true;break}t.classList.toggle('cb-tuck',u)})}
+  setInterval(run,100);new MutationObserver(run).observe(document.body,{childList:true})})();
+/* מגש תשובות פתוח: הסרט וכפתור האנגלית מפנים מקום מיד (בלי מעבר), ותוויות שנבלעות נעלמות מיד */
+(function(){var st=document.createElement('style');st.textContent='body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{transition:none!important}.world .cb-tuck{transition:none!important}';document.head.appendChild(st)})();
 })();

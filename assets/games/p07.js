@@ -39,14 +39,18 @@ City.start({
     await g.focus(50,70,1);
     var SG=[[17.96,77.81,22.58,88.57,'a'],[41.46,81.40,45.77,89.44,'b'],[91.50,76.61,95.96,87.64,'c']]; // מלבן הלוח באיור + קבצי הגיר
     var left=SG.length,narrow=innerWidth<innerHeight*1.2;
-    function nextSign(){var n=SG.filter(function(x){return !x.done})[0];if(n&&narrow)g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-10,1)}
+    function nextSign(){var n=SG.filter(function(x){return !x.done})[0];if(!n)return;if(narrow)g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-10,1);
+      /* מסך רחב ונמוך: לוח שנבלע מתחת לכפתורי המסך – המצלמה מתקרבת אליו */
+      else if(n.el&&covered(n.el))g.focus((n[0]+n[2])/2,(n[1]+n[3])/2-6,1.5)}
+    function covered(el){var r=el.getBoundingClientRect();return [].some.call(document.querySelectorAll('.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon'),function(c){var q=c.getBoundingClientRect();return q.width&&r.left<q.right&&q.left<r.right&&r.top<q.bottom&&q.top<r.bottom})}
     nextSign();
     await new Promise(function(r){
       g.say('וּבַשּׁוּק? הַמּוֹכְרִים כָּתְבוּ עַל הַלּוּחוֹת מִלִּים שֶׁל תַּחֲרוּת! הַקִּישׁוּ עַל כָּל לוּחַ – וְהַסְּפוֹג יִמְחַק וְיִכְתֹּב מִלִּים שֶׁל שִׁתּוּף פְּעֻלָּה.');
       SG.forEach(function(s){var b=g.el('button','w chalk2','<img class="c1" src="'+g.A('city/chalk/'+s[4]+'1.webp')+'" alt=""><img class="c2" src="'+g.A('city/chalk/'+s[4]+'2.webp')+'" alt=""><i class="sp"></i>');
-        b.setAttribute('aria-label','לוּחַ גִּיר');b.style.left=(s[0]+s[2])/2+'%';b.style.top=(s[1]+s[3])/2+'%';b.style.width=(s[2]-s[0])+'%';b.style.height=(s[3]-s[1])+'%';g.world.appendChild(b);
+        s.el=b;b.setAttribute('aria-label','לוּחַ גִּיר');b.style.left=(s[0]+s[2])/2+'%';b.style.top=(s[1]+s[3])/2+'%';b.style.width=(s[2]-s[0])+'%';b.style.height=(s[3]-s[1])+'%';g.world.appendChild(b);
         b.onclick=function(){if(b.dataset.f)return;b.dataset.f=1;s.done=1;setTimeout(nextSign,1500);b.classList.add('wipe');g.sfx.paper();setTimeout(function(){b.classList.add('good');g.sfx.chime()},700);
           if(--left===0)setTimeout(r,1200)}});
+      nextSign();
     });
     g.mark(3)}
     if(stg<4){
@@ -115,4 +119,12 @@ var css=document.createElement('style');css.textContent=
 css.textContent+='.crate{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:14px;transition:transform .15s}.crate img{width:100%;max-height:22vh;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}'+
  '.crate b{font-family:Oliver;font-weight:400;color:#3d2f6b;font-size:1.05em}.crate:active{transform:scale(.95)}.crate.no{animation:shake .4s}';
 document.head.appendChild(css);
+/* תוויות בעולם שנבלעות מתחת לכפתורי המסך: אותו כלל כמו במנוע (cb-tuck), אבל בדיקה תכופה – כדי שלא ייראו לרגע מתחת לכפתור בזמן תנועת המצלמה */
+(function(){var CH='.cb-title,.cb-why,.cb-mute,.cb-eng,.cb-home,.cb-ribbon,.cb-tray,.goldtray,.stormhud',WT='.world .tag,.world .nz-hide,.world .plank.nailed';
+  function hit(a,b){return a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2}
+  function run(){var cs=[].slice.call(document.querySelectorAll(CH)).filter(function(c){var st=getComputedStyle(c);return c.getClientRects().length&&st.visibility!=='hidden'&&+st.opacity>.05}).map(function(c){return c.getBoundingClientRect()});
+    [].forEach.call(document.querySelectorAll(WT),function(t){var r=t.getBoundingClientRect(),u=false;for(var i=0;i<cs.length;i++)if(hit(r,cs[i])){u=true;break}t.classList.toggle('cb-tuck',u)})}
+  setInterval(run,100);new MutationObserver(run).observe(document.body,{childList:true})})();
+/* מגש תשובות פתוח: הסרט וכפתור האנגלית מפנים מקום מיד (בלי מעבר), ותוויות שנבלעות נעלמות מיד */
+(function(){var st=document.createElement('style');st.textContent='body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{transition:none!important}.world .cb-tuck{transition:none!important}';document.head.appendChild(st)})();
 })();
