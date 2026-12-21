@@ -1,15 +1,9 @@
 /* כפולה 6 · גן הסבלנות – סיפור הלל הזקן, משחק זיכרון של סבלנות והשקיית עץ הסבלנות */
 (function(){
 function heart(c,l,z){return City.heart(c,l,z)}
-var S=[ // [man x,y, hillel x,y, מקום, דברי האיש, תשובת הלל]
- [73.8,30,79.3,30,'בַּשּׁוּק','"אֲנִי מִתְעָרֵב אִתְּךָ עַל 400 זוּז (הַרְבֵּה כֶּסֶף) שֶׁאֲנִי מַצְלִיחַ לְהַרְגִּיז אֶת הִלֵּל הַזָּקֵן!"',null],
- [42.2,33,48.3,30,'לְיַד הַדֶּלֶת','"מִי פֹּה הִלֵּל?! לָמָּה הָרָאשִׁים שֶׁל הַבַּבְלִים סְגַלְגַּלִּים?" (וְהִלֵּל רוֹחֵץ אֶת הָרֹאשׁ לִכְבוֹד שַׁבָּת!) – הָאִישׁ שׁוֹאֵל שְׁאֵלוֹת מַעֲלִיבוֹת בְּכַוָּנָה, כְּדֵי לְהַרְגִּיז; וְהִלֵּל עַצְמוֹ בָּא מִבָּבֶל!','"שְׁאֵלָה גְּדוֹלָה שָׁאַלְתָּ, בְּנִי! מִפְּנֵי שֶׁאֵין לָהֶם מְיַלְּדוֹת פִּקְּחוֹת."'],
- [19.8,31,27.5,26,'לְיַד הַחַלּוֹן','"מִי פֹּה הִלֵּל?! לָמָּה לַתַּרְמוֹדִים יֵשׁ עֵינַיִם קְטַנּוֹת?"','"מִפְּנֵי שֶׁהֵם גָּרִים בֵּין הַחוֹלוֹת."'],
- [23.4,60,35.6,60,'לְיַד הַשַּׁעַר','"מִי פֹּה הִלֵּל?! לָמָּה הָרַגְלַיִם שֶׁל הָאַפְרִיקָאִים רְחָבוֹת?"','"מִפְּנֵי שֶׁהֵם גָּרִים בֵּין בִּצּוֹת מַיִם."'],
- [69.2,60,80.9,60,'בֶּחָצֵר','"בִּגְלָלְךָ הִפְסַדְתִּי 400 זוּז!"','"עָדִיף שֶׁתַּפְסִיד 400 זוּז, וְעוֹד 400 זוּז – וְהִלֵּל לֹא יִכְעַס."']];
 var FRUIT=[[46.5,63],[55,62],[44,71],[57.5,70],[51,57],[50.5,68]];
 City.start({
-  n:6, place:'גַּן הַסַּבְלָנוּת', title:'מִי לֹא כּוֹעֵס?', pano:'pano06', ratio:2555/1541, start:[50,50,1],
+  n:6, place:'גַּן הַסַּבְלָנוּת', title:'מִי לֹא כּוֹעֵס?', pano:'pano06-lite', ratio:2555/1541, start:[50,50,1],
   hand:{img:'hand06-v2',w:'36vw',maxw:'330px',side:'right',off:'1.5vw',move:'pour',fx:'drops',tip:[0.12,0.45],origin:'85% 100%'},
   mine:'לִבְחֹר מָה עוֹשִׂים עִם הַכַּעַס.',
   intro:'הִלֵּל הַזָּקֵן הָיָה סַבְלָנִי מְאוֹד. אִישׁ אֶחָד הִתְעָרֵב שֶׁיַּצְלִיחַ לְהַרְגִּיז אוֹתוֹ, וּבָא לִשְׁאֹל שְׁאֵלוֹת מְשֻׁנּוֹת בְּכַוָּנָה. הַאִם הִצְלִיחַ? אַתֶּם הַגַּנָּנִים בֶּחָצֵר שֶׁל הִלֵּל – וְרוֹאִים הַכֹּל.',
@@ -73,7 +67,7 @@ function water(g){return new Promise(function(done){
   b.style.touchAction='none';tray.appendChild(b);var pr=b.querySelector('.pr'),t0=0,raf,drops;
   function tick(){var k=Math.min(1,(Date.now()-t0)/3000);pr.setAttribute('stroke-dashoffset',226-226*k);if(k>=1){end(true)}else raf=requestAnimationFrame(tick)}
   function end(ok){cancelAnimationFrame(raf);clearInterval(drops);if(ok){t0=-1;tray.remove();done()}}
-  b.onpointerdown=function(e){b.setPointerCapture(e.pointerId);t0=Date.now();tick();drops=setInterval(function(){g.sfx.note(700+Math.random()*300)},280)};
+  City.keyHold(b);b.onpointerdown=function(e){b.setPointerCapture(e.pointerId);t0=Date.now();tick();drops=setInterval(function(){g.sfx.note(700+Math.random()*300)},280)};
   b.onpointerup=b.onpointercancel=function(){if(t0<0)return;cancelAnimationFrame(raf);clearInterval(drops);if(Date.now()-t0<3000){pr.setAttribute('stroke-dashoffset',226);g.sfx.soft();g.toast('סַבְלָנוּת... לְאַט');}};
 })}
 })();

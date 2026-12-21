@@ -9,7 +9,7 @@ var P=[ // [רגש, צבע, מעט[x,y], הרבה[x,y], מה רואים על ה"
  ['הִתְרַגְּשׁוּת','#fb8c00',[43,21],[50,20],'הִיא קוֹפֶצֶת וּמְנוֹפֶפֶת בִּשְׁתֵּי יָדַיִם'],
  ['שִׁעֲמוּם','#43a047',[67,22],[73.5,25],'הִיא כְּבָר נִרְדְּמָה עַל הַמִּזְוָדָה']];
 City.start({
-  n:3, place:'תַּחֲנַת הָאוֹטוֹבּוּס', title:'הַתּוֹר בַּגֶּשֶׁם', pano:'pano03', ratio:2600/1488, start:[55,50,1],
+  n:3, place:'תַּחֲנַת הָאוֹטוֹבּוּס', title:'הַתּוֹר בַּגֶּשֶׁם', pano:'pano03-lite', ratio:2600/1488, start:[55,50,1],
   hand:{img:'hand03-v2',w:'30vw',maxw:'280px',side:'right',off:'1.5vw',move:'twirl',fx:'rain',tip:[0.5,0.1],origin:'60% 100%'},
   mine:'לָדַעַת מָה קוֹרֶה לִי בַּלֵּב – כַּמָּה, וְאֵיפֹה בַּגּוּף.',
   intro:'בְּתַחֲנַת הָאוֹטוֹבּוּס עוֹמֵד תּוֹר אָרֹךְ, וּפִתְאוֹם יוֹרֵד גֶּשֶׁם עַל כֻּלָּם! אוֹתוֹ גֶּשֶׁם מַשְׁפִּיעַ עַל כָּל אֶחָד אַחֶרֶת: יֵשׁ מִי שֶׁמַּרְגִּישׁ מְעַט, וְיֵשׁ מִי שֶׁמַּרְגִּישׁ הַרְבֵּה.',
@@ -26,10 +26,10 @@ City.start({
       await g.focus((p[2][0]+p[3][0])/2,(p[2][1]+p[3][1])/2,1.9);
       var resolve;var picked=new Promise(function(r){resolve=r});
       g.say('זוּג '+(i+1)+': '+p[0]+'. הַקִּישׁוּ עַל מִי שֶׁמַּרְגִּישׁ <b style="color:'+p[1]+'">הַרְבֵּה '+p[0]+'</b>.');
-      var hs=[p[2],p[3]].map(function(xy,k){return g.hot(xy[0],xy[1],3.6,function(){if(k===1){resolve()}else{g.sfx.soft();g.say('הוּא/הִיא מַרְגִּישׁ/ה רַק מְעַט. חַפְּשׂוּ אֶת מִי שֶׁרוֹאִים עָלָיו אֶת הָרֶגֶשׁ בְּכָל הַגּוּף.')}},true)});
+      var hs=[p[2],p[3]].map(function(xy,k){return g.hot(xy[0],xy[1],3,function(){if(k===1){resolve()}else{g.sfx.soft();g.say('הוּא/הִיא מַרְגִּישׁ/ה רַק מְעַט. חַפְּשׂוּ אֶת מִי שֶׁרוֹאִים עָלָיו אֶת הָרֶגֶשׁ בְּכָל הַגּוּף.')}},true)});
       await picked;hs.forEach(function(h){h.remove()});
       [[p[2],.35],[p[3],1]].forEach(function(a){var s=g.el('div','w peel',heart(a[1]>.5?p[1]:p[1],a[1]));s.style.left=a[0][0]+'%';s.style.top=(a[0][1]-13)+'%';s.style.width='3.6%';g.world.appendChild(s)});
-      g.sfx.sticker();g.tag(p[0]+' – מְעַט',p[2][0],p[2][1]+12);g.tag('מְאֹד!',p[3][0],p[3][1]+13,'pink');
+      g.sfx.sticker();g.tag(p[0]+' – מְעַט',p[2][0]-1.5,p[2][1]+11);g.tag('מְאֹד!',p[3][0]+1,p[3][1]+16,'pink');
       g.say('נָכוֹן! '+p[4]+'. מַרְגִּישִׁים אֶת הָרֶגֶשׁ גַּם בַּגּוּף.');await g.wait(1600);
     }
     await g.focus(55,50,1);
@@ -67,7 +67,9 @@ function detect(g){return new Promise(function(done){var TIME=90,t0=Date.now(),k
 function rain(g){var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:5;pointer-events:none;width:100%;height:100%';document.body.appendChild(c);
   var x=c.getContext('2d'),D=[];function sz(){c.width=innerWidth;c.height=innerHeight}sz();addEventListener('resize',sz);
   for(var i=0;i<110;i++)D.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:6+Math.random()*7,l:10+Math.random()*14});
-  (function f(){x.clearRect(0,0,c.width,c.height);x.strokeStyle='rgba(190,215,240,.55)';x.lineWidth=1.4;x.beginPath();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  (function f(){if(document.hidden||document.querySelector('.cb-veil')){x.clearRect(0,0,c.width,c.height);setTimeout(function(){requestAnimationFrame(f)},500);return}
+    x.clearRect(0,0,c.width,c.height);x.strokeStyle='rgba(190,215,240,.55)';x.lineWidth=1.4;x.beginPath();
     D.forEach(function(d){x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l);d.y+=d.v;d.x-=.6;if(d.y>c.height){d.y=-20;d.x=Math.random()*c.width*1.1}});x.stroke();requestAnimationFrame(f)})()}
 function myHeart(g){return new Promise(function(done){
   var FE=[['שִׂמְחָה','#f5c518'],['עֶצֶב','#2f7fd6'],['כַּעַס','#e53935'],['פַּחַד','#8e5bd0'],['הִתְרַגְּשׁוּת','#fb8c00'],['רֹגַע','#43a047'],['אַחֵר','#8d6e63']];
