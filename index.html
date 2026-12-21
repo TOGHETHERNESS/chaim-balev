@@ -158,7 +158,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe2a8;touch-action:n
 <button class="go" id="nextp" style="display:none">סִיַּמְתִּי – הַשַּׂחְקָן הַבָּא</button>
 <button class="go" id="all"><img class="ic" src="assets/ic/binoculars.webp" alt=""> כָּל הָעִיר</button>
 
-<div id="gate" role="button" tabindex="0" aria-label="לִפְתֹּחַ אֶת שַׁעַר עִיר הַלֵּב">
+<div id="gate">
   <div class="por"><img src="assets/city/portrait-v2.webp" alt="חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר"></div>
   <div class="call"><div class="t">עִיר הַלֵּב</div><p>חַיָּלֵי הָאוֹר, הַשַּׁעַר מְחַכֶּה לָכֶם!</p><button class="go pink">לִפְתֹּחַ אֶת הַשַּׁעַר</button></div>
 </div>
@@ -264,6 +264,8 @@ function allLbl(){var b=document.getElementById('all');b.innerHTML=z>zmin+.02?'<
 setInterval(allLbl,800);
 view.addEventListener('wheel',function(e){e.preventDefault();var o=z;z=Math.max(zmin,Math.min(1.6,z*(e.deltaY<0?1.1:.9)));var k=z/o;ox=e.clientX-(e.clientX-ox)*k;oy=e.clientY-(e.clientY-oy)*k;clamp();apply()},{passive:false});
 gate.onclick=openGate;gate.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate()}};
+/* מקלדת: הפוקוס מתחיל בכפתור השער (ולא במקומות שמסתתרים מאחוריו) */
+if(document.body.contains(gate))try{gate.querySelector('button').focus({preventScroll:true})}catch(e){}
 /* ---------- חדר המפקד ---------- */
 var hqv=document.getElementById('hqv'),FR=[[78,22.5],[61.5,22.5],[38,22.5],[21.5,22.5],[78,45],[61.5,45],[38,45],[21.5,45],[78,68],[61.5,68],[38,68],[21.5,68]];
 var BK=[[18,27],[29.2,25],[40.4,23.3],[19.4,45.7],[30.5,43.9],[41.8,41.9],[20.4,64.7],[31.8,62.8],[43.1,61],[57,20.8],[67.5,19.2],[78,17.9],[58.7,39.2],[69.4,37.5],[79.9,36.2],[60.3,58.1],[71,56.4],[81.7,55.1]];
@@ -281,7 +283,7 @@ hqv.querySelectorAll('.tabs .go[data-p]').forEach(function(b){b.onclick=function
 document.getElementById('hqx').onclick=function(){X.paper();hqv.classList.remove('on');NEXT=renderCity()};
 document.getElementById('hqb').onclick=function(){glide(SP[0][0],SP[0][1],1);setTimeout(function(){openHQ()},700)};
 /* לחיצה על הכותרת – פותחים שוב את שער העיר */
-var br=document.querySelector('.top .brand');br.setAttribute('role','button');br.setAttribute('tabindex','0');br.setAttribute('aria-label','לִפְתֹּחַ שׁוּב אֶת שַׁעַר הָעִיר');
+var br=document.querySelector('.top .brand');br.setAttribute('role','button');br.setAttribute('tabindex','0');br.title='לִפְתֹּחַ שׁוּב אֶת הַשַּׁעַר';
 br.onclick=function(){try{sessionStorage.removeItem('cb-gate')}catch(e){}location.href=location.pathname};
 function book(){var bk=document.getElementById('book'),got=(S.get().stk)||{};bk.querySelectorAll('.sl,.pn,.nav').forEach(function(e){e.remove()});
   var list=City.stickers[bpage].concat([71+bpage]);

@@ -481,3 +481,16 @@ body:has(.cb-tray,.goldtray) .cb-ribbon,body:has(.cb-tray,.goldtray) .cb-eng{opa
 .world .wheel4 .cab4.pop .kid{animation:kidPop4 .7s cubic-bezier(.3,1.7,.5,1) both}@keyframes kidPop4{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg)}100%{transform:translate(-50%,-50%)}}
 .world .wheel4 .cab4.hot4>img:first-child{filter:drop-shadow(0 0 10px rgba(255,214,110,.95)) drop-shadow(0 0 4px #fff)}
 .cb-intro .cb-credit{display:block;font-size:.62rem;opacity:.55;margin-top:.4em;text-align:center;font-family:system-ui,sans-serif}
+/* ---------- נגישות (בדיקת WCAG 2.1 AA) ---------- */
+/* פוקוס מקלדת ברור על כל רקע (צבעי מים): טבעת כחולה כהה עם הילה לבנה */
+:focus-visible{outline:3px solid #1f3f8a;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,255,255,.9)}
+.cb-veil [tabindex="-1"]:focus,.cb-intro [tabindex="-1"]:focus{outline:none;box-shadow:none}
+/* כפתור שקוף מתחת לחלון קופץ לא נשאר בסדר הטאב */
+body:has(.cb-veil) .cb-mute,body:has(.panel) .cb-mute,body:has(.cb-intro) .cb-mute{visibility:hidden}
+/* ניגודיות טקסט (4.5:1): הצהוב על הסרט הירוק, ותוויות ורודות עם טקסט לבן */
+.cb-ribbon{background:#24654a}
+.tag.pink:not(.plaque),.fl .slot b{background:#cf2a6c}
+/* מטרות מגע לפחות 44px וטקסט לפחות 14px בטלפון */
+button.go,a.go{min-height:44px;box-sizing:border-box}
+.cb-mute{min-width:44px;min-height:44px}
+.cb-title small{font-size:max(.36em,14px)}
