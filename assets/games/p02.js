@@ -1,7 +1,7 @@
 /* כפולה 2 · שער העיר – שומר/ת השער נותן/ת שם לכל רגש שנכנס */
 (function(){
 /* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן (קנבס, כפתורים) ייכנס למסך */
-(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}';document.head.appendChild(s)})();
+(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}}';document.head.appendChild(s)})();
 var F=[ // [key, שם, x, y, נעים?, מה הרגש אומר]
  ['fear','פַּחַד',23,20,0,'אוֹי, אֲנִי לֹא רוֹצֶה לְהִכָּנֵס לְבַד לַחֶדֶר הֶחָשׁוּךְ!'],['lonely','בְּדִידוּת',34,20,0,'כֻּלָּם מְשַׂחֲקִים בַּהַפְסָקָה, וְאַף אֶחָד לֹא קָרָא לִי...'],['anger','כַּעַס',42,21,0,'הוּא לָקַח לִי אֶת הַכַּדּוּר בְּלִי לִשְׁאֹל! זֶה לֹא הוֹגֵן!'],['frustration','תִּסְכּוּל',50,21,0,'נִסִּיתִי כְּבָר עֶשֶׂר פְּעָמִים – וְהַמִּגְדָּל שׁוּב נָפַל!'],['calm','רֹגַע',63,21,1,'אֲנִי יוֹשֵׁב בַּגִּנָּה, נוֹשֵׁם לְאַט, וְהַכֹּל שָׁקֵט.'],['hope','תִּקְוָה',70,21,1,'מָחָר אַבָּא חוֹזֵר מֵהַנְּסִיעָה – יִהְיֶה טוֹב!'],
  ['pride','אֹמֶץ',23,44,1,'פָּחַדְתִּי לַעֲלוֹת עַל הַבָּמָה – וְעָלִיתִי בְּכָל זֹאת!'],['faith','אֱמוּנָה',32,43,1,'ה\' אִתִּי בְּכָל מָקוֹם, וְלָכֵן אֲנִי לֹא לְבַד.'],['surprise','הַפְתָּעָה',41,44,2,'וָאוּ! לֹא יָדַעְתִּי שֶׁכֻּלָּם הֵכִינוּ לִי מְסִבָּה!'],['confusion','בִּלְבּוּל',49,44,2,'רֶגַע... הַמּוֹרָה אָמְרָה יָמִינָה אוֹ שְׂמֹאלָה? אֲנִי לֹא מֵבִין.'],['embarrassment','מְבוּכָה',61,44,2,'נָפַלְתִּי מוּל כָּל הַכִּתָּה... אֲנִי רוֹצֶה לְהִתְחַבֵּא!'],['boredom','שִׁעֲמוּם',70,44,2,'אֵין לִי מָה לַעֲשׂוֹת... הַזְּמַן לֹא זָז.'],
@@ -24,17 +24,17 @@ City.start({
     await g.say('כָּל פַּעַם רֶגֶשׁ אֶחָד מַגִּיעַ לַשַּׁעַר. תְּנוּ לוֹ שֵׁם – וְהוּא נִכְנָס לָעִיר!','פִּתְחוּ אֶת הַשַּׁעַר');
     await g.focus(50,60,1);
     var round=g.shuffle(F).slice(0,6),fast=0;
-    var S=g.camera.size(),wide=S.W/S.bw>.7,fac=Math.min(1,(S.W/S.bw)/.4),EY=wide?80:68;
+    var S=g.camera.size(),wide=S.W/S.bw>.7,fac=Math.min(1,(S.W/S.bw)/.4),EY=wide?80:68,talk=wide&&innerHeight>500; /* טלפון לרוחב: הדיבור בבועת ניצוצי ולא על התמונה */
     function hopTo(w,x,y,size,ms){return w.animate([{left:w.style.left,top:w.style.top,width:w.style.width},{left:x+'%',top:y+'%',width:size+'%'}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished.then(function(){w.style.left=x+'%';w.style.top=y+'%';w.style.width=size+'%'})}
     for(var i=0;i<round.length;i++){var f=round[i];
       var w=g.put('<img src="'+g.A('feel/'+f[0]+'.webp')+'" alt="">',50.5,47,2.2);w.classList.add('feel','hop');
       g.say('רֶגֶשׁ '+(i+1)+' מִתּוֹךְ '+round.length+' מִתְקָרֵב לַשַּׁעַר...');
       g.sfx.tick();await hopTo(w,49,EY-12,7*fac,1500);await hopTo(w,47,EY,13*fac,1300);
       w.classList.remove('hop');w.classList.add('wait');
-      var bub=wide?g.bubble('מִי אַתָּה?',20,40):{remove:function(){}};
+      var bub=talk?g.bubble('מִי אַתָּה?',20,40):{remove:function(){}};
       await g.wait(700);g.sfx.tick();
-      var sb=wide?g.bubble('"'+f[5]+'"',47,EY-25,'feel-say'):{remove:function(){}};
-      g.say((wide?'':'הַשּׁוֹמֵר שׁוֹאֵל: "מִי אַתָּה?" וְהָרֶגֶשׁ עוֹנֶה: <b>"'+f[5]+'"</b><br>')+'הַקְשִׁיבוּ לְמָה שֶׁהוּא אוֹמֵר וְהִסְתַּכְּלוּ עַל הַפָּנִים שֶׁלּוֹ – אֵיךְ קוֹרְאִים לָרֶגֶשׁ הַזֶּה?');
+      var sb=talk?g.bubble('"'+f[5]+'"',47,EY-25,'feel-say'):{remove:function(){}};
+      g.say((talk?'':'הַשּׁוֹמֵר שׁוֹאֵל: "מִי אַתָּה?" וְהָרֶגֶשׁ עוֹנֶה: <b>"'+f[5]+'"</b><br>')+'הַקְשִׁיבוּ לְמָה שֶׁהוּא אוֹמֵר וְהִסְתַּכְּלוּ עַל הַפָּנִים שֶׁלּוֹ – אֵיךְ קוֹרְאִים לָרֶגֶשׁ הַזֶּה?');
       var others=g.shuffle(F.filter(function(x){return x!==f})).slice(0,2);
       /* טיימר עדין: 15 שניות. כשנגמר – הרגש מתרגש ומופיע רמז, אבל אפשר להמשיך לענות */
       var LIM=15000,T0=Date.now(),late=false,L1=f[1].replace(/[\u0591-\u05C7]/g,'').charAt(0);

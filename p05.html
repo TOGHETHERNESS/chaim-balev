@@ -17,7 +17,7 @@
 .case-n{position:absolute;transform:translate(-50%,-50%);width:2em;height:2em;border-radius:50%;background:var(--green);color:#fff;font-family:Oliver;font-size:calc(22px / var(--z,1));
   display:grid;place-items:center;box-shadow:0 0 0 .2em #fff}
 /* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן ייכנס למסך */
-@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}
+@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}}
 </style></head><body>
 <script src="assets/core/city.js"></script>
 <script>

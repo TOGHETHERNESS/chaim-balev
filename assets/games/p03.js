@@ -1,7 +1,7 @@
 /* כפולה 3 · תחנת האוטובוס – עוצמת הרגש: מעט או הרבה, ואיפה בגוף */
 (function(){
 /* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן (קנבס, כפתורים) ייכנס למסך */
-(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}';document.head.appendChild(s)})();
+(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}.world .tag{font-size:calc(14px / var(--z,1))}}';document.head.appendChild(s)})();
 function heart(c,l,z){return City.heart(c,l,z)}
 var P=[ // [רגש, צבע, מעט[x,y], הרבה[x,y], מה רואים על ה"הרבה"]
  ['פַּחַד','#8e5bd0',[27.5,57],[33,58],'הִיא צוֹעֶקֶת וְנִבְהֶלֶת בְּכָל הַגּוּף'],
@@ -30,7 +30,7 @@ City.start({
       await g.focus((p[2][0]+p[3][0])/2,(p[2][1]+p[3][1])/2,1.9);
       var resolve;var picked=new Promise(function(r){resolve=r});
       g.say('זוּג '+(i+1)+': '+p[0]+'. הַקִּישׁוּ עַל מִי שֶׁמַּרְגִּישׁ <b style="color:'+p[1]+'">הַרְבֵּה '+p[0]+'</b>.');
-      var hs=[p[2],p[3]].map(function(xy,k){return g.hot(xy[0],xy[1],3,function(){if(k===1){resolve()}else{g.sfx.soft();g.say('הוּא/הִיא מַרְגִּישׁ/ה רַק מְעַט. חַפְּשׂוּ אֶת מִי שֶׁרוֹאִים עָלָיו אֶת הָרֶגֶשׁ בְּכָל הַגּוּף.')}},true)});
+      var hs=[p[2],p[3]].map(function(xy,k){return g.hot(xy[0],xy[1],2.6,function(){if(k===1){resolve()}else{g.sfx.soft();g.say('הוּא/הִיא מַרְגִּישׁ/ה רַק מְעַט. חַפְּשׂוּ אֶת מִי שֶׁרוֹאִים עָלָיו אֶת הָרֶגֶשׁ בְּכָל הַגּוּף.')}},true)});
       await picked;hs.forEach(function(h){h.remove()});
       [[p[2],.35],[p[3],1]].forEach(function(a){var s=g.el('div','w peel',heart(a[1]>.5?p[1]:p[1],a[1]));s.style.left=a[0][0]+'%';s.style.top=(a[0][1]-13)+'%';s.style.width='3.6%';g.world.appendChild(s)});
       g.sfx.sticker();g.tag(p[0]+' – מְעַט',p[2][0]-1.5,p[2][1]+11);g.tag('מְאֹד!',p[3][0]+1,p[3][1]+16,'pink');

@@ -1,7 +1,7 @@
 /* כפולה 4 · הגלגל הענק – גלגל הפתרונות: בוחרים דרך שמרגיעה ומתנסים בה */
 (function(){
 /* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן (קנבס, כפתורים) ייכנס למסך */
-(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}';document.head.appendChild(s)})();
+(function(){var s=document.createElement('style');s.textContent='@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}.br{display:flex;align-items:center;gap:.5em}}';document.head.appendChild(s)})();
 var C=[ // [שם, תיאור, x, y, פעילות]
  ['בְּמִלִּים','מְסַפְּרִים מָה מַרְגִּישִׁים',45,17,'words'],['בְּמִסְפָּרִים','סוֹפְרִים לְאַט עַד 10',30,23,'count'],['בְּצִיּוּר','מְצַיְּרִים אֶת הָרֶגֶשׁ',57,24,'draw'],
  ['בִּתְנוּעָה','קוֹפְצִים וּמוֹתְחִים אֶת הַגּוּף',63,45,'move'],['בְּמוּזִיקָה','מְזַמְזְמִים שִׁיר',26,45,'music'],['בַּטֶּבַע','מִסְתַּכְּלִים עַל הַשָּׁמַיִם וְהָעֵצִים',29,66,'nature'],
@@ -12,7 +12,10 @@ function seat(g,c,pop){var d=g.put('<img src="'+g.A('city/wheel/kid'+KID[c[4]]+'
 function pullLever(g){return new Promise(function(done){
   var hand=document.querySelector('.cb-hand'),hb=hand.querySelector('.hb'),img=hand.querySelector('img');document.body.classList.add('hand-lock');hand.classList.add('lever');
   var tip=g.el('div','lever-tip','<b>מִשְׁכוּ לְמַטָּה</b><i></i>');document.body.appendChild(tip);
-  function place(){var r=img.getBoundingClientRect();tip.style.left=(r.left+r.width*.3)+'px';tip.style.top=(r.top-6)+'px'}place();
+  function place(){var r=img.getBoundingClientRect(),x=r.left+r.width*.3,y=r.top-6;tip.style.left=x+'px';tip.style.top=y+'px';
+    /* שהחץ לא ייכנס מתחת לכותרת/כפתורי המסך (טלפון לרוחב): יורד עד שהוא פנוי */
+    var ch=[].slice.call(document.querySelectorAll('.cb-title,.cb-why,.cb-mute,.cb-home')).map(function(e){return e.getBoundingClientRect()});
+    for(var k=0;k<12;k++){var t=tip.getBoundingClientRect(),bad=ch.some(function(c){return c.width&&t.left<c.right&&c.left<t.right&&t.top<c.bottom&&c.top<t.bottom});if(!bad)break;y+=14;tip.style.top=y+'px'}}place();
   var st=null,dy=0,need=function(){return Math.max(28,Math.min(70,img.getBoundingClientRect().height*.3))};
   function hit(x,y){var r=img.getBoundingClientRect(),P=30;return x>=r.left-P&&x<=r.right+P&&y>=r.top-P&&y<=r.bottom+P}
   function down(e){if(!hit(e.clientX,e.clientY))return;e.preventDefault();e.stopPropagation();st=e.clientY;dy=0;hb.style.transition='none';tip.style.opacity=0}
@@ -124,15 +127,15 @@ var ACT={
      if(!played++)enable(v).then(R)};
    return p},
  music:function(g){var v=panel(g,'בְּמוּזִיקָה','<p>נַגְּנוּ מַנְגִּינָה רְגוּעָה (8 תָּוִים) וְזַמְזְמוּ אִתָּהּ:</p><div class="keys" style="display:flex;gap:8px;direction:ltr;justify-content:center;margin:.6em 0"></div><p style="text-align:center">'+g.ic('note')+' <b class="c">0</b>/8</p>','זִמְזַמְתִּי');
-   var n=0,R,p=new Promise(function(q){R=q});[[262,'#e53935'],[294,'#fb8c00'],[330,'#f5c518'],[392,'#43a047'],[440,'#2f7fd6'],[523,'#8e5bd0']].forEach(function(k){var b=g.el('button','');b.style.cssText='width:44px;height:120px;border-radius:10px;background:'+k[1]+';box-shadow:0 4px 0 rgba(0,0,0,.25)';
+   var n=0,R,p=new Promise(function(q){R=q});[[262,'#e53935'],[294,'#fb8c00'],[330,'#f5c518'],[392,'#43a047'],[440,'#2f7fd6'],[523,'#8e5bd0']].forEach(function(k){var b=g.el('button','');b.style.cssText='width:44px;height:min(120px,26vh);border-radius:10px;background:'+k[1]+';box-shadow:0 4px 0 rgba(0,0,0,.25)';
      b.onclick=function(){g.sfx.note(k[0]);b.animate([{transform:'translateY(4px)'},{transform:'none'}],{duration:200});if(n<8){n++;v.querySelector('.c').textContent=n;if(n===8)enable(v).then(R)}};v.querySelector('.keys').appendChild(b)});return p},
- nature:function(g){var v=panel(g,'בַּטֶּבַע','<p>רוּחַ נְעִימָה נוֹשֶׁבֶת בַּגַּן. תִּפְסוּ 6 עֲלִים שֶׁעָפִים בָּרוּחַ:</p><div class="sk" style="position:relative;height:210px;border-radius:12px;overflow:hidden;background:url('+g.A('album/pano04.webp')+') 80% 30%/260% auto"></div>','הִסְתַּכַּלְתִּי');
+ nature:function(g){var v=panel(g,'בַּטֶּבַע','<p>רוּחַ נְעִימָה נוֹשֶׁבֶת בַּגַּן. תִּפְסוּ 6 עֲלִים שֶׁעָפִים בָּרוּחַ:</p><div class="sk" style="position:relative;height:min(210px,40vh);border-radius:12px;overflow:hidden;background:url('+g.A('album/pano04.webp')+') 80% 30%/260% auto"></div>','הִסְתַּכַּלְתִּי');
    var n=0,R,p=new Promise(function(q){R=q}),sk=v.querySelector('.sk');
    function leaf(){if(n>=6)return;var l=g.el('button','');l.innerHTML='<img src="'+g.A('city/leaves/l'+(1+Math.random()*6|0)+'.webp')+'" alt="עָלֶה" style="width:46px;height:46px;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))">';l.style.background='none';
-     l.style.cssText='position:absolute;background:none;border:0;padding:4px;left:-50px;top:'+(20+Math.random()*150)+'px';sk.appendChild(l);var W=sk.offsetWidth+100,dy=Math.random()*50-25;var a=l.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+W*.33+'px,'+(dy-18)+'px) rotate(120deg)'},{transform:'translate('+W*.66+'px,'+(dy+18)+'px) rotate(220deg)'},{transform:'translate('+W+'px,'+dy+'px) rotate(320deg)'}],{duration:7000+Math.random()*2000,easing:'ease-in-out'});
+     l.style.cssText='position:absolute;background:none;border:0;padding:4px;left:-50px;top:'+(10+Math.random()*Math.max(20,Math.min(150,sk.offsetHeight-70)))+'px';sk.appendChild(l);var W=sk.offsetWidth+100,dy=Math.random()*50-25;var a=l.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+W*.33+'px,'+(dy-18)+'px) rotate(120deg)'},{transform:'translate('+W*.66+'px,'+(dy+18)+'px) rotate(220deg)'},{transform:'translate('+W+'px,'+dy+'px) rotate(320deg)'}],{duration:7000+Math.random()*2000,easing:'ease-in-out'});
      a.onfinish=function(){l.remove()};l.onclick=function(){l.remove();n++;g.sfx.note(500+n*50);if(n===6){enable(v).then(R)}}}
    leaf();var t=setInterval(function(){if(n>=6)clearInterval(t);else leaf()},1100);return p},
- breath:function(g){var v=panel(g,'בְּפִנָּה שְׁקֵטָה','<p>שְׁלוֹשׁ נְשִׁימוֹת: לוֹחֲצִים וּמַחֲזִיקִים עַל הָעִגּוּל בִּזְמַן שֶׁהוּא גָּדֵל (שְׁאִיפָה), וּמַרְפִּים כְּשֶׁהוּא קָטֵן (נְשִׁיפָה).</p><div style="display:grid;place-items:center;height:220px"><button class="b" style="width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#bff0f6,#3cbfd4);box-shadow:0 0 0 6px #fff;transition:transform 4s ease-in-out;touch-action:none"></button></div><p class="t" style="text-align:center;font-family:Oliver;font-size:1.4em">הַחֲזִיקוּ לִשְׁאִיפָה</p>','נָשַׁמְתִּי');
+ breath:function(g){var v=panel(g,'בְּפִנָּה שְׁקֵטָה','<p>שְׁלוֹשׁ נְשִׁימוֹת: לוֹחֲצִים וּמַחֲזִיקִים עַל הָעִגּוּל בִּזְמַן שֶׁהוּא גָּדֵל (שְׁאִיפָה), וּמַרְפִּים כְּשֶׁהוּא קָטֵן (נְשִׁיפָה).</p><div class="br"><div style="display:grid;place-items:center;height:min(220px,34vh);flex:1"><button class="b" style="width:min(90px,19vh);height:min(90px,19vh);border-radius:50%;background:radial-gradient(circle,#bff0f6,#3cbfd4);box-shadow:0 0 0 6px #fff;transition:transform 4s ease-in-out;touch-action:none"></button></div><p class="t" style="flex:1;text-align:center;font-family:Oliver;font-size:1.4em">הַחֲזִיקוּ לִשְׁאִיפָה</p></div>','נָשַׁמְתִּי');
    var b=v.querySelector('.b'),t=v.querySelector('.t'),n=0,R,p=new Promise(function(q){R=q}),down=0;
    City.keyHold(b);b.onpointerdown=function(e){b.setPointerCapture(e.pointerId);down=Date.now();b.style.transform='scale(2.1)';t.textContent='שְׁאִיפָה... 1, 2, 3, 4'};
    b.onpointerup=function(){var held=Date.now()-down;b.style.transform='scale(1)';if(held<3000){t.textContent='לְאַט יוֹתֵר... נַחֲזִיק עוֹד';g.sfx.soft();return}

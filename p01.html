@@ -22,7 +22,7 @@
 .binoc-on .cb-title,.binoc-on .cb-hand,.binoc-on .cb-ribbon,.binoc-on .cb-eng,.binoc-on .cb-why{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
 .binoc-on .cb-guide{top:auto!important;max-width:min(560px,92vw);font-size:.92em;bottom:calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}.binoc-on .cb-bubble{pointer-events:none;opacity:.94}
 /* טלפון לרוחב: גלילי המגילה דקים יותר כדי שהתוכן ייכנס למסך */
-@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{border-top-width:50px;border-bottom-width:50px;max-height:98dvh}}
+@media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}}
 </style></head><body>
 <script src="assets/core/city.js"></script>
 <script>
@@ -62,8 +62,8 @@ City.start({
     var done=new Promise(function(fin){
       function check(){var w=g.camera.toWorld(pos.x,pos.y),hit=null,best=99;
         PL.forEach(function(p){var d=Math.hypot(w.x-p[2],(w.y-p[3])*.8);if(d<6.5&&d<best){best=d;hit=p}});
-        peek.textContent=hit?hit[1]:'';
         if(hit&&order.indexOf(hit)>-1&&order.indexOf(hit)<cur)hit=null;
+        peek.textContent=hit?hit[1]:''; /* מקום שכבר נמצא – יש לו תווית, אין צורך בשם נוסף מתחת למשקפת */
         if(busy)return;
         if(hit&&hit===lastHit){if(hit!==wrong)hold++}else{hold=0;lastHit=hit;wrong=null}
         arc.setAttribute('stroke-dashoffset',188-188*Math.min(1,hold/45));
