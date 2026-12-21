@@ -79,6 +79,28 @@ function saveImage(url,name){var inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv
   var o=el('div','cb-save','<div class="in"><img alt="תְּעוּדָה" src="'+url+'"><p>לְחִיצָה אֲרֻכָּה עַל הַתְּעוּדָה – וּבוֹחֲרִים "שְׁמִירַת תְּמוּנָה"</p><button class="go">סְגִירָה</button></div>');
   o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
 function toast(t){var e=el('div','cb-toast',t);e.setAttribute('role','status');document.body.appendChild(e);setTimeout(e.remove.bind(e),2700)}
+/* נגישות: חלון קופץ = דיאלוג. הפוקוס נכנס פנימה, Tab נשאר בפנים, Escape סוגר (רק אם מותר לסגור), והפוקוס חוזר בסגירה */
+var FOC='a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select,[tabindex]:not([tabindex="-1"])',dlgN=0;
+function focusLost(){var a=document.activeElement;return !a||a===document.body||!a.isConnected}
+function dialog(v,box,close){
+  v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
+  var h=box.querySelector('h2,.vt,.big');if(h){if(!h.id)h.id='cb-dlg'+(++dlgN);v.setAttribute('aria-labelledby',h.id)}
+  [].forEach.call(box.querySelectorAll('img:not([alt])'),function(i){i.alt=''});
+  [].forEach.call(box.querySelectorAll('textarea,input:not([type=hidden])'),function(f){if(f.getAttribute('aria-label'))return;
+    var p=f.previousElementSibling;while(p&&p.tagName!=='P')p=p.previousElementSibling;if(p&&p.textContent.trim())f.setAttribute('aria-label',p.textContent.trim())});
+  var back=document.activeElement;box.setAttribute('tabindex','-1');
+  setTimeout(function(){if(document.body.contains(v)&&!v.contains(document.activeElement))try{box.focus({preventScroll:true})}catch(e){}},60);
+  function key(e){if(!document.body.contains(v)){removeEventListener('keydown',key,true);return}
+    var all=document.querySelectorAll('.cb-veil,.cb-intro');if(all[all.length-1]!==v)return;
+    if(e.key==='Escape'&&close){e.preventDefault();close();return}
+    if(e.key!=='Tab')return;
+    var f=[].filter.call(box.querySelectorAll(FOC),function(x){return x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'}),a=document.activeElement,i=f.indexOf(a);
+    if(!f.length){e.preventDefault();return}
+    if(!v.contains(a)||(e.shiftKey&&(i<=0))||(!e.shiftKey&&i===f.length-1)){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}}
+  addEventListener('keydown',key,true);
+  return function(){removeEventListener('keydown',key,true);
+    setTimeout(function(){if(!focusLost()||document.querySelector('.cb-veil'))return;
+      if(back&&back!==document.body&&document.body.contains(back))try{back.focus({preventScroll:true})}catch(e){}},0)}}
 function speak(text,lang){if(MUTE)return;try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';var vs=speechSynthesis.getVoices(),L=(u.lang||'').slice(0,2),v=vs.filter(function(x){return x.lang&&x.lang.replace('_','-').indexOf(u.lang)===0})[0]||vs.filter(function(x){return x.lang&&x.lang.indexOf(L)===0})[0];if(v)u.voice=v;else if(!vs.length){}u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* פילטרים של מכחול/כתם צבעי מים */
@@ -153,7 +175,7 @@ function start(cfg){
       [].forEach.call(world.querySelectorAll(WT),function(t){var r=t.getBoundingClientRect(),u=false;for(var i=0;i<cs.length;i++)if(hit(r,cs[i])){u=true;break}t.classList.toggle('cb-tuck',u)})},300)})();
   (function(){var had=false;new MutationObserver(function(){var has=!!document.querySelector('.cb-tray,.goldtray');if(has!==had){had=has;setTimeout(camera.refocus,30)}}).observe(document.body,{childList:true})})();
   /* למה? */
-  var why=el('button','cb-why','לָמָּה?');why.setAttribute('aria-label','למה '+cfg.place+'?');document.body.appendChild(why);
+  var why=el('button','cb-why','לָמָּה?');why.setAttribute('aria-label','לָמָּה? – '+cfg.place);document.body.appendChild(why);
   why.onclick=function(){Sfx.paper();openPanel('teal','<h2>'+cfg.why[0]+'</h2><div class="body"><p>'+cfg.why[1]+'</p>'+
     (cfg.quote?'<h3>מִן הַמְּקוֹרוֹת</h3><p class="quote">"'+cfg.quote[0]+'"<small>('+cfg.quote[1]+')</small></p>':'')+
     (cfg.ours?'<h3>בַּמִּלִּים שֶׁלָּנוּ</h3><p>'+cfg.ours+'</p>':'')+'</div>')};
@@ -172,7 +194,7 @@ function start(cfg){
   hand.style.width=cfg.hand.w||'30vw';if(cfg.hand.origin)hand.querySelector('img').style.transformOrigin=cfg.hand.origin;hand.style[cfg.hand.side||'right']=cfg.hand.off||'0';if(cfg.hand.maxw)hand.style.maxWidth=cfg.hand.maxw;
   document.body.appendChild(hand);
   /* הידיים חיות: לחיצה מניעה את היד ומפעילה את הכפולה */
-  var hImg=hand.querySelector('img');hImg.setAttribute('role','button');hImg.setAttribute('tabindex','0');hImg.setAttribute('aria-label','זֶה בַּיָּדַיִם שֶׁלִּי: '+cfg.mine);
+  var hImg=hand.querySelector('img');hImg.setAttribute('role','button');hImg.setAttribute('tabindex','0');hImg.alt='זֶה בַּיָּדַיִם שֶׁלִּי: '+cfg.mine;
   var MOV={
     lift:[{transform:'none'},{transform:'translateY(-14%) rotate(-4deg)',offset:.4},{transform:'translateY(-10%) rotate(3deg)',offset:.7},{transform:'none'}],
     peek:[{transform:'none'},{transform:'translateY(-22%) scale(1.06)',offset:.35},{transform:'translateY(-20%) scale(1.06)',offset:.75},{transform:'none'}],
@@ -215,7 +237,8 @@ function start(cfg){
   /* בועה עם כפתור = דיאלוג קצר (העולם מתעמעם מאחור); בועה בלי כפתור מתכווצת לניצוצי אחרי זמן קריאה או במגע בעולם */
   var dim=el('div','cb-dim');dim.setAttribute('data-nodrag','');document.body.appendChild(dim);var miniT=0;
   function miniLater(h){var len=String(h).replace(/<[^>]*>/g,'').length;miniT=setTimeout(function(){guide.classList.add('mini')},Math.max(4500,Math.min(12000,len*80)))}
-  var nzi=guide.querySelector('.nz');nzi.setAttribute('role','button');nzi.setAttribute('aria-label','מָה אָמְרָה נִיצוֹצִי?');
+  var nzi=guide.querySelector('.nz');nzi.setAttribute('role','button');nzi.setAttribute('tabindex','0');nzi.alt='מָה אָמְרָה נִיצוֹצִי?';nzi.removeAttribute('aria-label');
+  nzi.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nzi.onclick(e)}});
   nzi.onclick=function(e){e.stopPropagation();if(guide.classList.contains('mini')){guide.classList.remove('mini');clearTimeout(miniT);miniLater(bubble.textContent)}};
   addEventListener('pointerdown',function(e){if(dim.classList.contains('on')||guide.classList.contains('off'))return;var t=e.target;
     if(t.closest&&t.closest('.cb-guide,.cb-veil,.cb-intro'))return;if(bubble.querySelector('.go'))return;clearTimeout(miniT);guide.classList.add('mini')},true);
@@ -232,11 +255,12 @@ function start(cfg){
   if(matchMedia('(pointer:fine)').matches)addEventListener('mousemove',function(e){par(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)});
 
   function openPanel(color,html){var v=el('div','cb-veil');var s=el('div','panel '+color,'<button class="x" aria-label="סְגִירָה">✕</button>'+html);v.appendChild(s);document.body.appendChild(v);
-    function close(){v.remove()}s.querySelector('.x').onclick=close;v.addEventListener('click',function(e){if(e.target===v)close()});
-    addEventListener('keydown',function k(e){if(e.key==='Escape'){close();removeEventListener('keydown',k)}});v.close=close;return v}
+    var undo=dialog(v,s,function(){close()});function close(){v.remove();undo()}s.querySelector('.x').onclick=close;v.addEventListener('click',function(e){if(e.target===v)close()});
+    v.close=close;return v}
   function openScroll(html,opt){opt=opt||{};var v=el('div','cb-veil');var s=el('div','scroll'+(opt.tall?' tall':''),
       (opt.noclose?'':'<button class="x" aria-label="סגירה">✕</button>')+html);v.appendChild(s);document.body.appendChild(v);
-    function close(){v.remove();if(opt.onclose)opt.onclose()}
+    var undo=dialog(v,s,opt.noclose?null:function(){close()});
+    function close(){v.remove();undo();if(opt.onclose)opt.onclose()}
     if(!opt.noclose){s.querySelector('.x').onclick=close;v.addEventListener('click',function(e){if(e.target===v)close()})}
     var ta=s.querySelector('textarea,input.c');if(ta&&IDEAS[n])ideas(ta,IDEAS[n]);
     v.close=close;return v}
@@ -259,7 +283,9 @@ function start(cfg){
     say:function(html,btn){guide.classList.remove('off','mini');bubble.innerHTML=html;lastSay=html;Sfx.tick();Voice.play(bubble);clearTimeout(miniT);
       if(!btn){dim.classList.remove('on');miniLater(html);return Promise.resolve()}
       dim.classList.add('on');
-      return new Promise(function(r){var b=el('button','go',btn);bubble.appendChild(b);b.onclick=function(){Sfx.ok();dim.classList.remove('on');r()}})},
+      return new Promise(function(r){var b=el('button','go',btn);bubble.appendChild(b);b.onclick=function(){Sfx.ok();dim.classList.remove('on');r()};
+        /* מקלדת / קורא מסך: הכפתור היחיד שפעיל עכשיו מקבל את הפוקוס */
+        setTimeout(function(){if(document.body.contains(b)&&!document.querySelector('.cb-veil,.cb-intro'))try{b.focus({preventScroll:true})}catch(e){}},0)})},
     hush:function(){Voice.stop();guide.classList.add('off');dim.classList.remove('on');clearTimeout(miniT)},
     /* אלמנט בעולם במיקום באחוזים */
     put:function(node,x,y,w){if(typeof node==='string')node=el('div','w',node);else node.classList.add('w');node.style.left=x+'%';node.style.top=y+'%';
@@ -268,7 +294,8 @@ function start(cfg){
     bubble:function(html,x,y,cls){var b=el('div','wb'+(cls?' '+cls:''),html);b.style.left=x+'%';b.style.top=y+'%';world.appendChild(b);return b},
     tag:function(html,x,y,cls){var b=el('div','tag'+(cls?' '+cls:''),html);b.style.left=x+'%';b.style.top=y+'%';world.appendChild(b);return b},
     /* נקודה לחיצה בעולם; מחזירה את האלמנט. r באחוזי רוחב */
-    hot:function(x,y,r,fn,ring){var h=el('button','hot'+(ring?' ring':''));h.style.left=x+'%';h.style.top=y+'%';h.style.width=h.style.height=(2*r)+'em';
+    hot:function(x,y,r,fn,ring,label){var h=el('button','hot'+(ring?' ring':''));h.type='button';
+      if(fn){h.setAttribute('aria-label',label||'כָּאן')}else{h.setAttribute('aria-hidden','true');h.tabIndex=-1}h.style.left=x+'%';h.style.top=y+'%';h.style.width=h.style.height=(2*r)+'em';
       h.onclick=function(e){fn&&fn(e,h)};world.appendChild(h);return h},
     /* מדבקה (תמונה מרובעת) שנדבקת בעולם */
     sticker:function(src,x,y,w,label){var s=el('div','sticker-img peel','<img src="'+src+'" alt="'+(label||'')+'">');s.style.left=x+'%';s.style.top=y+'%';
@@ -277,7 +304,8 @@ function start(cfg){
     choose:function(options,opt){opt=opt||{};var tray=el('div','cb-tray');tray.setAttribute('data-nodrag','');document.body.appendChild(tray);
       return new Promise(function(res){options.forEach(function(o,i){var b=el('button','stk',o.html);if(opt.nums)b.insertAdjacentHTML('afterbegin','<span class="num">'+(i+1)+'</span>');
         b.onclick=function(){if(o.ok===false){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');Sfx.soft();if(o.hint)api.say(o.hint);return}
-          b.classList.add('ok');Sfx.ok();setTimeout(function(){tray.remove();res(o)},opt.keep||380)};tray.appendChild(b)})})},
+          b.classList.add('ok');Sfx.ok();setTimeout(function(){tray.remove();res(o)},opt.keep||380)};tray.appendChild(b)});
+        tray.setAttribute('role','group');[].forEach.call(tray.querySelectorAll('img:not([alt])'),function(i){i.alt=''});setTimeout(function(){var f=tray.querySelector('button');if(f&&focusLost()&&!document.querySelector('.cb-veil,.cb-intro'))try{f.focus({preventScroll:true})}catch(e){}},0)})},
     /* שעון משחק (לא חוסם): מחזיר {stop()→שניות, over, add(n)} */
     timer:function(sec,icon){var hud=el('div','stormhud solo','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+sec+'</b></span>'+(icon?'<span class="ct"></span>':''));
       hud.setAttribute('data-nodrag','');document.body.appendChild(hud);var t0=Date.now(),T={over:false,hud:hud,
@@ -319,7 +347,7 @@ function start(cfg){
         var b=v.querySelector('.btns');b.innerHTML='';
         var next=n<12?'<a class="go" href="'+BASE+'p'+String(n+1).padStart(2,'0')+'.html">אֶל '+PLACES[n]+' ←</a>':'';
         b.innerHTML='<a class="go pink" href="'+BASE+'index.html">לְעִיר הַלֵּב</a>'+next;
-        sparks(innerWidth/2,innerHeight/2,30);setTimeout(Sfx.chime,300);res();
+        sparks(innerWidth/2,innerHeight/2,30);setTimeout(Sfx.chime,300);try{b.querySelector('a').focus({preventScroll:true})}catch(e){}res();
       };
     });
   }
@@ -332,7 +360,7 @@ function start(cfg){
     '<p class="intro-p">'+cfg.intro+'</p>'+
     '<button class="cb-listen" type="button">'+ic('sound')+' הַקְשִׁיבוּ</button><small class="cb-credit" dir="ltr">Music: “Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com) · CC BY 4.0</small>'+
     '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button><br><a class="tocity" href="'+BASE+'index.html">'+ic('tower')+' לְכָל עִיר הַלֵּב</a></div>');
-  document.body.appendChild(intro);
+  document.body.appendChild(intro);dialog(intro,intro.querySelector('.card'),null);
   (function(){var l=intro.querySelector('.cb-listen');l.style.visibility='hidden';Voice.load().then(function(m){if(Voice.has(intro.querySelector('.intro-p'),m))l.style.visibility=''});l.onclick=function(){ctx();Voice.play(intro.querySelector('.intro-p'))}})();
   /* חזרה אחרי רענון: אם המשחק כבר הושלם (ב-6 השעות האחרונות) ולא נחתם – ממשיכים ישר לחתימה */
   (function(){var ck=Store.get().ck;if(!ck||ck.n!==n||Date.now()-ck.t>6*36e5)return;
@@ -349,9 +377,10 @@ function start(cfg){
       '<video src="'+src+'" controls playsinline preload="metadata"></video><div class="btns"><button class="go pink" data-x>סְגִירָה וּמַתְחִילִים ←</button></div>'+
       '<button class="vx" data-x aria-label="סְגִירַת הַסִּרְטוֹן">✕</button></div>');
       v.setAttribute('data-nodrag','');document.body.appendChild(v);var vd=v.querySelector('video');
+      var vundo=dialog(v,v.querySelector('.scroll'),function(){v.querySelector('[data-x]').click()});
       vd.addEventListener('error',function(){v.remove()});
       var p=vd.play();if(p&&p.catch)p.catch(function(){});
-      [].forEach.call(v.querySelectorAll('[data-x]'),function(b){b.onclick=function(){try{vd.pause()}catch(x){}v.style.transition='opacity .3s';v.style.opacity=0;setTimeout(v.remove.bind(v),300)}});
+      [].forEach.call(v.querySelectorAll('[data-x]'),function(b){b.onclick=function(){try{vd.pause()}catch(x){}v.style.transition='opacity .3s';v.style.opacity=0;setTimeout(function(){v.remove();vundo();setTimeout(function(){if(document.body.contains(intro)&&!document.querySelector('.cb-veil'))try{intro.querySelector('button.go').focus({preventScroll:true})}catch(e){}},10)},300)}});
       var w=el('button','vagain',ic('binoculars')+' לַסִּרְטוֹן');w.onclick=show;var c=intro.querySelector('.tocity');if(c&&!intro.querySelector('.vagain'))c.parentNode.insertBefore(w,c)}
     if(VIDEOS.indexOf(n)>=0)setTimeout(show,250)})();
   intro.querySelector('button.go:not(.resume)').onclick=function(){ctx();if(api.resume==null)Store.set(function(s){if(s.ck&&s.ck.n===n)delete s.ck});Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;

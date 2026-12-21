@@ -35,6 +35,11 @@ City.start({
       if(q[2].tap){await g.focus(Math.max(20,Math.min(80,q[2].tap[0]+(q[2].tap[0]>50?-12:12))),q[2].tap[1],1);
         await new Promise(function(res){g.say('<b>חִידָה '+(i+1)+'/'+QQ.length+'</b> '+st+'<br>'+q[0]+' <small>(הַקִּישׁוּ בַּתְּמוּנָה)</small>');
           var t=q[2].tap,miss=0,cover=g.el('div','');cover.style.cssText='position:absolute;inset:0';g.world.appendChild(cover);
+          /* מקלדת: Enter/רווח על התמונה מראה את המקום (העיגול הזוהר) ומסמן את החידה כפתורה */
+          cover.tabIndex=0;cover.setAttribute('role','button');cover.setAttribute('aria-label','הַתְּמוּנָה – Enter מַרְאֶה אֶת הַתְּשׁוּבָה');
+          cover.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(cover.dataset.k)return;cover.dataset.k=1;
+            var h=g.hot(t[0],t[1],t[2],null,true);h.style.pointerEvents='none';setTimeout(function(){h.remove();cover.remove();res()},1200)});
+          setTimeout(function(){if(cover.isConnected&&(document.activeElement===document.body||!document.activeElement))try{cover.focus({preventScroll:true})}catch(e){}},0);
           cover.onclick=function(e){var w=g.camera.toWorld(e.clientX,e.clientY);if(Math.hypot(w.x-t[0],(w.y-t[1])*.62)<t[2]){cover.remove();res()}else{g.sfx.soft();miss++;
             g.toast(miss===1?'לֹא שָׁם... הִסְתַּכְּלוּ עַל הַפָּנִים שֶׁל כֻּלָּם':'הִנֵּה רֶמֶז – חַפְּשׂוּ בָּעִגּוּל הַזּוֹהֵר');if(miss===2){var h=g.hot(t[0],t[1],t[2],null,true);h.style.pointerEvents='none';setTimeout(function(){h.remove()},2500)}}}});
         var p=g.camera.toScreen(q[2].tap[0],q[2].tap[1]);g.sparks(p.x,p.y,12);
@@ -89,7 +94,7 @@ function pot(g){return new Promise(function(done){
       var k=Math.min(1,turn/NEED);pm.style.width=(100-k*80)+'%';bb.style.opacity=1-k*.75;
       if(Date.now()-lastPuff>450){lastPuff=Date.now();puff();g.sfx.note(300+k*300)}
       if(turn>NEED&&!pt.dataset.ok){pt.dataset.ok=1;g.sfx.chime();v.querySelector('.pq').innerHTML='<b>יוֹפִי!</b> הַסִּיר נִרְגַּע קְצָת. אֲבָל כְּדֵי שֶׁהָאֵדִים יֵצְאוּ בֶּאֱמֶת – מְסַפְּרִים לְמִישֶׁהוּ:';
-        var w=v.querySelector('.wr');w.style.display='block';stb.remove();setTimeout(function(){w.scrollIntoView({block:'nearest',behavior:'smooth'})},200)}}last=a}
+        var w=v.querySelector('.wr');w.style.display='block';var hadF=document.activeElement===stb;stb.remove();if(hadF)try{w.querySelector('.chip').focus({preventScroll:true})}catch(e){}setTimeout(function(){w.scrollIntoView({block:'nearest',behavior:'smooth'})},200)}}last=a}
   pt.onpointerup=pt.onpointercancel=function(){last=null;sp.classList.remove('held')};
   [].forEach.call(v.querySelectorAll('.chip'),function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
     if(on){puff(b.textContent);g.sfx.chime();var w=parseFloat(pm.style.width||'100');pm.style.width=Math.max(0,w-15)+'%'}else g.sfx.tick()}});

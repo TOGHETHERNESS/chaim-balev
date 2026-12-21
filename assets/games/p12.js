@@ -27,7 +27,7 @@ City.start({
       await g.focus(f[0]<55?32:78,66,1.5);
       await new Promise(function(res){var wrongs=0;g.say('<b>'+(i+1)+'/9</b> '+f[3]);
         var hs=F.filter(function(x){return !x.ok}).map(function(x){return g.hot(x[0],x[1],2.4,function(e,h){
-          if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{wrongs++;miss++;g.sfx.soft();g.toast(wrongs>1?'רֶמֶז: זֶה '+f[2]:'זֶה '+x[2]+' – לֹא הַתַּפְקִיד שֶׁלּוֹ')}})})});
+          if(x===f){x.ok=1;hs.forEach(function(k){k.remove()});res()}else{wrongs++;miss++;g.sfx.soft();g.toast(wrongs>1?'רֶמֶז: זֶה '+f[2]:'זֶה '+x[2]+' – לֹא הַתַּפְקִיד שֶׁלּוֹ')}},false,x[2])})});
       /* המדליה עפה מהיד אל הרגש */
       var hand=document.querySelector('.cb-hand img'),hr=hand?hand.getBoundingClientRect():{left:innerWidth-80,top:innerHeight-120,width:60,height:60},to=g.camera.toScreen(f[0],f[1]);
       var md=g.el('img','flymedal');md.src=g.A('ic/medal.webp');md.alt='';md.style.left=(hr.left+hr.width*.5)+'px';md.style.top=(hr.top+hr.height*.3)+'px';document.body.appendChild(md);

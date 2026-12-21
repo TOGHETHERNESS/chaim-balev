@@ -38,7 +38,7 @@ function pullLever(g){return new Promise(function(done){
   var fails=0;
   /* חלופה: מקש (רווח / Enter / חץ למטה) או – אחרי שני נסיונות קצרים – הקשה אחת מושכת עד הסוף */
   function auto(){st=0;dy=need();hb.style.transition='transform .35s';hb.style.transform='translateY('+dy+'px) rotate(10deg)';g.sfx.tick();setTimeout(up,380)}
-  function key(e){if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();if(st==null)auto()}}
+  function key(e){if(e.target&&e.target.closest&&e.target.closest('button,a[href],input,textarea,select,[role=button]')&&e.key!=='ArrowDown')return;if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();if(st==null)auto()}}
   addEventListener('keydown',key);
   function up(){if(st==null)return;if(dy<need()&&dy<=5&&fails>=2){auto();return}var ok=dy>=need();st=null;delete hb.dataset.click;hb.style.transition='transform .45s cubic-bezier(.3,1.6,.5,1)';hb.style.transform='';
     if(ok){off();g.sfx.ok();setTimeout(function(){hb.style.transition='';done()},300)}else{fails++;tip.style.opacity=1;if(dy>5)g.toast('חָזָק יוֹתֵר – עַד לְמַטָּה!');else if(fails>=2)g.toast('אֶפְשָׁר גַּם לְהַקִּישׁ פַּעַם אַחַת עַל הַיָּדִית')}}
@@ -115,10 +115,14 @@ var ACT={
  draw:function(g){var v=panel(g,'בְּצִיּוּר','<p>צַיְּרוּ אֶת הָרֶגֶשׁ: אֵיזֶה צֶבַע יֵשׁ לוֹ? אֵיזוֹ צוּרָה? צַיְּרוּ עַד שֶׁהוּא נִרְגָּע.</p><div class="cols" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.3em 0"></div><canvas style="width:100%;height:190px;background:#fffdf6;border-radius:10px;touch-action:none"></canvas>','צִיַּרְתִּי');
    var cv=v.querySelector('canvas'),x=cv.getContext('2d'),r={width:cv.offsetWidth,height:cv.offsetHeight};cv.width=r.width*2;cv.height=r.height*2;x.scale(2,2);x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#e53935';var ink=0,last,R,p=new Promise(function(q){R=q}),er=false,cols=v.querySelector('.cols'),btns=[];
    function sel(b){btns.forEach(function(o){o.style.boxShadow=o===b?'0 0 0 3px #fff,0 0 0 6px #3d2f6b':'0 0 0 3px #fff';o.setAttribute('aria-pressed',o===b)})}
-   ['#e53935','#2f7fd6','#f5c518','#43a047','#8e5bd0'].forEach(function(c,i){var b=g.el('button','');b.style.cssText='width:34px;height:34px;border-radius:50%;background:'+c;b.setAttribute('aria-label','צֶבַע '+(i+1));b.onclick=function(){er=false;x.strokeStyle=c;sel(b)};cols.appendChild(b);btns.push(b)});
-   var eb=g.el('button','stk','מַחַק');eb.style.cssText='height:34px;padding:0 .8em;border-radius:17px;background:#fff;color:#3d2f6b;font-size:.95em';eb.onclick=function(){er=true;sel(eb)};cols.appendChild(eb);btns.push(eb);
-   var cb=g.el('button','stk','נִקּוּי הַכֹּל');cb.style.cssText='height:34px;padding:0 .8em;border-radius:17px;font-size:.95em';cb.onclick=function(){x.clearRect(0,0,cv.width,cv.height);g.sfx.tick()};cols.appendChild(cb);
+   [['#e53935','אָדֹם'],['#2f7fd6','כָּחֹל'],['#f5c518','צָהֹב'],['#43a047','יָרֹק'],['#8e5bd0','סָגֹל']].forEach(function(cn){var c=cn[0],b=g.el('button','');b.type='button';b.style.cssText='width:44px;height:44px;border-radius:50%;background:'+c;b.setAttribute('aria-label','צֶבַע '+cn[1]);b.onclick=function(){er=false;x.strokeStyle=c;sel(b)};cols.appendChild(b);btns.push(b)});
+   var eb=g.el('button','stk','מַחַק');eb.style.cssText='height:44px;padding:0 .8em;border-radius:22px;background:#fff;color:#3d2f6b;font-size:.95em';eb.onclick=function(){er=true;sel(eb)};cols.appendChild(eb);btns.push(eb);
+   var cb=g.el('button','stk','נִקּוּי הַכֹּל');cb.style.cssText='height:44px;padding:0 .8em;border-radius:22px;font-size:.95em';cb.onclick=function(){x.clearRect(0,0,cv.width,cv.height);g.sfx.tick()};cols.appendChild(cb);
    sel(btns[0]);
+   /* מקלדת: חצים מציירים על הלוח */
+   cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','לוּחַ צִיּוּר – אֶפְשָׁר לְצַיֵּר גַּם בַּחִצִּים');var kp=[r.width/2,r.height/2];
+   cv.addEventListener('keydown',function(e){var K={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(!K)return;e.preventDefault();
+     var q=[Math.max(6,Math.min(r.width-6,kp[0]+K[0])),Math.max(6,Math.min(r.height-6,kp[1]+K[1]))];x.save();if(er){x.globalCompositeOperation='destination-out';x.lineWidth=26}x.beginPath();x.moveTo(kp[0],kp[1]);x.lineTo(q[0],q[1]);x.stroke();x.restore();if(!er)ink+=Math.hypot(q[0]-kp[0],q[1]-kp[1]);kp=q;if(ink>500&&!p.on){p.on=1;enable(v).then(R)}});
    cv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);var b=cv.getBoundingClientRect();last=[e.clientX-b.left,e.clientY-b.top]};
    cv.onpointermove=function(e){if(!last)return;var b=cv.getBoundingClientRect(),q=[e.clientX-b.left,e.clientY-b.top];x.save();if(er){x.globalCompositeOperation='destination-out';x.lineWidth=26}x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(q[0],q[1]);x.stroke();x.restore();
      if(!er)ink+=Math.hypot(q[0]-last[0],q[1]-last[1]);last=q;if(ink>500&&!p.on){p.on=1;enable(v).then(R)}};
@@ -146,7 +150,7 @@ var ACT={
      if(!played++)enable(v).then(R)};
    return p},
  music:function(g){var v=panel(g,'בְּמוּזִיקָה','<p>נַגְּנוּ מַנְגִּינָה רְגוּעָה (8 תָּוִים) וְזַמְזְמוּ אִתָּהּ:</p><div class="keys" style="display:flex;gap:8px;direction:ltr;justify-content:center;margin:.6em 0"></div><p style="text-align:center">'+g.ic('note')+' <b class="c">0</b>/8</p>','זִמְזַמְתִּי');
-   var n=0,R,p=new Promise(function(q){R=q});[[262,'#e53935'],[294,'#fb8c00'],[330,'#f5c518'],[392,'#43a047'],[440,'#2f7fd6'],[523,'#8e5bd0']].forEach(function(k){var b=g.el('button','');b.style.cssText='width:44px;height:120px;border-radius:10px;background:'+k[1]+';box-shadow:0 4px 0 rgba(0,0,0,.25)';
+   var n=0,R,p=new Promise(function(q){R=q});[[262,'#e53935'],[294,'#fb8c00'],[330,'#f5c518'],[392,'#43a047'],[440,'#2f7fd6'],[523,'#8e5bd0']].forEach(function(k,ki){var b=g.el('button','');b.type='button';b.setAttribute('aria-label','תּוֹ '+(ki+1));b.style.cssText='width:44px;height:120px;border-radius:10px;background:'+k[1]+';box-shadow:0 4px 0 rgba(0,0,0,.25)';
      b.onclick=function(){g.sfx.note(k[0]);b.animate([{transform:'translateY(4px)'},{transform:'none'}],{duration:200});if(n<8){n++;v.querySelector('.c').textContent=n;if(n===8)enable(v).then(R)}};v.querySelector('.keys').appendChild(b)});return p},
  nature:function(g){var v=panel(g,'בַּטֶּבַע','<p>רוּחַ נְעִימָה נוֹשֶׁבֶת בַּגַּן. תִּפְסוּ 6 עֲלִים שֶׁעָפִים בָּרוּחַ:</p><div class="sk" style="position:relative;height:210px;border-radius:12px;overflow:hidden;background:url('+g.A('album/pano04.webp')+') 80% 30%/260% auto"></div>','הִסְתַּכַּלְתִּי');
    var n=0,R,p=new Promise(function(q){R=q}),sk=v.querySelector('.sk');
@@ -155,7 +159,7 @@ var ACT={
      a.onfinish=function(){l.remove()};l.onclick=function(){l.remove();n++;g.sfx.note(500+n*50);if(n===6){enable(v).then(R)}}}
    leaf();var t=setInterval(function(){if(n>=6)clearInterval(t);else leaf()},1100);return p},
  breath:function(g){var v=panel(g,'בְּפִנָּה שְׁקֵטָה','<p>שְׁלוֹשׁ נְשִׁימוֹת: לוֹחֲצִים וּמַחֲזִיקִים עַל הָעִגּוּל בִּזְמַן שֶׁהוּא גָּדֵל (שְׁאִיפָה), וּמַרְפִּים כְּשֶׁהוּא קָטֵן (נְשִׁיפָה).</p><div style="display:grid;place-items:center;height:220px"><button class="b" style="width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#bff0f6,#3cbfd4);box-shadow:0 0 0 6px #fff;transition:transform 4s ease-in-out;touch-action:none"></button></div><p class="t" style="text-align:center;font-family:Oliver;font-size:1.4em">הַחֲזִיקוּ לִשְׁאִיפָה</p>','נָשַׁמְתִּי');
-   var b=v.querySelector('.b'),t=v.querySelector('.t'),n=0,R,p=new Promise(function(q){R=q}),down=0;
+   var b=v.querySelector('.b'),t=v.querySelector('.t'),n=0,R,p=new Promise(function(q){R=q}),down=0;b.setAttribute('aria-label','נְשִׁימָה: לוֹחֲצִים וּמַחֲזִיקִים (גַּם רֶוַח אוֹ Enter)');
    City.keyHold(b);b.onpointerdown=function(e){b.setPointerCapture(e.pointerId);down=Date.now();b.style.transform='scale(2.1)';t.textContent='שְׁאִיפָה... 1, 2, 3, 4'};
    b.onpointerup=function(){var held=Date.now()-down;b.style.transform='scale(1)';if(held<3000){t.textContent='לְאַט יוֹתֵר... נַחֲזִיק עוֹד';g.sfx.soft();return}
      n++;t.textContent='נְשִׁיפָה... ('+n+'/3)';g.sfx.note(392);if(n===3){t.textContent='<span class=en>I feel calm now.</span>';t.innerHTML='עַכְשָׁיו אֲנִי רָגוּעַ/ה · <span class="en">I feel calm now.</span>';enable(v).then(R)}};return p},
