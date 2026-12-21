@@ -537,3 +537,4 @@ button.go,a.go{min-height:44px;box-sizing:border-box}
   .scroll .body{min-height:3em}
   .scroll .sign{height:72px}
 }
+body:has(.cb-tray,.goldtray) .cb-mute{visibility:hidden}
