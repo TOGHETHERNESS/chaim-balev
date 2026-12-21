@@ -18,6 +18,10 @@ async function run(file, devName) {
   const DEV = {iphone: devices['iPhone 13'], ipad: devices['iPad (gen 7)'], ipadland: devices['iPad (gen 7) landscape'], se: devices['iPhone SE'], phoneland: devices['iPhone 13 landscape']};
   const ctx = await browser.newContext(mobile ? {...DEV[devName]} : {viewport: {width: 1366, height: 820}});
   const page = await ctx.newPage();
+  if (process.env.HARVEST) { await page.exposeFunction('__hv', (k, h) => fs.appendFileSync(process.env.HARVEST, JSON.stringify({file, k, h}) + '\n'));
+    await page.addInitScript(() => { const seen = new Set(); const grab = () => { const b = document.querySelector('.cb-bubble'); if (b) { const c = b.cloneNode(true); c.querySelectorAll('button').forEach(x => x.remove()); const h = c.innerHTML; if (h && !seen.has(h)) { seen.add(h); window.__hv('say', h); } }
+      const ip = document.querySelector('.cb-intro .intro-p'); if (ip && !seen.has('I' + ip.innerHTML)) { seen.add('I' + ip.innerHTML); window.__hv('intro', ip.innerHTML); } };
+      new MutationObserver(grab).observe(document, {subtree: true, childList: true, characterData: true}); }); }
   const R = {file, dev: devName, errors: [], taps: [], net: [], ov: [], done: false, steps: 0, log: []};
   const OVK = new Set();
   const checkOv = async (lbl) => { if (process.env.NOOV) return; let o = []; try { o = await page.evaluate(`(${DETECT})()`); } catch (e) { return; }
