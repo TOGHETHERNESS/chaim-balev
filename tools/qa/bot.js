@@ -28,6 +28,7 @@ async function run(file, devName) {
   page.on('pageerror', e => R.errors.push('pageerror: ' + e.message));
   page.on('response', r => { if (r.status() >= 400) R.net.push(r.status() + ' ' + r.url().replace(BASE, '')); });
   page.on('requestfailed', r => R.net.push('failed ' + r.url().replace(BASE, '')));
+  if (process.env.RND) await page.addInitScript(r => { Math.random = () => r; }, +process.env.RND); /* בדיקה דטרמיניסטית */
   await page.goto(BASE + file);
   await page.evaluate(() => { try { localStorage.clear(); localStorage.setItem('chaimbalev.mute', '1'); sessionStorage.clear(); } catch (e) {} });
   await page.reload();
@@ -109,7 +110,7 @@ async function run(file, devName) {
     if (h2 === 'בציור') { const b = await boxOf(await page.$('.cb-veil canvas')); const pts = []; for (let i = 0; i < 30; i++) pts.push([b.x + 20 + (i % 2) * (b.width - 40), b.y + 20 + i * 5]); await drag(pts, 10); }
     if (h2 === 'בתנועה') { const bs = await page.$$('.cb-veil .mv .stk'); for (let i = 0; i < 3; i++) await tap(bs[i], 'p04-move'); await tap(await page.$('.cb-veil .go2'), 'p04-go'); await page.waitForFunction(() => { const b = document.querySelector('.cb-veil button[data-ok]'); return b && !b.disabled; }, null, {timeout: 30000}).catch(() => {}); }
     if (h2 === 'במוזיקה') { for (let i = 0; i < 8; i++) { await tap((await page.$$('.cb-veil .keys button'))[i % 6], 'p04-key'); await sleep(120); } }
-    if (h2 === 'בטבע') { for (let k = 0; k < 40; k++) { const l = await page.$('.cb-veil .sk button'); if (l) { const b = await boxOf(l); if (b && b.x > 0) { if (mobile) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); } } await sleep(300); const ok = await page.$('.cb-veil button[data-ok]:not([disabled])'); if (ok) break; } }
+    if (h2 === 'בטבע') { if (process.env.DBG) console.log('nature', await page.evaluate(() => [...document.querySelectorAll('.cb-veil .sk button')].map(b => JSON.stringify(b.getBoundingClientRect())).join(' '))); for (let k = 0; k < 40; k++) { const l = await page.$('.cb-veil .sk button'); if (l) { const b = await boxOf(l); if (b && b.x > 0) { if (mobile) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); } } await sleep(300); const ok = await page.$('.cb-veil button[data-ok]:not([disabled])'); if (ok) break; } }
     if (h2 === 'בפינה שקטה') { const b = await boxOf(await page.$('.cb-veil .b')); for (let i = 0; i < 3; i++) { await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await sleep(3300); await page.mouse.up(); await sleep(300); } }
     if (h2 === 'עם חבר/ה') { await tap(await vis('.cb-veil .a .stk'), 'p04-friend'); }
     /* p05 זכוכית מגדלת */
