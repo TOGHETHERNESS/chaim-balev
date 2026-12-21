@@ -16,7 +16,9 @@ City.start({
   declaration:'אֲנִי הַמְּפַקֵּד/ת שֶׁל הַלֵּב שֶׁלִּי, וְאַמְשִׁיךְ לְהוֹבִיל אוֹתוֹ לְטוֹב.',
   nitz:[76.5,10,2],
   game: async function(g){
+    var stg=typeof g.resume==='number'?g.resume:0;
     /* מדליות התפקיד: לכל רגש יש תפקיד – והמפקד/ת מעניק/ה לו מדליה. נגד השעון */
+    if(stg<1){
     await g.say('כָּל רֶגֶשׁ הוּא חַיָּל עִם <b>תַּפְקִיד</b> חָשׁוּב! אֲנִי אֲתָאֵר תַּפְקִיד – וְאַתֶּם תַּקִּישׁוּ עַל הָרֶגֶשׁ שֶׁעוֹשֶׂה אוֹתוֹ, וְהוּא יְקַבֵּל מֵדַלְיָה. יֵשׁ לָכֶם 90 שְׁנִיּוֹת!','מַתְחִילִים '+g.ic('medal'));
     var order=g.shuffle(F),TIME=90,t0=Date.now(),miss=0;
     var hud=g.el('div','stormhud solo','<span class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="r" cx="22" cy="22" r="18"/></svg><b>'+TIME+'</b></span><span class="ct">0/9 '+g.ic('medal')+'</span>');document.body.appendChild(hud);
@@ -36,9 +38,11 @@ City.start({
     clearInterval(tk);var sec=Math.round((Date.now()-t0)/1000);hud.remove();
     await g.say(sec<=TIME?'<b>מְפַקֵּד/ת מְהִירָה!</b> חִלַּקְתֶּם 9 מֵדַלְיוֹת תּוֹךְ '+sec+' שְׁנִיּוֹת'+(miss?'':' – בְּלִי טָעוּת אַחַת')+'. אֵין רֶגֶשׁ "רַע": לְכָל אֶחָד תַּפְקִיד – וְהַמְּפַקֵּד/ת מַחְלִיט/ה מָה עוֹשִׂים אִתּוֹ.':'<b>כָּל הַכָּבוֹד!</b> לְכָל רֶגֶשׁ יֵשׁ תַּפְקִיד – וְהַמְּפַקֵּד/ת מַחְלִיט/ה מָה עוֹשִׂים אִתּוֹ.','הַמְשֵׁךְ');
     g.toast('כָּל הָרְגָשׁוֹת מַצְדִּיעִים!');g.sfx.chime();
+    g.mark(1)}else{F.forEach(function(f){g.put('<img src="'+g.A('ic/medal.webp')+'" alt="מֵדַלְיָה" style="width:100%;display:block">',f[0]+1.2,f[1]+1,2.2);g.tag(f[2],f[0]+(f[0]<55?3:-3),f[1]+8,'pink')});}
     await g.focus(56,30,1.5);
     await g.say('וְעַכְשָׁיו – חַיַּל הָאוֹר וְחַיֶּלֶת הָאוֹר מַצְדִּיעִים לָכֶם לְיַד דּוּכַן הַנְּאוּם. הִגִּיעַ הַזְּמַן לִתְעוּדָה!','לַתְּעוּדָה '+g.ic('medal'));
     g.hush();
+    if(stg<2){
     var st=g.store.get();
     await new Promise(function(r){var v=g.scroll('<h2>לִפְנֵי הַתְּעוּדָה</h2><div class="body">'+
       '<p>שֵׁם הַמְּפַקֵּד/ת:</p><input class="nm" maxlength="24" value="'+(st.name||'').replace(/[&"<>]/g,function(c){return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]})+'" style="width:100%;font:inherit;font-size:1.2em;border:0;border-bottom:2px dashed #3d2f6b;background:rgba(255,255,255,.45)">'+
@@ -48,6 +52,7 @@ City.start({
       var gg=st.g||'';[].forEach.call(v.querySelectorAll('.gsel .chip'),function(c){c.onclick=function(){gg=c.dataset.g;[].forEach.call(v.querySelectorAll('.gsel .chip'),function(o){o.setAttribute('aria-pressed',o===c)})}});
       v.querySelector('[data-ok]').onclick=function(){var nm=v.querySelector('.nm').value.trim();if(!nm){g.toast('כִּתְבוּ אֶת שִׁמְכֶם');return}
         g.store.set(function(s){s.name=nm;s.cls=v.querySelector('.cl').value.trim();if(gg)s.g=gg;});v.close();r()}});
+    g.mark(2)}
     /* מסמנים את המקום הזה כחתום כבר עכשיו? לא – חותמים בסוף. מציגים תעודה עם דרגה וחותמת */
     await new Promise(function(r){var v=g.scroll('<h2>טֶקֶס הַדַּרְגּוֹת</h2><div class="body"><canvas class="ct" style="width:100%;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25)"></canvas>'+
       '<div style="display:flex;gap:10px;justify-content:center;margin-top:.6em;flex-wrap:wrap"><button class="stk rk"><img src="'+g.A('ic/rank.webp')+'" style="width:56px;display:block;margin:auto">הַדַּרְגָּה</button>'+

@@ -14,7 +14,9 @@ City.start({
   declaration:'אֶבְחַר בִּנְעִימוּת וּבְסַבְלָנוּת, כִּי דְּבָרִים טוֹבִים צוֹמְחִים לְאַט.',
   nitz:[47.5,37,1.8],
   game: async function(g){
+    var stg=typeof g.resume==='number'?g.resume:0;
     /* הסיפור בקצרה – ואז משחק זיכרון: מצב מרגיז ↔ תגובה סבלנית. כל זוג = פרי על עץ הסבלנות */
+    if(stg<1){
     await g.focus(45,33,1.6);
     var b=g.bubble(g.ic('feel:anger').replace('class="ic"','class="ic big"'),42.2,21);
     await g.say('אִישׁ אֶחָד הִתְעָרֵב שֶׁיַּצְלִיחַ לְהַרְגִּיז אֶת <b>הִלֵּל הַזָּקֵן</b>. שׁוּב וָשׁוּב דָּפַק בַּדֶּלֶת וְשָׁאַל שְׁאֵלוֹת מְשֻׁנּוֹת – בְּכַוָּנָה!','וּמָה הִלֵּל?');b.remove();
@@ -23,10 +25,13 @@ City.start({
     await g.focus(50.9,62,1.3);
     var mm=await memory(g),tries=mm.tries,stars=tries<=9?3:tries<=13?2:1;
     await g.say('מְצָאתֶם אֶת כָּל 6 הַזּוּגוֹת ב-'+tries+' נִסְיוֹנוֹת'+(mm.sec<=100?' וְתוֹךְ '+mm.sec+' שְׁנִיּוֹת':'')+'! '+Array(stars+1).join(g.ic('star'))+'<br> מִשְׂחַק זִכָּרוֹן דּוֹרֵשׁ סַבְלָנוּת – לְחַכּוֹת, לִזְכֹּר וְלֹא לְמַהֵר. בְּדִיּוּק כְּמוֹ הִלֵּל.','לְהַשְׁקוֹת אֶת הָעֵץ');
+    g.mark(1)}
+    if(stg<2){
     await water(g);
     FRUIT.forEach(function(f,k){setTimeout(function(){var fr=g.put('<img src="'+g.A('city/fruit/f'+(k+1)+'.webp')+'" alt="" style="width:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))">',f[0],f[1],3.2);fr.classList.add('peel');g.sfx.note(520+k*70)},k*260)});
     await g.wait(1800);g.sparks&&g.sparks(50.9,62);g.toast('עֵץ הַסַּבְלָנוּת נָתַן פֵּרוֹת!');
     await g.say('סַבְלָנוּת לֹא אוֹמֶרֶת לְהַסְכִּים שֶׁיִּפְגְּעוּ בָּנוּ: אִם מַמְשִׁיכִים לִפְגֹּעַ – מְסַפְּרִים לִמְבֻגָּר.','לַפְּרִי שֶׁלִּי');
+    g.mark(2)}else{FRUIT.forEach(function(f,k){var fr=g.put('<img src="'+g.A('city/fruit/f'+(k+1)+'.webp')+'" alt="" style="width:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))">',f[0],f[1],3.2);fr.classList.add('peel')});await g.focus(50.9,62,1.3);}
     g.hush();
     await new Promise(function(r){var v=g.scroll('<h2>הַפְּרִי שֶׁלִּי</h2><div class="body"><p>מָתַי הֱיִיתֶם סַבְלָנִיִּים הַשָּׁבוּעַ? כִּתְבוּ בְּתוֹךְ הַפְּרִי:</p>'+
       '<div style="display:grid;place-items:center;margin:.5em 0"><div style="width:230px;height:230px;background:url('+g.A('city/fruit/f2.webp')+') center/contain no-repeat;display:grid;place-items:center">'+
