@@ -20,6 +20,7 @@
 @media (max-height:500px){.cb-veil:not(.cb-video) .scroll{width:min(96vw,860px);border-top-width:44px;border-bottom-width:44px;padding-top:0;padding-bottom:.2em;gap:.3em;max-height:calc(100dvh - 24px)}.cb-veil:not(.cb-video) .scroll h2{font-size:1.25em}.cb-veil:not(.cb-video) .scroll .stk{padding:.3em .7em;min-height:44px;font-size:.92em}.cb-veil:not(.cb-video) .scroll .btns{margin-top:0}}
 </style></head><body>
 <script src="assets/core/city.js"></script>
+<script src="assets/games/b05.js"></script>
 <script>
 City.start({
   n:5, place:'בֵּית הַמִּשְׁפָּט', title:'בֵּית הַמִּשְׁפָּט שֶׁל הַלֵּב', pano:'pano05-lite', ratio:2600/1325, start:[50,45,1],
@@ -32,6 +33,7 @@ City.start({
   english:[['Maybe it was a mistake.','אוּלַי זֶה הָיָה בְּטָעוּת.'],['It\'s OK.','זֶה בְּסֵדֶר.']],
   declaration:'אֲנִי לֹא אֶשְׁפֹּט מַהֵר. אֶבְדֹּק מָה קָרָה בֶּאֱמֶת, וְאָדוּן כָּל אֶחָד לְכַף זְכוּת.',
   nitz:[33.5,25.5,2.4],
+  older:window.B05,
   game: async function(g){
     var stg=typeof g.resume==='number'?g.resume:0;
     var cases=[
