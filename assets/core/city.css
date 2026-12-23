@@ -545,3 +545,11 @@ button.go,a.go{min-height:44px;box-sizing:border-box}
 /* מגש תשובות במסך נמוך: לרוחב – לא נכנס לעמודת הכפתורים משמאל; לאורך – צפוף יותר כדי לא לעלות לבועה */
 @media (max-height:500px) and (min-aspect-ratio:4/3){.cb-tray{left:112px;right:8px;width:auto;transform:none}}
 @media (max-aspect-ratio:1/1) and (max-height:700px){.cb-tray{gap:8px 10px;bottom:calc(env(safe-area-inset-bottom) + 70px)}.cb-tray .stk{padding:.45em .9em;font-size:16px}}
+/* צעירים / בוגרים */
+.cb-level .lvbtns{display:flex;gap:.8em;justify-content:center;flex-wrap:wrap;margin:.4em 0}
+.cb-level .lvbtns .stk{min-width:9em;min-height:7.5em;font-size:1.15em;gap:.2em}
+.cb-level .lvbtns .stk .ic{width:2.6em;height:2.6em}
+.cb-level .lvbtns .stk small{font-family:Tamlil,sans-serif;font-size:.7em;color:#5b4a2e}
+.cb-level .lvnote{font-size:.85em;color:#5b4a2e;text-align:center}
+.cb-intro .lvl{font-family:Tamlil,sans-serif;font-size:.95em;color:#3d2f6b;margin:.1em 0 .4em}
+.cb-intro .lvl-sw{font:inherit;color:#b8326b;text-decoration:underline;background:none;border:0;padding:.3em .2em;min-height:44px;cursor:pointer}

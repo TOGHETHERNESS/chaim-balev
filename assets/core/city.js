@@ -20,6 +20,20 @@ var IDEAS={
   11:['וִתַּרְתִּי לְאָחִי עַל הַתּוֹר','שִׂחַקְתִּי בַּמִּשְׂחָק שֶׁהֶחָבֵר רָצָה','סָלַחְתִּי לְחָבֵר שֶׁדָּחַף בְּטָעוּת']};
 /* ---------- שמירת התקדמות (בדפדפן בלבד) ---------- */
 var KEY='chaimbalev.v1'+(/\/lab\//.test(location.pathname)?'.lab':'');
+/* צעירים / בוגרים: אותו ברקוד, בחירה אחת שנשמרת במכשיר. לבוגרים שמירה נפרדת.
+   בשלב אב־הטיפוס פעיל רק ב-/lab/ או עם ?older=1 */
+var LKEY='chaimbalev.level',OLDER_ON=/\/lab\//.test(location.pathname)||/[?&]older=1/.test(location.search);
+var KEYB='chaimbalev.b1'+(/\/lab\//.test(location.pathname)?'.lab':'');
+function getLevel(){try{var l=localStorage.getItem(LKEY);return l==='y'||l==='b'?l:null}catch(e){return null}}
+function setLevel(l){try{if(l)localStorage.setItem(LKEY,l);else localStorage.removeItem(LKEY)}catch(e){}}
+function pickLevel(done){var v=el('div','cb-veil cb-level','<div class="scroll"><h2>בְּאֵיזוֹ קְבוּצָה אֲנִי?</h2>'+
+    '<div class="body"><p>אוֹתוֹ אַלְבּוּם – שְׁתֵּי רָמוֹת מִשְׂחָק.</p></div><div class="lvbtns">'+
+    '<button class="stk" data-l="y">'+ic('heart')+'<b>צְעִירִים</b></button>'+
+    '<button class="stk" data-l="b">'+ic('rank')+'<b>בּוֹגְרִים</b><small>כִּתּוֹת ה׳–ח׳</small></button></div>'+
+    '<p class="lvnote">אֶפְשָׁר לְהַחְלִיף בְּכָל רֶגַע בְּכַרְטִיס הַפְּתִיחָה.</p></div>');
+  document.body.appendChild(v);var undo=dialog(v,v.querySelector('.scroll'),null);
+  [].forEach.call(v.querySelectorAll('[data-l]'),function(b){b.onclick=function(){setLevel(b.dataset.l);Sfx.ok();undo();v.remove();done(b.dataset.l)}});
+  setTimeout(function(){try{v.querySelector('[data-l]').focus({preventScroll:true})}catch(e){}},0)}
 /* טקסט חופשי שהילד כותב לא נשמר במכשיר – רק סימון שהמשימה בוצעה */
 var PRIVATE=['patience','kudos','share','broadcast','light','flex','heart3','judge','today'];
 function norm(s){if(!s||typeof s!=='object'||Array.isArray(s))s={};['done','stk','nitz','eng'].forEach(function(k){if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]={}});
@@ -157,6 +171,9 @@ function Camera(cam,world,ratio){
 
 /* ========== City.start ========== */
 function start(cfg){
+  if(cfg.older&&OLDER_ON&&!cfg._lv){var lv=getLevel();
+    if(!lv){var go=function(){pickLevel(function(){start(cfg)})};if(document.body)go();else document.addEventListener('DOMContentLoaded',go);return}
+    if(lv==='b'){cfg=Object.assign({},cfg,cfg.older);KEY=KEYB}cfg._lv=lv}
   document.documentElement.lang='he';document.documentElement.dir='rtl';
   filters();
   var n=cfg.n, st=Store.get();
@@ -318,6 +335,8 @@ function start(cfg){
   };
 
   function finish(extra){
+    if(hasVid&&!finish.vid){finish.vid=1;api.hush();playing=false;Store.set(function(s){s.ck={n:n,st:'sign',t:Date.now()}});
+      return new Promise(function(r){showVideo('לַחֲתִימָה ←',function(){finish(extra).then(r)})})}
     api.hush();playing=false;Store.set(function(s){s.ck={n:n,st:'sign',t:Date.now()}});
     return new Promise(function(res){
       var v=openScroll('<h2>יוֹמַן הַמְּפַקֵּד/ת</h2><div class="body"><p style="font-size:1.12em">'+cfg.declaration+'</p>'+(extra||'')+'</div>'+
@@ -346,7 +365,7 @@ function start(cfg){
 
         var b=v.querySelector('.btns');b.innerHTML='';
         var next=n<12?'<a class="go" href="'+BASE+'p'+String(n+1).padStart(2,'0')+'.html">אֶל '+PLACES[n]+' ←</a>':'';
-        b.innerHTML='<a class="go pink" href="'+BASE+'index.html">לְעִיר הַלֵּב</a>'+next;
+        b.innerHTML='<a class="go pink" href="'+BASE+'index.html">לְעִיר הַלֵּב</a>'+next;if(hasVid){var rv=el('button','go vagain',ic('binoculars')+' לַסִּרְטוֹן שׁוּב');rv.type='button';rv.onclick=function(){showVideo('סְגִירָה')};b.appendChild(rv)}
         sparks(innerWidth/2,innerHeight/2,30);setTimeout(Sfx.chime,300);try{b.querySelector('a').focus({preventScroll:true})}catch(e){}res();
       };
     });
@@ -357,10 +376,11 @@ function start(cfg){
     (function(){var st=Store.get(),dn=Object.keys(st.done).length;
       return '<p class="where">מָקוֹם '+n+' מִתּוֹךְ 12 בְּעִיר הַלֵּב'+(dn?' · כְּבַשְׁתֶּם '+dn:'')+'</p>'+
         (dn?'':'<p class="newbie">עִיר הַלֵּב הִיא הָעִיר שֶׁבְּתוֹךְ הַלֵּב שֶׁלָּכֶם. בְּכָל אֶחָד מִ-12 הַמְּקוֹמוֹת מְחַכָּה מְשִׂימָה – וְכָל מְשִׂימָה כּוֹבֶשֶׁת מָקוֹם!</p>')})()+
-    '<p class="intro-p">'+cfg.intro+'</p>'+
+    (cfg._lv?'<p class="lvl">מְשַׂחֲקִים בְּרָמַת <b>'+(cfg._lv==='b'?'בּוֹגְרִים':'צְעִירִים')+'</b> · <button type="button" class="lvl-sw">הַחְלָפָה</button></p>':'')+'<p class="intro-p">'+cfg.intro+'</p>'+
     '<button class="cb-listen" type="button">'+ic('sound')+' הַקְשִׁיבוּ</button><small class="cb-credit" dir="ltr">Music: “Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com) · CC BY 4.0</small>'+
     '<button class="go pink">יוֹצְאִים לַמְּשִׂימָה!</button><br><a class="tocity" href="'+BASE+'index.html">'+ic('tower')+' לְכָל עִיר הַלֵּב</a></div>');
   document.body.appendChild(intro);dialog(intro,intro.querySelector('.card'),null);
+  (function(){var sw=intro.querySelector('.lvl-sw');if(sw)sw.onclick=function(){setLevel(null);location.reload()}})();
   (function(){var l=intro.querySelector('.cb-listen');l.style.visibility='hidden';Voice.load().then(function(m){if(Voice.has(intro.querySelector('.intro-p'),m))l.style.visibility=''});l.onclick=function(){ctx();Voice.play(intro.querySelector('.intro-p'))}})();
   /* חזרה אחרי רענון: אם המשחק כבר הושלם (ב-6 השעות האחרונות) ולא נחתם – ממשיכים ישר לחתימה */
   (function(){var ck=Store.get().ck;if(!ck||ck.n!==n||Date.now()-ck.t>6*36e5)return;
@@ -375,18 +395,17 @@ function start(cfg){
   (function(){var gs=intro.querySelectorAll('.card>.go');if(!gs.length)return;var a=el('div','acts');gs[0].parentNode.insertBefore(a,gs[0]);
     [].forEach.call(gs,function(g){a.appendChild(g)});var nx=a.nextSibling;while(nx&&(nx.nodeType!==1||nx.tagName==='BR')){var k=nx.nextSibling;a.appendChild(nx);nx=k}
     var t=intro.querySelector('.card>.tocity');if(t)a.appendChild(t)})();
-  /* סרטון פתיחה לכפולה: videos/pNN.mp4 – רק לכפולות שברשימה VIDEOS (בראש הקובץ) */
-  (function(){var src=BASE+'videos/p'+String(n).padStart(2,'0')+'.mp4';
-    function show(){var v=el('div','cb-veil cb-video','<div class="scroll"><div class="vt">'+ic('binoculars')+' צְפוּ לִפְנֵי שֶׁיּוֹצְאִים</div>'+
-      '<video src="'+src+'" controls playsinline preload="metadata"></video><div class="btns"><button class="go pink" data-x>סְגִירָה וּמַתְחִילִים ←</button></div>'+
+  /* סרטון הכפולה: videos/pNN.mp4 – מוצג אחרי המשחק, לפני החתימה (רק לכפולות שברשימה VIDEOS, רק ברמת הצעירים) */
+  var vidSrc=BASE+'videos/p'+String(n).padStart(2,'0')+'.mp4',hasVid=VIDEOS.indexOf(n)>=0&&cfg._lv!=='b';
+  function showVideo(btn,onClose){var done=false;function end(){if(done)return;done=true;onClose&&onClose()}
+    var v=el('div','cb-veil cb-video','<div class="scroll"><div class="vt">'+ic('binoculars')+' סִרְטוֹן הַמָּקוֹם</div>'+
+      '<video src="'+vidSrc+'" controls playsinline preload="metadata"></video><div class="btns"><button class="go pink" data-x>'+btn+'</button></div>'+
       '<button class="vx" data-x aria-label="סְגִירַת הַסִּרְטוֹן">✕</button></div>');
-      v.setAttribute('data-nodrag','');document.body.appendChild(v);var vd=v.querySelector('video');
-      var vundo=dialog(v,v.querySelector('.scroll'),function(){v.querySelector('[data-x]').click()});
-      vd.addEventListener('error',function(){v.remove()});
-      var p=vd.play();if(p&&p.catch)p.catch(function(){});
-      [].forEach.call(v.querySelectorAll('[data-x]'),function(b){b.onclick=function(){try{vd.pause()}catch(x){}v.style.transition='opacity .3s';v.style.opacity=0;setTimeout(function(){v.remove();vundo();setTimeout(function(){if(document.body.contains(intro)&&!document.querySelector('.cb-veil'))try{intro.querySelector('button.go').focus({preventScroll:true})}catch(e){}},10)},300)}});
-      var w=el('button','vagain',ic('binoculars')+' לַסִּרְטוֹן');w.onclick=show;var c=intro.querySelector('.tocity');if(c&&!intro.querySelector('.vagain'))c.parentNode.insertBefore(w,c)}
-    if(VIDEOS.indexOf(n)>=0)setTimeout(show,250)})();
+    v.setAttribute('data-nodrag','');document.body.appendChild(v);var vd=v.querySelector('video');
+    var vundo=dialog(v,v.querySelector('.scroll'),function(){v.querySelector('[data-x]').click()});
+    vd.addEventListener('error',function(){v.remove();vundo();end()});
+    Music.duck(true);var p=vd.play();if(p&&p.catch)p.catch(function(){});
+    [].forEach.call(v.querySelectorAll('[data-x]'),function(b){b.onclick=function(){try{vd.pause()}catch(x){}Music.duck(false);v.style.transition='opacity .3s';v.style.opacity=0;setTimeout(function(){v.remove();vundo();end()},300)}})}
   intro.querySelector('button.go:not(.resume)').onclick=function(){ctx();if(api.resume==null)Store.set(function(s){if(s.ck&&s.ck.n===n)delete s.ck});Sfx.chime();intro.style.transition='opacity .4s';intro.style.opacity=0;
     setTimeout(function(){intro.remove();
       if(innerWidth/innerHeight<cfg.ratio*.8){var h=el('div','cb-drag',ic('point')+'<br>גִּרְרוּ כְּדֵי לְהִסְתַּכֵּל מִסָּבִיב');document.body.appendChild(h);setTimeout(h.remove.bind(h),7400)}
